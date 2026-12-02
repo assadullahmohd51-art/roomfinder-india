@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomFinder India</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .search {
+            width: 100%;
+            padding: 14px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: #123c69;
+            color: white;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>RoomFinder India</h1>
+    <p>Find Your Room, Anywhere in India</p>
+</header>
+
+<div class="container">
+
+    <h2>Find Rental Rooms</h2>
+
+    <input class="search"
+        type="text"
+        placeholder="Enter city or location">
+
+    <button class="btn" onclick="searchRoom()">
+        Search Rooms
+    </button>
+
+    <div class="welcome">
+        <h2>Welcome to RoomFinder!</h2>
+        <p>
+            Find affordable rooms, flats and
+            rental accommodations in Kargil,
+            Leh, Jammu & Kashmir and all over India.
+        </p>
+        <button class="btn" onclick="alert('Room listing feature coming soon!')">
+            List Your Room
+        </button>
+    </div>
+
+</div>
+
+<script>
+    function searchRoom() {
+        alert("Room search feature coming soon!");
+    }
+</script>
+
+</body>
+</html>
