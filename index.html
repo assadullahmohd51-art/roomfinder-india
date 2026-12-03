@@ -380,20 +380,32 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({
     prompt: "select_account"
 });
- async function googleLogin() {
+
+
+async function googleLogin() {
     try {
         const result = await signInWithPopup(auth, googleProvider);
         const user = result.user;
 
-        alert("Welcome " + user.displayName);
+        console.log("Google Login Successful:", user);
 
-        console.log("User Login:", user);
+        // Open Tenant / Owner selection screen
+        window.proceedToRole();
 
     } catch (error) {
         console.error("Google Login Error:", error);
-        alert(error.message);
+
+        alert(
+            "Login Failed!\n" +
+            error.code + "\n" +
+            error.message
+        );
     }
- }
+}
+
+window.googleLogin = googleLogin;
+
+ 
 window.googleLogin = googleLogin;
 /* GLOBAL VARIABLES */
 let currentRole="tenant";
