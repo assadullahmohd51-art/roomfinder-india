@@ -137,9 +137,10 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;align-
   <h1>Find Room India</h1>
   <p style="color:#718096;font-size:13px;margin-top:5px">Find Your Room, Anywhere in India</p>
  </div>
- <button type="button" class="auth-btn" onclick="proceedToRole()">
+
+ <button type="button" class="auth-btn" onclick="googleLogin()">
   <i class="fa-brands fa-google" style="color:#ea4335"></i> Continue with Google
- </button>
+</button>
  <button type="button" class="auth-btn" onclick="proceedToRole()">
   <i class="fa-brands fa-apple"></i> Continue with Apple
  </button>
@@ -336,7 +337,16 @@ window.continueLogin=function(){
 <script type="module">
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-
+ 
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult,
+ signInWithPopup,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import {
  getFirestore,
  collection,
@@ -363,6 +373,27 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 
+ const auth = getAuth(app);
+
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+    prompt: "select_account"
+});
+ async function googleLogin() {
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+
+        alert("Welcome " + user.displayName);
+
+        console.log("User Login:", user);
+
+    } catch (error) {
+        console.error("Google Login Error:", error);
+        alert(error.message);
+    }
+ }
 /* GLOBAL VARIABLES */
 let currentRole="tenant";
 let allRooms=[];
