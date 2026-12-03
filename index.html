@@ -828,6 +828,58 @@ body {
 
 </div>
 
+    
+<script>
+/* INDEPENDENT LOGIN NAVIGATION */
+
+window.proceedToRole = function() {
+    document.getElementById("screenAuth").classList.add("hidden");
+    document.getElementById("screenRole").classList.remove("hidden");
+};
+
+window.continueLogin = function() {
+    const input = document.getElementById("loginInput");
+
+    if (!input.value.trim()) {
+        alert("Please enter your mobile number or email.");
+        return;
+    }
+
+    window.proceedToRole();
+};
+
+window.selectRole = function(role) {
+    document.getElementById("screenAuth").classList.add("hidden");
+    document.getElementById("screenRole").classList.add("hidden");
+
+    const main = document.getElementById("screenMainApp");
+    main.classList.remove("hidden");
+    main.style.display = "flex";
+
+    document.getElementById("viewTenantHome").classList.add("hidden");
+    document.getElementById("viewOwnerListings").classList.add("hidden");
+    document.getElementById("viewAddProperty").classList.add("hidden");
+    document.getElementById("viewBookings").classList.add("hidden");
+    document.getElementById("viewAnalytics").classList.add("hidden");
+    document.getElementById("viewRoomDetail").classList.add("hidden");
+
+    if (role === "owner") {
+        document.getElementById("appTitle").textContent = "My Listings";
+        document.getElementById("viewOwnerListings").classList.remove("hidden");
+        document.getElementById("fabListProperty").classList.remove("hidden");
+        document.getElementById("navSecondaryText").textContent = "Listings";
+        document.getElementById("navThirdText").textContent = "Analytics";
+    } else {
+        document.getElementById("appTitle").textContent = "Find Room India";
+        document.getElementById("viewTenantHome").classList.remove("hidden");
+        document.getElementById("fabListProperty").classList.add("hidden");
+        document.getElementById("navSecondaryText").textContent = "Favorites";
+        document.getElementById("navThirdText").textContent = "Bookings";
+    }
+};
+</script>
+
+
 <!-- FIREBASE AND CLOUDINARY -->
 
 <script type="module">
