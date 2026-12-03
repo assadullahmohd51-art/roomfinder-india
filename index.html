@@ -728,7 +728,7 @@ body {
 
                     </label>
 
-                    <input type="file" id="roomImage" accept="image/*" multiple style="display:none;" required>
+                    <input type="file" id="roomImage" accept="image/*" multiple style="display:none;">
 
                     <input type="text" id="roomTitle" placeholder="Property Title (e.g. Modern 1RK)" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px;" required>
 
@@ -1522,6 +1522,7 @@ async function uploadImages(files) {
 // PROPERTY SUBMISSION
 
 roomForm.addEventListener("submit", async e => {
+    alert("Submit button is working!");
 
     e.preventDefault();
 
