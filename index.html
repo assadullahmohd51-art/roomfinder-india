@@ -159,9 +159,18 @@
 
     <h2>Find Rental Rooms</h2>
 
-    <input class="search"
-        type="text"
-        placeholder="Enter city or location">
+    
+<input class="search"
+    type="text"
+    id="searchLocation"
+    placeholder="Enter city or location">
+
+<button class="btn" id="searchButton" type="button">
+    Search Rooms
+</button>
+
+<div id="roomResults"></div>
+
 
     <button class="btn" onclick="searchRoom()">
         Search Rooms
@@ -231,22 +240,7 @@
 </form>
 
 
-<script>
-    function searchRoom() {
-        alert("Room search feature coming soon!");
-    }
-</script> 
-    <script type="module">
-const firebaseConfig = {
-  apiKey: "AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
-  authDomain: "roomfinder-india-1a18f.firebaseapp.com",
-  projectId: "roomfinder-india-1a18f",
-  storageBucket: "roomfinder-india-1a18f.firebasestorage.app",
-  messagingSenderId: "289295264571",
-  appId: "1:289295264571:web:66dc2493eb9a1c9203251e"
-};
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
 import {
   getFirestore,
@@ -256,29 +250,85 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-
+const firebaseConfig = {
+  apiKey: "AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
+  authDomain: "roomfinder-india-1a18f.firebaseapp.com",
+  projectId: "roomfinder-india-1a18f",
+  storageBucket: "roomfinder-india-1a18f.firebasestorage.app",
+  messagingSenderId: "289295264571",
+  appId: "1:289295264571:web:66dc2493eb9a1c9203251e"
+};
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-console.log("Firebase connected!");
-        
+const roomResults = document.getElementById("roomResults");
+const searchLocation = document.getElementById("searchLocation");
+const searchButton = document.getElementById("searchButton");
+const roomForm = document.getElementById("roomForm");
+
+let allRooms = [];
+
+function showRooms(rooms) {
+  roomResults.innerHTML = "";
+
+  if (rooms.length === 0) {
+    roomResults.textContent = "No rooms found!";
+    return;
+  }
+
+  rooms.forEach((room) => {
+    const card = document.createElement("div");
+
+    card.style.background = "white";
+    card.style.padding = "18px";
+    card.style.marginTop = "15px";
+    card.style.borderRadius = "10px";
+    card.style.boxShadow = "0 2px 10px rgba(0,0,0,0.08)";
+
+    const title = document.createElement("h3");
+    title.textContent = room.title;
+
+    const location = document.createElement("p");
+    location.textContent = "Location: " + room.location;
+
+    const rent = document.createElement("p");
+    rent.textContent = "Monthly Rent: ₹" + room.rent;
+
+    const description = document.createElement("p");
+    description.textContent = room.description;
+
+    const contact = document.createElement("p");
+    contact.textContent = "Contact: " + room.contact;
+
+    card.append(title, location, rent, description, contact);
+    roomResults.appendChild(card);
+  });
+}
+
 async function loadRooms() {
   try {
-    const querySnapshot = await getDocs(collection(db, "rooms"));
+    const snapshot = await getDocs(collection(db, "rooms"));
 
-    querySnapshot.forEach((doc) => {
-      console.log("Room:", doc.id, doc.data());
-    });
+    allRooms = snapshot.docs.map(doc => doc.data());
+
+    showRooms(allRooms);
 
   } catch (error) {
-    console.error("Error loading rooms:", error);
+    console.error("Loading error:", error);
+    roomResults.textContent = "Unable to load rooms.";
   }
 }
 
-loadRooms();
-    
-const roomForm = document.getElementById("roomForm");
+searchButton.addEventListener("click", () => {
+  const searchText = searchLocation.value.trim().toLowerCase();
+
+  const filteredRooms = allRooms.filter(room =>
+    (room.location || "").toLowerCase().includes(searchText)
+  );
+
+  showRooms(filteredRooms);
+});
 
 roomForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -299,13 +349,14 @@ roomForm.addEventListener("submit", async (e) => {
 
     roomForm.reset();
 
+    await loadRooms();
+
   } catch (error) {
     console.error("Error adding room:", error);
     alert("Room could not be added. Please try again.");
   }
 });
-    
 
-</script>
+loadRooms();
 </body>
 </html>
