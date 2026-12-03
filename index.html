@@ -84,12 +84,52 @@
     </div>
 
 </div>
+    
+<h2>List Your Room</h2>
+
+<form id="roomForm">
+
+  <input type="text" id="roomTitle"
+    placeholder="Room Title" required>
+
+  <input type="text" id="location"
+    placeholder="Location" required>
+
+  <input type="number" id="rent"
+    placeholder="Monthly Rent" required>
+
+  <textarea id="description"
+    placeholder="Room Description" required></textarea>
+
+  <input type="tel" id="contact"
+    placeholder="Contact Number" required>
+
+  <button type="submit">Add Room</button>
+
+</form>
+
 
 <script>
     function searchRoom() {
         alert("Room search feature coming soon!");
     }
-</script>
+</script> 
+    <script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
+  authDomain: "roomfinder-india-1a18f.firebaseapp.com",
+  projectId: "roomfinder-india-1a18f",
+  storageBucket: "roomfinder-india-1a18f.firebasestorage.app",
+  messagingSenderId: "289295264571",
+  appId: "1:289295264571:web:66dc2493eb9a1c9203251e"
+};
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+console.log("Firebase connected!");
+</script>
 </body>
 </html>
