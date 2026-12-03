@@ -379,7 +379,8 @@ async function uploadImages(files) {
     return imageUrls;
 }
 
-// DISPLAY ROOMS
+
+// DISPLAY ROOMS - MULTIPLE IMAGES FIX
 function showRooms(rooms) {
 
     roomResults.innerHTML = "";
@@ -396,42 +397,45 @@ function showRooms(rooms) {
 
         const title = document.createElement("h3");
         title.textContent = room.title || room.roomName || "Room";
+
         card.appendChild(title);
 
-        // GET ALL IMAGE URLS
+        // COLLECT ALL IMAGE URLS
         let photos = [];
 
         if (Array.isArray(room.images)) {
-            photos = room.images;
+            photos.push(...room.images);
         }
 
-        if (typeof room.imageUrl === "string" &&
-            room.imageUrl.startsWith("https://")) {
-
-            photos = [
-                room.imageUrl,
-                ...photos
-            ];
+        if (Array.isArray(room.imageUrls)) {
+            photos.push(...room.imageUrls);
         }
 
-        // SUPPORT OLDER FIELD NAME
-        if (typeof room["image URL"] === "string" &&
-            room["image URL"].startsWith("https://")) {
+        if (Array.isArray(room.imageURL)) {
+            photos.push(...room.imageURL);
+        }
 
+        if (typeof room.imageUrl === "string") {
+            photos.push(room.imageUrl);
+        }
+
+        if (typeof room["image URL"] === "string") {
             photos.push(room["image URL"]);
         }
 
-        // REMOVE DUPLICATES
-        photos = [...new Set(photos)];
+        // REMOVE DUPLICATES AND INVALID URLS
+        photos = [...new Set(
+            photos.filter(url =>
+                typeof url === "string" &&
+                url.startsWith("https://")
+            )
+        )];
 
-        // DISPLAY ALL PHOTOS
+        // DISPLAY IMAGE GALLERY
         const gallery = document.createElement("div");
         gallery.className = "room-gallery";
 
         photos.forEach((url) => {
-
-            if (typeof url !== "string" ||
-                !url.startsWith("https://")) return;
 
             const img = document.createElement("img");
 
@@ -440,10 +444,15 @@ function showRooms(rooms) {
             img.loading = "lazy";
 
             gallery.appendChild(img);
+
         });
 
-        if (gallery.children.length > 0) {
+        if (photos.length > 0) {
             card.appendChild(gallery);
+        } else {
+            const noImage = document.createElement("p");
+            noImage.textContent = "No images available";
+            card.appendChild(noImage);
         }
 
         const location = document.createElement("p");
@@ -464,8 +473,10 @@ function showRooms(rooms) {
         card.append(location, rent, description, contact);
 
         roomResults.appendChild(card);
+
     });
 }
+
 
 // LOAD ROOMS FROM FIREBASE
 async function loadRooms() {
