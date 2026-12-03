@@ -132,12 +132,30 @@ const firebaseConfig = {
   appId: "1:289295264571:web:66dc2493eb9a1c9203251e"
 };
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 console.log("Firebase connected!");
+        
+async function loadRooms() {
+  try {
+    const querySnapshot = await getDocs(collection(db, "rooms"));
+
+    querySnapshot.forEach((doc) => {
+      console.log("Room:", doc.id, doc.data());
+    });
+
+  } catch (error) {
+    console.error("Error loading rooms:", error);
+  }
+}
+
+loadRooms();
+
 </script>
 </body>
 </html>
