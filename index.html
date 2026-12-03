@@ -291,11 +291,41 @@ body {
 }
 
 /* DETAIL VIEW STYLING */
+
 .gallery-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
     height: 180px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: contain;
+    background: #f1f5f9;
+    display: block;
+}
+
+#imagePreview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto !important;
+}
+
+#imagePreview img {
+    height: 110px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+#detailGallery img {
+    height: 180px;
+    object-fit: contain;
+}
+
 }
 
 .gallery-grid img {
@@ -627,7 +657,14 @@ body {
 <!-- FIREBASE & CLOUDINARY LOGIC -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    setDoc,
+    doc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 // YOUR CLOUDINARY & FIREBASE CONFIG PRESERVED
 const CLOUD_NAME = "qasxpppq";
@@ -936,12 +973,16 @@ const roomForm = document.getElementById("roomForm");
 const submitButton = roomForm.querySelector('button[type="submit"]');
 
 let isSubmitting = false;
-
+let pendingSubmissionId = null;
+    
 roomForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     if (isSubmitting) return;
-
+if (!pendingSubmissionId) {
+    pendingSubmissionId = crypto.randomUUID();
+}
+    
     if (!roomForm.reportValidity()) return;
 
     selectedImages = Array.from(roomImage.files);
@@ -976,12 +1017,16 @@ roomForm.addEventListener("submit", async (e) => {
         };
 
         // Step 3: Save to Firestore
-        await addDoc(collection(db, "rooms"), roomData);
+        await setDoc(
+    doc(db, "rooms", pendingSubmissionId),
+    roomData
+);
 
         alert("Property successfully added!");
 
         // Step 4: Reset form
         roomForm.reset();
+        pendingSubmissionId = null;
         selectedImages = [];
         imagePreview.innerHTML = "";
 
