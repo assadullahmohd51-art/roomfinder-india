@@ -1417,27 +1417,27 @@ window.backToRooms = function() {
 
 // IMAGE PREVIEW
 
+
+
+// IMAGE PREVIEW - MULTIPLE SELECTION FIX
+
 roomImage.addEventListener("change", () => {
 
-    selectedImages = Array.from(roomImage.files || []);
+    const newFiles = Array.from(roomImage.files || []);
+
+    const combinedFiles = [...selectedImages, ...newFiles];
+
+    if (combinedFiles.length > 5) {
+        alert("Maximum 5 images allowed.");
+        roomImage.value = "";
+        return;
+    }
+
+    selectedImages = combinedFiles;
 
     imagePreview.innerHTML = "";
 
-    if (selectedImages.length > 5) {
-
-        alert("Please select maximum 5 images.");
-
-        roomImage.value = "";
-
-        selectedImages = [];
-
-        return;
-
-    }
-
-    selectedImages.forEach(file => {
-
-        if (!file.type.startsWith("image/")) return;
+    selectedImages.forEach((file, index) => {
 
         const img = document.createElement("img");
 
@@ -1445,12 +1445,18 @@ roomImage.addEventListener("change", () => {
 
         img.onload = () => URL.revokeObjectURL(img.src);
 
+        img.style.height = "110px";
+        img.style.width = "100%";
+        img.style.objectFit = "contain";
+
         imagePreview.appendChild(img);
 
     });
 
-});
+    // Reset input so the next selection adds more images
+    roomImage.value = "";
 
+});
 
 // CLOUDINARY IMAGE UPLOAD
 
