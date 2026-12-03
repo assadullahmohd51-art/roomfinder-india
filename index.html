@@ -1,4 +1,9 @@
 
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,7 +163,7 @@ body {
 
 /* SEARCH & FILTERS (TENANT HOME) */
 .search-container {
-    padding: 15px;
+    padding: 15px 15px 8px;
     background: #fff;
 }
 
@@ -186,6 +191,14 @@ body {
     cursor: pointer;
     font-size: 14px;
     padding: 0 2px;
+}
+
+.search-status {
+    font-size: 12px;
+    color: #718096;
+    padding: 0 15px 10px;
+    background: #fff;
+    border-bottom: 1px solid #edf2f7;
 }
 
 .category-row {
@@ -461,6 +474,7 @@ body {
                         </button>
                     </div>
                 </div>
+                <div id="searchStatus" class="search-status">Loading rooms...</div>
 
                 <div class="category-row">
                     <div class="cat-item">
@@ -637,27 +651,42 @@ let selectedImages = [];
 
 const searchLocationInput = document.getElementById("searchLocation");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
+const searchStatusEl = document.getElementById("searchStatus");
 
 function applyLocationSearch() {
-    const query = (searchLocationInput.value || "").trim().toLowerCase();
+    const query = String(searchLocationInput?.value || "").trim().toLowerCase();
     clearSearchBtn.classList.toggle("hidden", query.length === 0);
 
-    if (!query) {
-        showRooms(allRooms, "");
-        return;
-    }
+    const filtered = !query
+        ? allRooms
+        : allRooms.filter(room => {
+            const location = String(room.location || room.city || room.area || "").toLowerCase();
+            const title = String(room.title || "").toLowerCase();
+            const description = String(room.description || "").toLowerCase();
+            return location.includes(query) || title.includes(query) || description.includes(query);
+        });
 
-    const filtered = allRooms.filter(room => {
-        const location = (room.location || "").toLowerCase();
-        const title = (room.title || "").toLowerCase();
-        const description = (room.description || "").toLowerCase();
-        return location.includes(query) || title.includes(query) || description.includes(query);
-    });
+    if (searchStatusEl) {
+        if (allRooms.length === 0) {
+            searchStatusEl.textContent = "0 rooms in database yet";
+        } else if (query) {
+            searchStatusEl.textContent = `Showing ${filtered.length} of ${allRooms.length} rooms for "${query}"`;
+        } else {
+            searchStatusEl.textContent = `Showing all ${allRooms.length} rooms`;
+        }
+    }
 
     showRooms(filtered, query);
 }
 
 searchLocationInput.addEventListener("input", applyLocationSearch);
+searchLocationInput.addEventListener("change", applyLocationSearch);
+searchLocationInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        applyLocationSearch();
+    }
+});
 
 window.clearLocationSearch = () => {
     searchLocationInput.value = "";
@@ -716,6 +745,7 @@ window.switchNav = (tab) => {
         if (tab === 'home') {
             document.getElementById('viewTenantHome').classList.remove('hidden');
             setActiveNav('navHome');
+            applyLocationSearch();
         } else if (tab === 'secondary') {
             document.getElementById('viewTenantHome').classList.remove('hidden');
             setActiveNav('navSecondary');
@@ -765,9 +795,9 @@ function showRooms(rooms, searchQuery = "") {
     }
 
     rooms.forEach(room => {
-        let photos = room.images || [room.imageUrl] || [];
+        let photos = Array.isArray(room.images) ? room.images : (room.imageUrl ? [room.imageUrl] : []);
         photos = photos.filter(u => typeof u === 'string' && u.startsWith('https://'));
-        const mainImg = photos[0] || 'https://via.placeholder.com/300x180?text=No+Image';
+        const mainImg = photos[0] || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="300" height="180" fill="%23e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%234a5568" font-family="sans-serif" font-size="14">No Image</text></svg>';
 
         // Tenant Card
         const card = document.createElement("div");
@@ -781,7 +811,7 @@ function showRooms(rooms, searchQuery = "") {
                 <div class="room-title">${room.title || 'Room Listing'}</div>
                 <div class="room-price">Rs ${room.rent || 0}/month <span style="font-size:12px; font-weight:normal; color:#e53e3e;">4.5 ★</span></div>
                 <div class="room-meta">
-                    <span><i class="fa-solid fa-location-dot"></i> ${room.location || ''}</span>
+                    <span><i class="fa-solid fa-location-dot"></i> ${room.location || room.city || ''}</span>
                     <span class="tag-available">Available</span>
                 </div>
             </div>
@@ -813,7 +843,7 @@ function openRoomDetail(room, photos) {
 
     document.getElementById('detailTitle').textContent = room.title || '';
     document.getElementById('detailPrice').textContent = `Rs ${room.rent}/mo`;
-    document.getElementById('detailLocation').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${room.location}`;
+    document.getElementById('detailLocation').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${room.location || room.city || ''}`;
     document.getElementById('detailCall').href = `tel:${room.contact || ''}`;
 
     const gallery = document.getElementById('detailGallery');
@@ -875,6 +905,7 @@ async function loadRooms() {
         applyLocationSearch();
     } catch (err) {
         console.error(err);
+        if (searchStatusEl) searchStatusEl.textContent = "Could not load rooms from Firestore";
     }
 }
 
