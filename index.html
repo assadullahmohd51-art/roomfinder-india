@@ -416,6 +416,77 @@ body {
     margin-bottom: 2px;
 }
 
+    .success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.success-box {
+    background: white;
+    width: 85%;
+    max-width: 340px;
+    padding: 30px 20px;
+    border-radius: 22px;
+    text-align: center;
+    animation: successPop .4s ease;
+}
+
+.success-circle {
+    width: 90px;
+    height: 90px;
+    background: #dcfce7;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-tick {
+    font-size: 55px;
+    color: #16a34a;
+    font-weight: bold;
+    animation: tickPop .5s ease;
+}
+
+@keyframes successPop {
+    from {
+        transform: scale(.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes tickPop {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-done {
+    background: #0f2b48;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
 .hidden {
     display: none !important;
 }
@@ -1517,7 +1588,15 @@ async function uploadImages(files) {
     return imageUrls;
 
 }
+window.showSuccessPopup = function() {
+    document.getElementById("successPopup")
+        .classList.remove("hidden");
+};
 
+window.closeSuccessPopup = function() {
+    document.getElementById("successPopup")
+        .classList.add("hidden");
+};
 
 // PROPERTY SUBMISSION
 
@@ -1614,7 +1693,7 @@ roomForm.addEventListener("submit", async e => {
 
         // STEP 4: SUCCESS
 
-        alert("Property successfully added!");
+        showSuccessPopup();
 
         roomForm.reset();
 
@@ -1690,6 +1769,30 @@ async function loadRooms() {
 loadRooms();
 
 </script>
+<div id="successPopup" class="success-overlay hidden">
 
+    <div class="success-box">
+
+        <div class="success-circle">
+            <div class="success-tick">✓</div>
+        </div>
+
+        <h2 style="color:#16a34a;margin-bottom:8px;">
+            Successfully Listed!
+        </h2>
+
+        <p style="color:#718096;font-size:13px;">
+            Your property has been successfully
+            added to Find Room India.
+        </p>
+
+        <button class="success-done"
+            onclick="closeSuccessPopup()">
+            Done
+        </button>
+
+    </div>
+
+</div>
 </body>
 </html>
