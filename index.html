@@ -78,9 +78,12 @@
             rental accommodations in Kargil,
             Leh, Jammu & Kashmir and all over India.
         </p>
-        <button class="btn" onclick="alert('Room listing feature coming soon!')">
-            List Your Room
-        </button>
+        
+<button class="btn" type="button"
+    onclick="document.getElementById('roomForm').scrollIntoView({behavior:'smooth'})">
+    List Your Room
+</button>
+
     </div>
 
 </div>
@@ -133,7 +136,15 @@ const firebaseConfig = {
 };
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
 
 
 const app = initializeApp(firebaseConfig);
@@ -155,6 +166,34 @@ async function loadRooms() {
 }
 
 loadRooms();
+    
+const roomForm = document.getElementById("roomForm");
+
+roomForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const roomData = {
+    title: document.getElementById("roomTitle").value,
+    location: document.getElementById("location").value,
+    rent: Number(document.getElementById("rent").value),
+    description: document.getElementById("description").value,
+    contact: document.getElementById("contact").value,
+    createdAt: serverTimestamp()
+  };
+
+  try {
+    await addDoc(collection(db, "rooms"), roomData);
+
+    alert("Room added successfully!");
+
+    roomForm.reset();
+
+  } catch (error) {
+    console.error("Error adding room:", error);
+    alert("Room could not be added. Please try again.");
+  }
+});
+    
 
 </script>
 </body>
