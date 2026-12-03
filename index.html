@@ -1653,6 +1653,11 @@ window.showSuccessPopup = function() {
     playSuccessSound();
 };
 
+window.closeSuccessPopup = function() {
+    document.getElementById("successPopup")
+        .classList.add("hidden");
+};
+
 // SUCCESS SOUND EFFECT
 
 
