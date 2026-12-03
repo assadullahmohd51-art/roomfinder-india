@@ -238,6 +238,7 @@
 
     <script type="module">
 
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
 import {
@@ -248,6 +249,11 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
+// CLOUDINARY CONFIGURATION
+const CLOUD_NAME = "qasxpppq";
+const UPLOAD_PRESET = "roomfinder_upload";
+
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
   authDomain: "roomfinder-india-1a18f.firebaseapp.com",
@@ -260,14 +266,53 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// HTML ELEMENTS
 const roomResults = document.getElementById("roomResults");
 const searchLocation = document.getElementById("searchLocation");
 const searchButton = document.getElementById("searchButton");
 const roomForm = document.getElementById("roomForm");
+const roomImage = document.getElementById("roomImage");
+const submitButton = roomForm.querySelector('button[type="submit"]');
 
 let allRooms = [];
 
+// UPLOAD MULTIPLE IMAGES TO CLOUDINARY
+async function uploadImages(files) {
+
+  const imageUrls = [];
+
+  for (const file of files) {
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+    formData.append("upload_preset", UPLOAD_PRESET);
+
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error?.message || "Cloudinary upload failed"
+      );
+    }
+
+    imageUrls.push(result.secure_url);
+  }
+
+  return imageUrls;
+}
+
+// DISPLAY ROOMS AND THEIR IMAGES
 function showRooms(rooms) {
+
   roomResults.innerHTML = "";
 
   if (rooms.length === 0) {
@@ -276,6 +321,7 @@ function showRooms(rooms) {
   }
 
   rooms.forEach((room) => {
+
     const card = document.createElement("div");
 
     card.style.background = "white";
@@ -285,27 +331,58 @@ function showRooms(rooms) {
     card.style.boxShadow = "0 2px 10px rgba(0,0,0,0.08)";
 
     const title = document.createElement("h3");
-    title.textContent = room.title;
+    title.textContent = room.title || "";
+
+    card.appendChild(title);
+
+    // DISPLAY ALL ROOM PHOTOS
+    if (Array.isArray(room.images)) {
+
+      room.images.forEach((url) => {
+
+        const img = document.createElement("img");
+
+        img.src = url;
+        img.alt = "Room photo";
+        img.loading = "lazy";
+
+        img.style.width = "100%";
+        img.style.maxHeight = "250px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "8px";
+        img.style.marginBottom = "10px";
+
+        card.appendChild(img);
+
+      });
+
+    }
 
     const location = document.createElement("p");
-    location.textContent = "Location: " + room.location;
+    location.textContent = "Location: " + (room.location || "");
 
     const rent = document.createElement("p");
-    rent.textContent = "Monthly Rent: ₹" + room.rent;
+    rent.textContent = "Monthly Rent: ₹" + (room.rent ?? "");
 
     const description = document.createElement("p");
-    description.textContent = room.description;
+    description.textContent = room.description || "";
 
     const contact = document.createElement("p");
-    contact.textContent = "Contact: " + room.contact;
+    contact.textContent = "Contact: " + (room.contact || "");
 
-    card.append(title, location, rent, description, contact);
+    card.append(location, rent, description, contact);
+
     roomResults.appendChild(card);
+
   });
+
 }
 
+// LOAD ROOMS FROM FIREBASE
 async function loadRooms() {
+
   try {
+
     const snapshot = await getDocs(collection(db, "rooms"));
 
     allRooms = snapshot.docs.map(doc => doc.data());
@@ -313,12 +390,18 @@ async function loadRooms() {
     showRooms(allRooms);
 
   } catch (error) {
+
     console.error("Loading error:", error);
+
     roomResults.textContent = "Unable to load rooms.";
+
   }
+
 }
 
+// SEARCH ROOMS
 searchButton.addEventListener("click", () => {
+
   const searchText = searchLocation.value.trim().toLowerCase();
 
   const filteredRooms = allRooms.filter(room =>
@@ -326,36 +409,93 @@ searchButton.addEventListener("click", () => {
   );
 
   showRooms(filteredRooms);
+
 });
 
+// ADD ROOM AND UPLOAD PHOTOS
 roomForm.addEventListener("submit", async (e) => {
+
   e.preventDefault();
 
-  const roomData = {
-    title: document.getElementById("roomTitle").value,
-    location: document.getElementById("location").value,
-    rent: Number(document.getElementById("rent").value),
-    description: document.getElementById("description").value,
-    contact: document.getElementById("contact").value,
-    createdAt: serverTimestamp()
-  };
+  const files = Array.from(roomImage.files);
+
+  if (files.length === 0) {
+    alert("Please select at least one room image.");
+    return;
+  }
+
+  if (files.length > 5) {
+    alert("Please select maximum 5 images.");
+    return;
+  }
+
+  const invalidFile = files.find(file =>
+    !file.type.startsWith("image/") ||
+    file.size > 5 * 1024 * 1024
+  );
+
+  if (invalidFile) {
+    alert("Each image must be a valid image under 5 MB.");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Uploading Images...";
 
   try {
+
+    // STEP 1: UPLOAD PHOTOS
+    const imageUrls = await uploadImages(files);
+
+    // STEP 2: CREATE ROOM DATA
+    const roomData = {
+
+      title: document.getElementById("roomTitle").value.trim(),
+
+      location: document.getElementById("location").value.trim(),
+
+      rent: Number(document.getElementById("rent").value),
+
+      description: document.getElementById("description").value.trim(),
+
+      contact: document.getElementById("contact").value.trim(),
+
+      images: imageUrls,
+
+      createdAt: serverTimestamp()
+
+    };
+
+    submitButton.textContent = "Saving Room...";
+
+    // STEP 3: SAVE TO FIREBASE
     await addDoc(collection(db, "rooms"), roomData);
 
-    alert("Room added successfully!");
+    alert("Room and photos uploaded successfully!");
 
     roomForm.reset();
 
+    // STEP 4: REFRESH ROOM LIST
     await loadRooms();
 
   } catch (error) {
-    console.error("Error adding room:", error);
-    alert("Room could not be added. Please try again.");
+
+    console.error("Upload error:", error);
+
+    alert("Error: " + error.message);
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Add Room";
+
   }
+
 });
 
+// INITIAL LOAD
 loadRooms();
+
 </script>
 </body>
 </html>
