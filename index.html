@@ -138,6 +138,7 @@ header {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
+    width: 100%;
 }
 
 .room-gallery img {
@@ -145,6 +146,14 @@ header {
     height: 170px;
     object-fit: cover;
     border-radius: 8px;
+}
+
+#imagePreview:empty {
+    display: none;
+}
+
+#imagePreview {
+    margin-top: 10px;
 }
 
 @media(max-width:600px) {
@@ -203,12 +212,16 @@ header {
         <strong>Upload Room Images</strong>
         <small>Choose multiple photos of your room</small>
         <span class="upload-button">Choose Images</span>
+
+        <div id="imagePreview" class="room-gallery"></div>
     </label>
 
     <input type="file"
         id="roomImage"
         accept="image/*"
         multiple>
+
+    <h3>Room Information</h3>
 
     <label for="roomTitle">Room Title</label>
     <input type="text" id="roomTitle"
@@ -231,7 +244,7 @@ header {
         placeholder="Enter contact number" required>
 
     <button type="submit" class="add-room-btn">
-        Add Room
+        Submit Room
     </button>
 
 </form>
@@ -274,8 +287,37 @@ const searchButton = document.getElementById("searchButton");
 const roomForm = document.getElementById("roomForm");
 const roomImage = document.getElementById("roomImage");
 const submitButton = roomForm.querySelector('button[type="submit"]');
+const imagePreview = document.getElementById("imagePreview");
 
 let allRooms = [];
+
+// IMAGE PREVIEW
+roomImage.addEventListener("change", () => {
+
+    imagePreview.innerHTML = "";
+
+    const files = Array.from(roomImage.files);
+
+    if (files.length > 5) {
+        alert("Please select maximum 5 images.");
+        roomImage.value = "";
+        return;
+    }
+
+    files.forEach((file) => {
+
+        if (!file.type.startsWith("image/")) return;
+
+        const img = document.createElement("img");
+
+        img.src = URL.createObjectURL(file);
+        img.alt = "Selected room photo";
+
+        imagePreview.appendChild(img);
+
+    });
+
+});
 
 // UPLOAD IMAGES TO CLOUDINARY
 async function uploadImages(files) {
@@ -412,6 +454,7 @@ async function loadRooms() {
         roomResults.textContent = "Unable to load rooms.";
 
     }
+
 }
 
 // SEARCH ROOMS
@@ -502,6 +545,7 @@ roomForm.addEventListener("submit", async (e) => {
         alert("Room and photos uploaded successfully!");
 
         roomForm.reset();
+        imagePreview.innerHTML = "";
 
         // STEP 4: RELOAD ROOM LIST
         await loadRooms();
@@ -515,7 +559,7 @@ roomForm.addEventListener("submit", async (e) => {
     } finally {
 
         submitButton.disabled = false;
-        submitButton.textContent = "Add Room";
+        submitButton.textContent = "Submit Room";
 
     }
 
