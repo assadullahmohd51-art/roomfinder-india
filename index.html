@@ -126,6 +126,11 @@ header {
     font-weight: bold;
 }
 
+.add-room-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .room-card {
     background: white;
     padding: 18px;
@@ -291,22 +296,40 @@ const imagePreview = document.getElementById("imagePreview");
 
 let allRooms = [];
 
-// IMAGE PREVIEW
+// STORE ALL SELECTED IMAGES
+let selectedImages = [];
+
+// IMAGE PREVIEW - MULTIPLE SELECTION FIX
 roomImage.addEventListener("change", () => {
 
-    imagePreview.innerHTML = "";
+    const newFiles = Array.from(roomImage.files);
 
-    const files = Array.from(roomImage.files);
+    if (selectedImages.length + newFiles.length > 5) {
+        alert("Maximum 5 images allowed. You can add " +
+            (5 - selectedImages.length) + " more images.");
 
-    if (files.length > 5) {
-        alert("Please select maximum 5 images.");
         roomImage.value = "";
         return;
     }
 
-    files.forEach((file) => {
+    const invalidFile = newFiles.find(file =>
+        !file.type.startsWith("image/") ||
+        file.size > 5 * 1024 * 1024
+    );
 
-        if (!file.type.startsWith("image/")) return;
+    if (invalidFile) {
+        alert("Each image must be a valid image under 5 MB.");
+        roomImage.value = "";
+        return;
+    }
+
+    // ADD NEW PHOTOS WITHOUT REMOVING OLD PHOTOS
+    selectedImages.push(...newFiles);
+
+    // UPDATE PREVIEW
+    imagePreview.innerHTML = "";
+
+    selectedImages.forEach((file) => {
 
         const img = document.createElement("img");
 
@@ -316,6 +339,9 @@ roomImage.addEventListener("change", () => {
         imagePreview.appendChild(img);
 
     });
+
+    // CLEAR INPUT SO USER CAN SELECT MORE PHOTOS
+    roomImage.value = "";
 
 });
 
@@ -372,7 +398,7 @@ function showRooms(rooms) {
         title.textContent = room.title || room.roomName || "Room";
         card.appendChild(title);
 
-        // SUPPORT OLD AND NEW IMAGE FIELDS
+        // GET ALL IMAGE URLS
         let photos = [];
 
         if (Array.isArray(room.images)) {
@@ -388,9 +414,17 @@ function showRooms(rooms) {
             ];
         }
 
-        // REMOVE DUPLICATE IMAGE URLS
+        // SUPPORT OLDER FIELD NAME
+        if (typeof room["image URL"] === "string" &&
+            room["image URL"].startsWith("https://")) {
+
+            photos.push(room["image URL"]);
+        }
+
+        // REMOVE DUPLICATES
         photos = [...new Set(photos)];
 
+        // DISPLAY ALL PHOTOS
         const gallery = document.createElement("div");
         gallery.className = "room-gallery";
 
@@ -484,7 +518,8 @@ roomForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
-    const files = Array.from(roomImage.files);
+    // USE STORED PHOTOS, NOT INPUT FILE LIST
+    const files = selectedImages;
 
     if (files.length === 0) {
         alert("Please select at least one room image.");
@@ -511,7 +546,7 @@ roomForm.addEventListener("submit", async (e) => {
 
     try {
 
-        // STEP 1: UPLOAD PHOTOS
+        // STEP 1: UPLOAD ALL PHOTOS
         const imageUrls = await uploadImages(files);
 
         // STEP 2: ROOM DATA
@@ -542,9 +577,11 @@ roomForm.addEventListener("submit", async (e) => {
         // STEP 3: SAVE TO FIRESTORE
         await addDoc(collection(db, "rooms"), roomData);
 
-        alert("Room and photos uploaded successfully!");
+        alert("Room and all photos uploaded successfully!");
 
+        // RESET FORM AND SELECTED PHOTOS
         roomForm.reset();
+        selectedImages = [];
         imagePreview.innerHTML = "";
 
         // STEP 4: RELOAD ROOM LIST
