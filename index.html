@@ -1415,15 +1415,14 @@ window.backToRooms = function() {
 };
 
 
-// IMAGE PREVIEW
-
-
-
-// IMAGE PREVIEW - MULTIPLE SELECTION FIX
+    
+// IMAGE PREVIEW - CAMERA + GALLERY MULTIPLE FIX
 
 roomImage.addEventListener("change", () => {
 
     const newFiles = Array.from(roomImage.files || []);
+
+    if (newFiles.length === 0) return;
 
     const combinedFiles = [...selectedImages, ...newFiles];
 
@@ -1437,21 +1436,29 @@ roomImage.addEventListener("change", () => {
 
     imagePreview.innerHTML = "";
 
-    selectedImages.forEach((file, index) => {
+    selectedImages.forEach((file) => {
 
         const img = document.createElement("img");
 
         img.src = URL.createObjectURL(file);
 
-        img.onload = () => URL.revokeObjectURL(img.src);
-
         img.style.height = "110px";
         img.style.width = "100%";
         img.style.objectFit = "contain";
 
+        img.onload = () => {
+            URL.revokeObjectURL(img.src);
+        };
+
         imagePreview.appendChild(img);
 
     });
+
+    // Reset input for next camera/gallery selection
+    roomImage.value = "";
+
+});
+
 
     // Reset input so the next selection adds more images
     roomImage.value = "";
