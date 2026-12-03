@@ -8,1065 +8,688 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
+
+header{
+ background:#123c69;color:white;padding:12px 16px;
+ position:sticky;top:0;z-index:900;
+ box-shadow:0 2px 10px rgba(0,0,0,.12)
+}
+.header-inner{
+ max-width:680px;margin:auto;display:flex;
+ align-items:center;justify-content:space-between;gap:10px
+}
+.brand-title{margin:0;font-size:18px}
+.header-right{display:flex;align-items:center;gap:8px}
+.user-pill{font-size:12px;background:#ffffff25;padding:5px 9px;border-radius:20px}
+.login-btn{background:white;color:#123c69;border:0;padding:7px 12px;border-radius:6px;font-weight:bold}
+
+.container{padding:16px;max-width:680px;margin:auto}
+
+.action-row{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:14px auto 22px
+}
+.action-card{
+ background:white;border:1px solid #e0e6ed;border-radius:12px;
+ padding:12px;display:flex;align-items:center;gap:10px;
+ text-align:left;cursor:pointer;color:#123c69;
+ box-shadow:0 2px 8px #0000000d
+}
+.action-icon{
+ min-width:38px;height:38px;border-radius:9px;
+ background:#eaf2fc;display:flex;align-items:center;
+ justify-content:center;font-size:18px
+}
+.action-content strong{display:block;font-size:14px}
+.action-content small{display:block;color:#697586;font-size:11px;margin-top:3px}
+
+.search-section{margin-top:20px;scroll-margin-top:70px}
+.search-section h2{color:#123c69;font-size:20px}
+.search-bar-wrap{display:flex;gap:8px}
+.search{
+ flex:1;min-width:0;padding:12px 14px;
+ border:1px solid #ccc;border-radius:8px;font-size:14px
+}
+.btn{
+ background:#123c69;color:white;padding:12px 18px;
+ border:0;border-radius:7px;cursor:pointer;font-weight:bold
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #222;
+.room-card{
+ background:white;padding:16px;margin-top:14px;
+ border-radius:12px;box-shadow:0 2px 10px #00000014;
+ border:2px solid transparent;cursor:pointer
+}
+.room-card.selected{border-color:#123c69}
+.room-card h3{margin:0;color:#123c69;font-size:17px}
+.room-gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin:12px 0
+}
+.room-gallery img{
+ width:100%;height:150px;object-fit:cover;border-radius:8px
+}
+.tap-hint{font-size:12px;color:#3985c9;font-weight:600}
+
+.room-detail-box{
+ background:white;border:2px solid #123c69;border-radius:14px;
+ padding:18px;margin-top:18px;box-shadow:0 6px 20px #123c6920
+}
+.detail-header{
+ display:flex;justify-content:space-between;gap:10px;
+ border-bottom:1px solid #e5e9f0;padding-bottom:10px
+}
+.detail-header h3{margin:0;color:#123c69}
+.close-detail-btn{
+ background:#eef2f6;border:0;padding:7px 10px;border-radius:6px
+}
+.detail-meta p{font-size:14px;line-height:1.5}
+.call-link-btn{
+ display:block;text-align:center;text-decoration:none;
+ background:#123c69;color:white;padding:12px;
+ border-radius:8px;font-weight:bold;margin-top:12px
 }
 
-/* COMPACT SINGLE-LINE HEADER */
-header {
-    background: #123c69;
-    color: white;
-    padding: 12px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 900;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+.form-heading{text-align:center;color:#123c69;font-size:23px;margin:35px 0 16px}
+.room-form{
+ max-width:580px;margin:16px auto;padding:20px;
+ background:white;border-radius:14px;
+ box-shadow:0 4px 18px #00000014;
+ display:flex;flex-direction:column;gap:12px;
+ scroll-margin-top:70px
 }
-
-.header-inner {
-    max-width: 680px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+.room-form label{font-weight:600}
+.room-form input:not([type=file]),.room-form textarea{
+ width:100%;padding:13px;border:1px solid #d5dce5;
+ border-radius:8px;font-size:14px;background:#f9fbfd
 }
+.room-form textarea{min-height:105px;resize:vertical}
+#roomImage{display:none}
 
-.brand-title {
-    margin: 0;
-    font-size: 18px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.upload-box{
+ border:2px dashed #3985c9;border-radius:12px;
+ padding:24px 14px;display:flex;flex-direction:column;
+ align-items:center;gap:9px;cursor:pointer;
+ background:#f5f9ff;text-align:center
 }
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
+.upload-icon{font-size:32px}
+.upload-button{
+ background:#123c69;color:white;padding:9px 18px;
+ border-radius:7px;font-size:13px
 }
-
-.user-pill {
-    font-size: 12px;
-    background: rgba(255,255,255,0.15);
-    padding: 5px 9px;
-    border-radius: 20px;
-    white-space: nowrap;
+#imagePreview:empty{display:none}
+#imagePreview{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;margin-top:10px
 }
-
-.login-btn {
-    background: #ffffff;
-    color: #123c69;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
+.preview-item{position:relative}
+.preview-item img{
+ width:100%;height:120px;object-fit:cover;border-radius:8px
 }
-
-/* MAIN CONTAINER */
-.container {
-    padding: 16px;
-    max-width: 680px;
-    margin: auto;
+.remove-image{
+ position:absolute;top:5px;right:5px;
+ background:#d93025;color:white;border:0;
+ width:27px;height:27px;border-radius:50%;cursor:pointer
 }
+#imageCount{font-size:12px;color:#3985c9;font-weight:bold}
 
-/* COMPACT ROW OF TWO BOXES */
-.action-row {
-    max-width: 650px;
-    margin: 14px auto 22px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+.add-room-btn{
+ background:#123c69;color:white;padding:14px;
+ font-size:15px;font-weight:bold;border:0;
+ border-radius:8px;cursor:pointer
 }
+.add-room-btn:disabled{opacity:.6;cursor:not-allowed}
+#formMessage{font-size:13px;text-align:center;line-height:1.5}
+.hidden{display:none!important}
 
-.action-card {
-    width: 100%;
-    background: white;
-    border: 1px solid #e0e6ed;
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    transition: 0.2s;
-    color: #123c69;
-}
-
-.action-card:hover {
-    border-color: #3985c9;
-}
-
-.action-card:active {
-    transform: scale(0.98);
-}
-
-.action-icon {
-    min-width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    background: #eaf2fc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-}
-
-.action-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.action-content strong {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.action-content small {
-    display: block;
-    color: #697586;
-    font-size: 11px;
-    line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* SEARCH SECTION */
-.search-section {
-    margin-top: 20px;
-    scroll-margin-top: 65px;
-}
-
-.search-section h2 {
-    color: #123c69;
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.search-bar-wrap {
-    display: flex;
-    gap: 8px;
-}
-
-.search {
-    flex: 1;
-    padding: 12px 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.btn {
-    background: #123c69;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* ROOM RESULTS */
-.room-card {
-    background: white;
-    padding: 16px;
-    margin-top: 14px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: 0.2s;
-}
-
-.room-card:hover {
-    border-color: #3985c9;
-}
-
-.room-card.selected {
-    border-color: #123c69;
-    background: #f9fcff;
-}
-
-.room-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.room-card h3 {
-    margin: 0;
-    color: #123c69;
-    font-size: 17px;
-}
-
-.rating-badge {
-    background: #fff4d6;
-    color: #b4690e;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.room-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    width: 100%;
-    margin: 12px 0;
-}
-
-.room-gallery img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.tap-hint {
-    font-size: 12px;
-    color: #3985c9;
-    font-weight: 600;
-    margin-top: 6px;
-}
-
-/* SELECTED ROOM DETAIL PANEL */
-.room-detail-box {
-    background: #ffffff;
-    border: 2px solid #123c69;
-    border-radius: 14px;
-    padding: 18px;
-    margin-top: 18px;
-    box-shadow: 0 6px 20px rgba(18, 60, 105, 0.12);
-    scroll-margin-top: 70px;
-}
-
-.detail-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    border-bottom: 1px solid #e5e9f0;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-}
-
-.detail-header h3 {
-    margin: 0;
-    color: #123c69;
-    font-size: 20px;
-}
-
-.close-detail-btn {
-    background: #eef2f6;
-    border: none;
-    color: #333;
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.detail-meta p {
-    margin: 7px 0;
-    font-size: 14px;
-    line-height: 1.45;
-}
-
-.detail-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-}
-
-.call-link-btn {
-    flex: 1;
-    min-width: 140px;
-    text-align: center;
-    text-decoration: none;
-    background: #123c69;
-    color: white;
-    padding: 11px 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.visit-btn {
-    flex: 1;
-    min-width: 140px;
-    background: #e67e22;
-    color: white;
-    border: none;
-    padding: 11px 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-/* FORM */
-.form-heading {
-    text-align: center;
-    color: #123c69;
-    font-size: 23px;
-    margin: 35px 0 16px;
-}
-
-.room-form {
-    max-width: 580px;
-    margin: 16px auto;
-    padding: 20px;
-    background: white;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    scroll-margin-top: 65px;
-}
-
-.room-form label:not(.upload-box) {
-    font-weight: 600;
-}
-
-.room-form input:not([type="file"]),
-.room-form textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d5dce5;
-    border-radius: 8px;
-    font-size: 14px;
-    background: #f9fbfd;
-}
-
-.room-form textarea {
-    min-height: 105px;
-}
-
-.room-form input[type="file"] {
-    display: none;
-}
-
-/* IMAGE UPLOAD */
-.upload-box {
-    border: 2px dashed #3985c9;
-    border-radius: 12px;
-    padding: 24px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    background: #f5f9ff;
-    text-align: center;
-}
-
-.upload-icon {
-    font-size: 32px;
-}
-
-.upload-button {
-    background: #123c69;
-    color: white;
-    padding: 9px 18px;
-    border-radius: 7px;
-    font-size: 13px;
-}
-
-#imagePreview:empty {
-    display: none;
-}
-
-#imagePreview {
-    margin-top: 10px;
-}
-
-.add-room-btn {
-    background: #123c69;
-    color: white;
-    padding: 14px;
-    font-size: 15px;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.add-room-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-/* LOGIN MODAL */
-.modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 1200;
-    padding: 16px;
-}
-
-.modal-backdrop.open {
-    display: flex;
-}
-
-.modal-box {
-    background: white;
-    width: 100%;
-    max-width: 390px;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-}
-
-.modal-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-}
-
-.modal-top h3 {
-    margin: 0;
-    color: #123c69;
-}
-
-.modal-close {
-    background: transparent;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.social-btn {
-    width: 100%;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border: 1px solid #d5dce5;
-    background: #fff;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.social-btn:hover {
-    background: #f5f8fc;
-}
-
-.modal-divider {
-    text-align: center;
-    font-size: 11px;
-    color: #7b8794;
-    margin: 10px 0;
-}
-
-.modal-input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.hidden {
-    display: none;
-}
-
-/* MOBILE */
-@media(max-width:600px) {
-    .brand-title {
-        font-size: 16px;
-    }
-
-    .container {
-        padding: 12px;
-    }
-
-    .action-row {
-        gap: 8px;
-    }
-
-    .action-card {
-        padding: 10px;
-        gap: 8px;
-    }
-
-    .action-icon {
-        min-width: 34px;
-        height: 34px;
-        font-size: 15px;
-    }
-
-    .action-content strong {
-        font-size: 13px;
-    }
-
-    .room-gallery img {
-        height: 135px;
-    }
+@media(max-width:600px){
+ .brand-title{font-size:16px}
+ .container{padding:12px}
+ .action-row{gap:8px}
+ .action-card{padding:10px;gap:8px}
+ .action-icon{min-width:34px;height:34px}
+ .room-gallery img{height:125px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- COMPACT SINGLE-LINE HEADER -->
 <header>
-    <div class="header-inner">
-        <h1 class="brand-title">Find Room India</h1>
-        <div class="header-right">
-            <span class="user-pill" id="userStatus">Guest</span>
-            <button class="login-btn" id="openLoginBtn" type="button">Login</button>
-        </div>
-    </div>
+ <div class="header-inner">
+  <h1 class="brand-title">Find Room India</h1>
+  <div class="header-right">
+   <span class="user-pill">Guest</span>
+   <button class="login-btn" id="loginBtn" type="button">Login</button>
+  </div>
+ </div>
 </header>
 
-<!-- LOGIN MODAL -->
-<div class="modal-backdrop" id="loginModal">
-    <div class="modal-box">
-        <div class="modal-top">
-            <h3>Login / Sign Up</h3>
-            <button class="modal-close" id="closeLoginBtn" type="button">&times;</button>
-        </div>
-
-        <button class="social-btn" type="button" data-provider="Google">
-            <i class="fa-brands fa-google" style="color:#ea4335;"></i> Continue with Google
-        </button>
-        <button class="social-btn" type="button" data-provider="Apple">
-            <i class="fa-brands fa-apple"></i> Continue with Apple
-        </button>
-        <button class="social-btn" type="button" data-provider="Facebook">
-            <i class="fa-brands fa-facebook" style="color:#1877f2;"></i> Continue with Facebook
-        </button>
-
-        <div class="modal-divider">OR PHONE / EMAIL</div>
-
-        <form id="quickLoginForm">
-            <input class="modal-input" type="text" id="loginUserInput" placeholder="Enter phone number or email" required>
-            <button class="btn" style="width:100%; margin-top:0;" type="submit">Continue</button>
-        </form>
-    </div>
-</div>
-
-<!-- MAIN CONTAINER -->
 <div class="container">
 
-    <!-- ROW OF TWO COMPACT ACTION BOXES -->
-    <div class="action-row">
-        <button class="action-card" type="button"
-            onclick="document.getElementById('searchSection').scrollIntoView({behavior:'smooth'})">
-            <div class="action-icon">🔍</div>
-            <div class="action-content">
-                <strong>Find a Room</strong>
-                <small>Search rooms near you</small>
-            </div>
-        </button>
+ <div class="action-row">
+  <button class="action-card" type="button"
+   onclick="document.getElementById('searchSection').scrollIntoView({behavior:'smooth'})">
+   <div class="action-icon">🔍</div>
+   <div class="action-content">
+    <strong>Find a Room</strong>
+    <small>Search rooms near you</small>
+   </div>
+  </button>
 
-        <button class="action-card" type="button"
-            onclick="document.getElementById('roomForm').scrollIntoView({behavior:'smooth'})">
-            <div class="action-icon">🏠</div>
-            <div class="action-content">
-                <strong>List Your Room</strong>
-                <small>Post your room easily</small>
-            </div>
-        </button>
-    </div>
+  <button class="action-card" type="button"
+   onclick="document.getElementById('roomForm').scrollIntoView({behavior:'smooth'})">
+   <div class="action-icon">🏠</div>
+   <div class="action-content">
+    <strong>List Your Room</strong>
+    <small>Post your room easily</small>
+   </div>
+  </button>
+ </div>
 
-    <!-- SEARCH SECTION -->
-    <div class="search-section" id="searchSection">
-        <h2>Find Rental Rooms</h2>
+ <section class="search-section" id="searchSection">
+  <h2>Find Rental Rooms</h2>
 
-        <div class="search-bar-wrap">
-            <input class="search"
-                type="text"
-                id="searchLocation"
-                placeholder="Enter city or location">
+  <div class="search-bar-wrap">
+   <input class="search" type="text" id="searchLocation"
+    placeholder="Enter city or location">
+   <button class="btn" id="searchButton" type="button">Search</button>
+  </div>
 
-            <button class="btn" id="searchButton" type="button">
-                Search
-            </button>
-        </div>
+  <div id="roomDetailBox" class="room-detail-box hidden">
+   <div class="detail-header">
+    <h3 id="detailTitle">Room Title</h3>
+    <button class="close-detail-btn" id="closeDetailBtn" type="button">Close ×</button>
+   </div>
+   <div class="detail-meta">
+    <p><strong>Location:</strong> <span id="detailLocation"></span></p>
+    <p><strong>Monthly Rent:</strong> <span id="detailRent"></span></p>
+    <p><strong>Description:</strong> <span id="detailDescription"></span></p>
+    <p><strong>Owner Contact:</strong> <span id="detailContact"></span></p>
+   </div>
+   <a id="detailCallBtn" class="call-link-btn" href="#">📞 Call Owner</a>
+  </div>
 
-        <!-- SELECTED ROOM DETAILS (OPENS WHEN A ROOM CARD IS CLICKED) -->
-        <div id="roomDetailBox" class="room-detail-box hidden">
-            <div class="detail-header">
-                <h3 id="detailTitle">Room Title</h3>
-                <button type="button" class="close-detail-btn" id="closeDetailBtn">Close &times;</button>
-            </div>
-
-            <div class="detail-meta">
-                <p><strong>Rating:</strong> <span id="detailRating">★ 4.5 / 5</span></p>
-                <p><strong>Location:</strong> <span id="detailLocation">-</span></p>
-                <p><strong>Monthly Rent:</strong> <span id="detailRent">-</span></p>
-                <p><strong>Description:</strong> <span id="detailDescription">-</span></p>
-                <p><strong>Owner Contact:</strong> <span id="detailContact">-</span></p>
-            </div>
-
-            <div class="detail-actions">
-                <a id="detailCallBtn" href="#" class="call-link-btn">📞 Call Owner</a>
-                <button type="button" id="detailVisitBtn" class="visit-btn">📅 Request Visit</button>
-            </div>
-        </div>
-
-        <div id="roomResults"></div>
-    </div>
-
+  <div id="roomResults"></div>
+ </section>
 </div>
 
-<!-- ROOM LISTING FORM -->
 <h2 class="form-heading">List Your Room</h2>
 
 <form id="roomForm" class="room-form">
 
-    <label class="upload-box" for="roomImage">
-        <span class="upload-icon">📷</span>
-        <strong>Upload Room Images</strong>
-        <small>Choose multiple photos of your room (Max 5)</small>
-        <span class="upload-button">Choose Images</span>
-        <div id="imagePreview" class="room-gallery"></div>
-    </label>
+ <label for="roomImage" class="upload-box">
+  <span class="upload-icon">📷</span>
+  <strong>Upload Room Images</strong>
+  <small>Select photos one by one or together (Maximum 5)</small>
+  <span class="upload-button">Choose Images</span>
+  <span id="imageCount">0 / 5 images selected</span>
+ </label>
 
-    <input type="file"
-        id="roomImage"
-        accept="image/*"
-        multiple>
+ <input type="file" id="roomImage" accept="image/*" multiple>
+ <div id="imagePreview"></div>
 
-    <h3>Room Information</h3>
+ <h3>Room Information</h3>
 
-    <label for="roomTitle">Room Title</label>
-    <input type="text" id="roomTitle"
-        placeholder="Enter room title" required>
+ <label for="roomTitle">Room Title</label>
+ <input type="text" id="roomTitle" placeholder="Enter room title" required>
 
-    <label for="location">Location</label>
-    <input type="text" id="location"
-        placeholder="Enter city or location" required>
+ <label for="location">Location</label>
+ <input type="text" id="location" placeholder="Enter city or location" required>
 
-    <label for="rent">Monthly Rent (₹)</label>
-    <input type="number" id="rent"
-        placeholder="Enter monthly rent" required>
+ <label for="rent">Monthly Rent (₹)</label>
+ <input type="number" id="rent" min="1" placeholder="Enter monthly rent" required>
 
-    <label for="description">Room Description</label>
-    <textarea id="description"
-        placeholder="Describe your room" required></textarea>
+ <label for="description">Room Description</label>
+ <textarea id="description" placeholder="Describe your room" required></textarea>
 
-    <label for="contact">Contact Number</label>
-    <input type="tel" id="contact"
-        placeholder="Enter contact number" required>
+ <label for="contact">Contact Number</label>
+ <input type="tel" id="contact" placeholder="Enter contact number" required>
 
-    <button type="submit" class="add-room-btn">
-        Submit Room
-    </button>
+ <button type="submit" class="add-room-btn" id="submitButton">
+  Submit Room
+ </button>
 
+ <div id="formMessage"></div>
 </form>
 
-<!-- FIREBASE AND CLOUDINARY -->
 <script type="module">
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
 import {
-    getFirestore,
-    collection,
-    getDocs,
-    addDoc,
-    serverTimestamp
+ getFirestore,
+ collection,
+ getDocs,
+ addDoc,
+ serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-// CLOUDINARY CONFIGURATION
+/* CLOUDINARY SETTINGS */
 const CLOUD_NAME = "qasxpppq";
 const UPLOAD_PRESET = "roomfinder_upload";
 
-// FIREBASE CONFIGURATION
+/* FIREBASE SETTINGS */
 const firebaseConfig = {
-    apiKey: "AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
-    authDomain: "roomfinder-india-1a18f.firebaseapp.com",
-    projectId: "roomfinder-india-1a18f",
-    storageBucket: "roomfinder-india-1a18f.firebasestorage.app",
-    messagingSenderId: "289295264571",
-    appId: "1:289295264571:web:66dc2493eb9a1c9203251e"
+ apiKey: "AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
+ authDomain: "roomfinder-india-1a18f.firebaseapp.com",
+ projectId: "roomfinder-india-1a18f",
+ storageBucket: "roomfinder-india-1a18f.firebasestorage.app",
+ messagingSenderId: "289295264571",
+ appId: "1:289295264571:web:66dc2493eb9a1c9203251e"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// HTML ELEMENTS
+/* ELEMENTS */
 const roomResults = document.getElementById("roomResults");
 const searchLocation = document.getElementById("searchLocation");
 const searchButton = document.getElementById("searchButton");
 const roomForm = document.getElementById("roomForm");
 const roomImage = document.getElementById("roomImage");
-const submitButton = roomForm.querySelector('button[type="submit"]');
 const imagePreview = document.getElementById("imagePreview");
+const imageCount = document.getElementById("imageCount");
+const submitButton = document.getElementById("submitButton");
+const formMessage = document.getElementById("formMessage");
 
 const roomDetailBox = document.getElementById("roomDetailBox");
 const closeDetailBtn = document.getElementById("closeDetailBtn");
-const detailTitle = document.getElementById("detailTitle");
-const detailRating = document.getElementById("detailRating");
-const detailLocation = document.getElementById("detailLocation");
-const detailRent = document.getElementById("detailRent");
-const detailDescription = document.getElementById("detailDescription");
-const detailContact = document.getElementById("detailContact");
-const detailCallBtn = document.getElementById("detailCallBtn");
-const detailVisitBtn = document.getElementById("detailVisitBtn");
-
-const loginModal = document.getElementById("loginModal");
-const openLoginBtn = document.getElementById("openLoginBtn");
-const closeLoginBtn = document.getElementById("closeLoginBtn");
-const quickLoginForm = document.getElementById("quickLoginForm");
-const userStatus = document.getElementById("userStatus");
 
 let allRooms = [];
 let selectedImages = [];
 let activeDetailRoom = null;
 
-// LOGIN MODAL HANDLERS
-openLoginBtn.addEventListener("click", () => loginModal.classList.add("open"));
-closeLoginBtn.addEventListener("click", () => loginModal.classList.remove("open"));
-loginModal.addEventListener("click", (e) => {
-    if (e.target === loginModal) loginModal.classList.remove("open");
+/* LOGIN - LATER */
+document.getElementById("loginBtn").addEventListener("click", () => {
+ alert("Login feature will be available soon.");
 });
 
-function setLoggedInUser(label) {
-    userStatus.textContent = label;
-    openLoginBtn.textContent = "Switch";
-    loginModal.classList.remove("open");
+/* IMAGE PREVIEW */
+function updateImagePreview() {
+ imagePreview.innerHTML = "";
+
+ imageCount.textContent =
+ selectedImages.length + " / 5 images selected";
+
+ selectedImages.forEach((file, index) => {
+  const item = document.createElement("div");
+  item.className = "preview-item";
+
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  img.alt = "Room photo " + (index + 1);
+
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.className = "remove-image";
+  removeBtn.textContent = "×";
+  removeBtn.title = "Remove image";
+
+  removeBtn.addEventListener("click", () => {
+   URL.revokeObjectURL(img.src);
+   selectedImages.splice(index, 1);
+   updateImagePreview();
+  });
+
+  item.append(img, removeBtn);
+  imagePreview.appendChild(item);
+ });
 }
 
-document.querySelectorAll(".social-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        setLoggedInUser(btn.dataset.provider + " User");
-    });
+roomImage.addEventListener("change", () => {
+ const newFiles = Array.from(roomImage.files);
+
+ for (const file of newFiles) {
+  if (selectedImages.length >= 5) {
+   alert("Maximum 5 images allowed.");
+   break;
+  }
+
+  if (!file.type.startsWith("image/")) {
+   alert("Please select valid image files only.");
+   continue;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+   alert(file.name + " is larger than 5 MB.");
+   continue;
+  }
+
+  selectedImages.push(file);
+ }
+
+ updateImagePreview();
+
+ // Clear input so the next selection adds to the existing array.
+ // It does NOT clear selectedImages.
+ roomImage.value = "";
 });
 
-quickLoginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const val = document.getElementById("loginUserInput").value.trim();
-    if (!val) return;
-    setLoggedInUser(val);
-    quickLoginForm.reset();
-});
+/* UPLOAD ALL IMAGES TO CLOUDINARY */
+async function uploadImages(files) {
+ const imageUrls = [];
 
-// DETAIL PANEL HANDLERS
-function showRoomDetails(room, cardElement) {
-    activeDetailRoom = room;
+ for (let i = 0; i < files.length; i++) {
+  const formData = new FormData();
 
-    document.querySelectorAll(".room-card").forEach(el => el.classList.remove("selected"));
-    if (cardElement) cardElement.classList.add("selected");
+  formData.append("file", files[i]);
+  formData.append("upload_preset", UPLOAD_PRESET);
 
-    const ratingVal = room.rating ?? "4.5";
-    const titleText = room.title || room.roomName || "Room";
-    const locText = room.location || room.city || "Not specified";
-    const rentVal = room.rent ?? room.price ?? "N/A";
-    const descText = room.description || "No description provided.";
-    const contactVal = room.contact || "Not provided";
+  const response = await fetch(
+   `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+   {
+    method: "POST",
+    body: formData
+   }
+  );
 
-    detailTitle.textContent = titleText;
-    detailRating.textContent = `★ ${ratingVal} / 5`;
-    detailLocation.textContent = locText;
-    detailRent.textContent = `₹${rentVal} / month`;
-    detailDescription.textContent = descText;
-    detailContact.textContent = contactVal;
+  const result = await response.json();
 
-    const cleanPhone = String(contactVal).replace(/[^+\d]/g, "");
-    detailCallBtn.href = cleanPhone ? `tel:${cleanPhone}` : "#";
+  if (!response.ok) {
+   throw new Error(
+    result.error?.message || "Image upload failed."
+   );
+  }
 
-    roomDetailBox.classList.remove("hidden");
-    roomDetailBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (!result.secure_url) {
+   throw new Error("Cloudinary did not return an image URL.");
+  }
+
+  imageUrls.push(result.secure_url);
+
+  submitButton.textContent =
+   `Uploading image ${i + 1} of ${files.length}...`;
+ }
+
+ return imageUrls;
+}
+
+/* DISPLAY ROOM DETAILS */
+function showRoomDetails(room, card) {
+ activeDetailRoom = room;
+
+ document.querySelectorAll(".room-card").forEach(el => {
+  el.classList.remove("selected");
+ });
+
+ card.classList.add("selected");
+
+ document.getElementById("detailTitle").textContent =
+  room.title || "Room";
+
+ document.getElementById("detailLocation").textContent =
+  room.location || room.city || "Not specified";
+
+ document.getElementById("detailRent").textContent =
+  "₹" + (room.rent ?? room.price ?? "N/A") + " / month";
+
+ document.getElementById("detailDescription").textContent =
+  room.description || "No description provided.";
+
+ const contact = room.contact || "Not provided";
+
+ document.getElementById("detailContact").textContent = contact;
+
+ const phone = String(contact).replace(/[^\d+]/g, "");
+
+ document.getElementById("detailCallBtn").href =
+  phone ? "tel:" + phone : "#";
+
+ roomDetailBox.classList.remove("hidden");
+ roomDetailBox.scrollIntoView({
+  behavior: "smooth",
+  block: "nearest"
+ });
 }
 
 closeDetailBtn.addEventListener("click", () => {
-    roomDetailBox.classList.add("hidden");
-    document.querySelectorAll(".room-card").forEach(el => el.classList.remove("selected"));
+ roomDetailBox.classList.add("hidden");
+ document.querySelectorAll(".room-card").forEach(el => {
+  el.classList.remove("selected");
+ });
+ activeDetailRoom = null;
 });
 
-detailVisitBtn.addEventListener("click", () => {
-    if (!activeDetailRoom) return;
-    const name = activeDetailRoom.title || activeDetailRoom.roomName || "this room";
-    alert(`Visit request sent for "${name}"!`);
-});
+/* GET ROOM PHOTOS FROM FIRESTORE DATA */
+function getRoomPhotos(room) {
+ let photos = [];
 
-// IMAGE PREVIEW
-roomImage.addEventListener("change", () => {
-    const newFiles = Array.from(roomImage.files);
+ if (Array.isArray(room.images)) photos.push(...room.images);
+ if (Array.isArray(room.imageUrls)) photos.push(...room.imageUrls);
+ if (Array.isArray(room.imageURL)) photos.push(...room.imageURL);
 
-    if (selectedImages.length + newFiles.length > 5) {
-        alert("Maximum 5 images allowed.");
-        roomImage.value = "";
-        return;
-    }
+ if (typeof room.imageUrl === "string") {
+  photos.push(room.imageUrl);
+ }
 
-    const invalidFile = newFiles.find(file =>
-        !file.type.startsWith("image/") ||
-        file.size > 5 * 1024 * 1024
-    );
+ if (typeof room["image URL"] === "string") {
+  photos.push(room["image URL"]);
+ }
 
-    if (invalidFile) {
-        alert("Each image must be a valid image under 5 MB.");
-        roomImage.value = "";
-        return;
-    }
-
-    selectedImages.push(...newFiles);
-    imagePreview.innerHTML = "";
-
-    selectedImages.forEach(file => {
-        const img = document.createElement("img");
-        img.src = URL.createObjectURL(file);
-        img.alt = "Selected room photo";
-        imagePreview.appendChild(img);
-    });
-
-    roomImage.value = "";
-});
-
-// UPLOAD IMAGES TO CLOUDINARY
-async function uploadImages(files) {
-    const imageUrls = [];
-
-    for (const file of files) {
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("upload_preset", UPLOAD_PRESET);
-
-        const response = await fetch(
-            `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-            {
-                method: "POST",
-                body: formData
-            }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                result.error?.message || "Image upload failed"
-            );
-        }
-
-        imageUrls.push(result.secure_url);
-    }
-
-    return imageUrls;
+ return [...new Set(photos.filter(url =>
+  typeof url === "string" &&
+  /^https?:\/\//i.test(url)
+ ))];
 }
 
-// DISPLAY ROOMS
+/* DISPLAY ROOMS */
 function showRooms(rooms) {
-    roomResults.innerHTML = "";
+ roomResults.innerHTML = "";
+ roomDetailBox.classList.add("hidden");
 
-    if (rooms.length === 0) {
-        roomResults.textContent = "No rooms found!";
-        return;
-    }
+ if (rooms.length === 0) {
+  roomResults.textContent = "No rooms found in this location.";
+  return;
+ }
 
-    rooms.forEach(room => {
-        const card = document.createElement("div");
-        card.className = "room-card";
+ rooms.forEach(room => {
+  const card = document.createElement("div");
+  card.className = "room-card";
 
-        const topRow = document.createElement("div");
-        topRow.className = "room-top-row";
+  const title = document.createElement("h3");
+  title.textContent = room.title || "Room";
 
-        const title = document.createElement("h3");
-        title.textContent = room.title || room.roomName || "Room";
+  const gallery = document.createElement("div");
+  gallery.className = "room-gallery";
 
-        const ratingBadge = document.createElement("span");
-        ratingBadge.className = "rating-badge";
-        ratingBadge.textContent = `★ ${room.rating ?? "4.5"}`;
+  const photos = getRoomPhotos(room);
 
-        topRow.append(title, ratingBadge);
-        card.appendChild(topRow);
+  if (photos.length > 0) {
+   photos.forEach(url => {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Room photo";
+    img.loading = "lazy";
 
-        // COLLECT ALL IMAGE URLS
-        let photos = [];
+    img.onerror = () => {
+     img.alt = "Image could not be loaded";
+    };
 
-        if (Array.isArray(room.images)) photos.push(...room.images);
-        if (Array.isArray(room.imageUrls)) photos.push(...room.imageUrls);
-        if (Array.isArray(room.imageURL)) photos.push(...room.imageURL);
-        if (typeof room.imageUrl === "string") photos.push(room.imageUrl);
-        if (typeof room["image URL"] === "string") photos.push(room["image URL"]);
+    gallery.appendChild(img);
+   });
+  } else {
+   const noImage = document.createElement("p");
+   noImage.textContent = "No images available";
+   gallery.appendChild(noImage);
+  }
 
-        // REMOVE DUPLICATES
-        photos = [...new Set(
-            photos.filter(url =>
-                typeof url === "string" &&
-                url.startsWith("https://")
-            )
-        )];
+  const location = document.createElement("p");
+  location.textContent =
+   "Location: " + (room.location || room.city || "Not specified");
 
-        // IMAGE GALLERY
-        const gallery = document.createElement("div");
-        gallery.className = "room-gallery";
+  const rent = document.createElement("p");
+  rent.textContent =
+   "Monthly Rent: ₹" + (room.rent ?? room.price ?? "N/A");
 
-        photos.forEach(url => {
-            const img = document.createElement("img");
-            img.src = url;
-            img.alt = "Room photo";
-            img.loading = "lazy";
-            gallery.appendChild(img);
-        });
+  const hint = document.createElement("div");
+  hint.className = "tap-hint";
+  hint.textContent = "Tap to view full room details";
 
-        if (photos.length > 0) {
-            card.appendChild(gallery);
-        } else {
-            const noImage = document.createElement("p");
-            noImage.textContent = "No images available";
-            card.appendChild(noImage);
-        }
+  card.append(title, gallery, location, rent, hint);
 
-        const location = document.createElement("p");
-        location.textContent = "Location: " + (room.location || room.city || "");
+  card.addEventListener("click", () => {
+   showRoomDetails(room, card);
+  });
 
-        const rent = document.createElement("p");
-        rent.textContent = "Monthly Rent: ₹" + (room.rent ?? room.price ?? "");
-
-        const hint = document.createElement("div");
-        hint.className = "tap-hint";
-        hint.textContent = "Tap card for full description, ratings & owner call";
-
-        card.append(location, rent, hint);
-
-        card.addEventListener("click", () => {
-            showRoomDetails(room, card);
-        });
-
-        roomResults.appendChild(card);
-    });
+  roomResults.appendChild(card);
+ });
 }
 
-// LOAD ROOMS FROM FIREBASE
+/* LOAD ROOMS FROM FIREBASE */
 async function loadRooms() {
-    try {
-        const snapshot = await getDocs(collection(db, "rooms"));
-        allRooms = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        }));
-        showRooms(allRooms);
-    } catch (error) {
-        console.error("Loading error:", error);
-        roomResults.textContent = "Unable to load rooms.";
-    }
+ roomResults.textContent = "Loading rooms...";
+
+ try {
+  const snapshot = await getDocs(collection(db, "rooms"));
+
+  allRooms = snapshot.docs.map(doc => ({
+   id: doc.id,
+   ...doc.data()
+  }));
+
+  showRooms(allRooms);
+
+ } catch (error) {
+  console.error("Firebase loading error:", error);
+  roomResults.textContent =
+   "Unable to load rooms: " + error.message;
+ }
 }
 
-// SEARCH ROOMS
-searchButton.addEventListener("click", () => {
-    const searchText = searchLocation.value.trim().toLowerCase();
+/* LOCATION-ONLY SEARCH */
+function searchRoomsByLocation() {
+ const searchText =
+  searchLocation.value.trim().toLowerCase();
 
-    if (!searchText) {
-        showRooms(allRooms);
-        return;
-    }
+ if (!searchText) {
+  showRooms(allRooms);
+  return;
+ }
 
-    const filteredRooms = allRooms.filter(room => {
-        const location = (room.location || room.city || "").toLowerCase();
-        return location.includes(searchText);
-    });
+ const filteredRooms = allRooms.filter(room => {
+  const roomLocation = String(
+   room.location || room.city || ""
+  ).trim().toLowerCase();
 
-    showRooms(filteredRooms);
+  return roomLocation.includes(searchText);
+ });
+
+ showRooms(filteredRooms);
+}
+
+searchButton.addEventListener("click", searchRoomsByLocation);
+
+searchLocation.addEventListener("keydown", event => {
+ if (event.key === "Enter") {
+  event.preventDefault();
+  searchRoomsByLocation();
+ }
 });
 
-// ADD ROOM AND UPLOAD PHOTOS
-roomForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+/* SUBMIT ROOM FORM */
+roomForm.addEventListener("submit", async event => {
+ event.preventDefault();
 
-    const files = selectedImages;
+ if (selectedImages.length === 0) {
+  alert("Please select at least one room image.");
+  return;
+ }
 
-    if (files.length === 0) {
-        alert("Please select at least one room image.");
-        return;
-    }
+ if (selectedImages.length > 5) {
+  alert("Maximum 5 images allowed.");
+  return;
+ }
 
-    if (files.length > 5) {
-        alert("Please select maximum 5 images.");
-        return;
-    }
+ const title = document.getElementById("roomTitle").value.trim();
+ const location = document.getElementById("location").value.trim();
+ const rent = Number(document.getElementById("rent").value);
+ const description = document.getElementById("description").value.trim();
+ const contact = document.getElementById("contact").value.trim();
 
-    const invalidFile = files.find(file =>
-        !file.type.startsWith("image/") ||
-        file.size > 5 * 1024 * 1024
-    );
+ if (!title || !location || !rent || !description || !contact) {
+  alert("Please fill all room details.");
+  return;
+ }
 
-    if (invalidFile) {
-        alert("Each image must be a valid image under 5 MB.");
-        return;
-    }
+ if (rent <= 0) {
+  alert("Please enter a valid monthly rent.");
+  return;
+ }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Uploading Images...";
+ submitButton.disabled = true;
+ formMessage.textContent = "Preparing your room listing...";
 
-    try {
-        const imageUrls = await uploadImages(files);
+ try {
+  // STEP 1: Upload every selected image
+  const imageUrls = await uploadImages(selectedImages);
 
-        const roomData = {
-            title: document.getElementById("roomTitle").value.trim(),
-            location: document.getElementById("location").value.trim(),
-            rent: Number(document.getElementById("rent").value),
-            description: document.getElementById("description").value.trim(),
-            contact: document.getElementById("contact").value.trim(),
-            rating: 4.5,
-            imageUrl: imageUrls[0],
-            images: imageUrls,
-            created: serverTimestamp()
-        };
+  if (imageUrls.length !== selectedImages.length) {
+   throw new Error("Some images were not uploaded.");
+  }
 
-        submitButton.textContent = "Saving Room...";
-        await addDoc(collection(db, "rooms"), roomData);
+  // STEP 2: Prepare room data
+  const roomData = {
+   title: title,
+   location: location,
+   rent: rent,
+   description: description,
+   contact: contact,
 
-        alert("Room and all photos uploaded successfully!");
+   // Save every image URL
+   images: imageUrls,
 
-        roomForm.reset();
-        selectedImages = [];
-        imagePreview.innerHTML = "";
+   // Keep first image for older code compatibility
+   imageUrl: imageUrls[0],
 
-        await loadRooms();
-    } catch (error) {
-        console.error("Upload error:", error);
-        alert("Error: " + error.message);
-    } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Room";
-    }
+   created: serverTimestamp()
+  };
+
+  // STEP 3: Save room to Firestore
+  submitButton.textContent = "Saving room...";
+
+  await addDoc(collection(db, "rooms"), roomData);
+
+  formMessage.textContent =
+   "Success! Your room and all photos have been uploaded.";
+
+  formMessage.style.color = "green";
+
+  // STEP 4: Reset form after successful save
+  selectedImages = [];
+  roomForm.reset();
+  updateImagePreview();
+
+  // STEP 5: Refresh room list
+  await loadRooms();
+
+  window.scrollTo({
+   top: document.getElementById("searchSection").offsetTop,
+   behavior: "smooth"
+  });
+
+ } catch (error) {
+  console.error("Room submission error:", error);
+
+  formMessage.textContent =
+   "Submission failed: " + error.message;
+
+  formMessage.style.color = "red";
+
+ } finally {
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit Room";
+ }
 });
 
-// INITIAL LOAD
+/* INITIAL LOAD */
+updateImagePreview();
 loadRooms();
 
 </script>
-
 </body>
 </html>
