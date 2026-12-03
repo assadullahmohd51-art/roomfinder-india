@@ -1,9 +1,4 @@
 
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -184,6 +179,15 @@ body {
     font-size: 14px;
 }
 
+.clear-search-btn {
+    border: none;
+    background: transparent;
+    color: #718096;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+}
+
 .category-row {
     display: flex;
     gap: 15px;
@@ -261,6 +265,16 @@ body {
 .tag-available {
     color: #38a169;
     font-weight: 600;
+}
+
+.empty-state {
+    background: #ffffff;
+    margin: 20px 15px;
+    padding: 28px 20px;
+    border-radius: 14px;
+    text-align: center;
+    color: #4a5568;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
 /* DETAIL VIEW STYLING */
@@ -441,7 +455,10 @@ body {
                 <div class="search-container">
                     <div class="search-bar">
                         <i class="fa-solid fa-magnifying-glass" style="color:#a0aec0;"></i>
-                        <input type="text" id="searchLocation" placeholder="Search for PG, Flat, Hostel in Koramangala...">
+                        <input type="text" id="searchLocation" placeholder="Search location, PG, Flat (e.g. Koramangala, HSR)..." autocomplete="off">
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" title="Clear search" onclick="clearLocationSearch()">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -618,6 +635,44 @@ let currentRole = 'tenant';
 let allRooms = [];
 let selectedImages = [];
 
+const searchLocationInput = document.getElementById("searchLocation");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+function applyLocationSearch() {
+    const query = (searchLocationInput.value || "").trim().toLowerCase();
+    clearSearchBtn.classList.toggle("hidden", query.length === 0);
+
+    if (!query) {
+        showRooms(allRooms, "");
+        return;
+    }
+
+    const filtered = allRooms.filter(room => {
+        const location = (room.location || "").toLowerCase();
+        const title = (room.title || "").toLowerCase();
+        const description = (room.description || "").toLowerCase();
+        return location.includes(query) || title.includes(query) || description.includes(query);
+    });
+
+    showRooms(filtered, query);
+}
+
+searchLocationInput.addEventListener("input", applyLocationSearch);
+
+window.clearLocationSearch = () => {
+    searchLocationInput.value = "";
+    applyLocationSearch();
+    searchLocationInput.focus();
+};
+
+function setActiveNav(navId) {
+    document.querySelectorAll(".bottom-nav .nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+    const target = document.getElementById(navId);
+    if (target) target.classList.add("active");
+}
+
 // NAVIGATION LOGIC
 window.proceedToRole = () => {
     document.getElementById('screenAuth').classList.add('hidden');
@@ -658,11 +713,24 @@ window.switchNav = (tab) => {
     document.getElementById('viewAnalytics').classList.add('hidden');
 
     if (currentRole === 'tenant') {
-        if (tab === 'home') document.getElementById('viewTenantHome').classList.remove('hidden');
-        else if (tab === 'third') document.getElementById('viewBookings').classList.remove('hidden');
+        if (tab === 'home') {
+            document.getElementById('viewTenantHome').classList.remove('hidden');
+            setActiveNav('navHome');
+        } else if (tab === 'secondary') {
+            document.getElementById('viewTenantHome').classList.remove('hidden');
+            setActiveNav('navSecondary');
+        } else if (tab === 'third') {
+            document.getElementById('viewBookings').classList.remove('hidden');
+            setActiveNav('navBookings');
+        }
     } else {
-        if (tab === 'home' || tab === 'secondary') document.getElementById('viewOwnerListings').classList.remove('hidden');
-        else if (tab === 'third') document.getElementById('viewAnalytics').classList.remove('hidden');
+        if (tab === 'home' || tab === 'secondary') {
+            document.getElementById('viewOwnerListings').classList.remove('hidden');
+            setActiveNav(tab === 'home' ? 'navHome' : 'navSecondary');
+        } else if (tab === 'third') {
+            document.getElementById('viewAnalytics').classList.remove('hidden');
+            setActiveNav('navBookings');
+        }
     }
 };
 
@@ -679,12 +747,22 @@ window.resetApp = () => {
     document.getElementById('screenAuth').classList.remove('hidden');
 };
 
-// DISPLAY ROOMS (TENANT VIEW)
-function showRooms(rooms) {
+// DISPLAY ROOMS (TENANT & OWNER VIEWS)
+function showRooms(rooms, searchQuery = "") {
     const roomResults = document.getElementById("roomResults");
     const ownerList = document.getElementById("ownerPropertiesList");
     roomResults.innerHTML = "";
     ownerList.innerHTML = "";
+
+    if (rooms.length === 0) {
+        roomResults.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-location-dot" style="font-size:26px; color:#a0aec0; margin-bottom:8px;"></i>
+                <p style="font-weight:600; color:#1a202c;">No rooms found${searchQuery ? ` for "${searchQuery}"` : ""}</p>
+                <p style="font-size:12px; color:#718096; margin-top:4px;">Try another area, city, or room keyword.</p>
+            </div>
+        `;
+    }
 
     rooms.forEach(room => {
         let photos = room.images || [room.imageUrl] || [];
@@ -726,7 +804,7 @@ function showRooms(rooms) {
         ownerList.appendChild(ownerCard);
     });
 
-    document.getElementById('ownerTotalProp').textContent = rooms.length;
+    document.getElementById('ownerTotalProp').textContent = allRooms.length;
 }
 
 function openRoomDetail(room, photos) {
@@ -794,7 +872,7 @@ async function loadRooms() {
     try {
         const snapshot = await getDocs(collection(db, "rooms"));
         allRooms = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        showRooms(allRooms);
+        applyLocationSearch();
     } catch (err) {
         console.error(err);
     }
