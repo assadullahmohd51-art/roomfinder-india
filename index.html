@@ -7,6 +7,10 @@
 <title>RoomFinder India</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -14,18 +18,102 @@ body {
     color: #222;
 }
 
+/* HEADER */
 header {
     background: #123c69;
     color: white;
-    padding: 22px;
+    padding: 25px 15px;
     text-align: center;
 }
 
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #dce8f5;
+}
+
+/* MAIN CONTAINER */
 .container {
     padding: 20px;
-    max-width: 600px;
+    max-width: 650px;
     margin: auto;
-    box-sizing: border-box;
+}
+
+/* VERTICAL ACTION CARDS */
+.action-section {
+    max-width: 600px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.action-card {
+    width: 100%;
+    background: white;
+    border: 1px solid #e0e6ed;
+    border-radius: 15px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    transition: 0.2s;
+    color: #123c69;
+}
+
+.action-card:active {
+    transform: scale(0.98);
+}
+
+.action-icon {
+    min-width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background: #eaf2fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+}
+
+.action-content {
+    flex: 1;
+}
+
+.action-content strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.action-content small {
+    display: block;
+    color: #697586;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.action-arrow {
+    font-size: 24px;
+    color: #3985c9;
+}
+
+/* SEARCH SECTION */
+.search-section {
+    margin-top: 35px;
+    scroll-margin-top: 20px;
+}
+
+.search-section h2 {
+    color: #123c69;
+    font-size: 23px;
 }
 
 .search {
@@ -33,10 +121,10 @@ header {
     padding: 14px;
     border: 1px solid #ccc;
     border-radius: 8px;
-    box-sizing: border-box;
+    font-size: 15px;
 }
 
-.btn, .add-room-btn {
+.btn {
     background: #123c69;
     color: white;
     padding: 13px 20px;
@@ -46,18 +134,40 @@ header {
     cursor: pointer;
 }
 
-.welcome {
+/* ROOM RESULTS */
+.room-card {
     background: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-top: 20px;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
 }
 
+.room-card h3 {
+    color: #123c69;
+}
+
+.room-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin: 12px 0;
+}
+
+.room-gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* FORM */
 .form-heading {
     text-align: center;
     color: #123c69;
-    font-size: 26px;
-    margin: 30px 0 20px;
+    font-size: 25px;
+    margin: 35px 0 20px;
 }
 
 .room-form {
@@ -70,7 +180,7 @@ header {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    box-sizing: border-box;
+    scroll-margin-top: 20px;
 }
 
 .room-form label:not(.upload-box) {
@@ -83,7 +193,6 @@ header {
     padding: 14px;
     border: 1px solid #d5dce5;
     border-radius: 8px;
-    box-sizing: border-box;
     font-size: 15px;
     background: #f9fbfd;
 }
@@ -96,6 +205,7 @@ header {
     display: none;
 }
 
+/* IMAGE UPLOAD */
 .upload-box {
     border: 2px dashed #3985c9;
     border-radius: 12px;
@@ -120,39 +230,6 @@ header {
     border-radius: 7px;
 }
 
-.add-room-btn {
-    padding: 15px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.add-room-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.room-card {
-    background: white;
-    padding: 18px;
-    margin-top: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-}
-
-.room-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    width: 100%;
-}
-
-.room-gallery img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
 #imagePreview:empty {
     display: none;
 }
@@ -161,10 +238,44 @@ header {
     margin-top: 10px;
 }
 
+.add-room-btn {
+    background: #123c69;
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-room-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* MOBILE */
 @media(max-width:600px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .action-card {
+        padding: 19px 15px;
+    }
+
     .room-form {
         margin: 15px 10px;
         padding: 18px;
+    }
+
+    .room-gallery img {
+        height: 145px;
     }
 }
 </style>
@@ -172,53 +283,84 @@ header {
 
 <body>
 
+<!-- HEADER -->
 <header>
     <h1>RoomFinder India</h1>
     <p>Find Your Room, Anywhere in India</p>
 </header>
 
+<!-- ACTION CARDS -->
 <div class="container">
 
-    <h2>Find Rental Rooms</h2>
+    <div class="action-section">
 
-    <input class="search"
-        type="text"
-        id="searchLocation"
-        placeholder="Enter city or location">
+        <button class="action-card" type="button"
+            onclick="document.getElementById('searchSection').scrollIntoView({behavior:'smooth'})">
 
-    <button class="btn" id="searchButton" type="button">
-        Search Rooms
-    </button>
+            <div class="action-icon">🔍</div>
 
-    <div id="roomResults"></div>
+            <div class="action-content">
+                <strong>Find a Room</strong>
+                <small>Discover affordable rooms and rental spaces near you.</small>
+            </div>
 
-    <div class="welcome">
-        <h2>Welcome to RoomFinder!</h2>
-        <p>
-            Find affordable rooms, flats and rental
-            accommodations in Kargil, Leh, Jammu
-            & Kashmir and all over India.
-        </p>
+            <span class="action-arrow">›</span>
 
-        <button class="btn" type="button"
-            onclick="document.getElementById('roomForm').scrollIntoView({behavior:'smooth'})">
-            List Your Room
         </button>
+
+        <button class="action-card" type="button"
+            onclick="document.getElementById('roomForm').scrollIntoView({behavior:'smooth'})">
+
+            <div class="action-icon">🏠</div>
+
+            <div class="action-content">
+                <strong>List Your Room</strong>
+                <small>Post your room and connect with people looking for rentals.</small>
+            </div>
+
+            <span class="action-arrow">›</span>
+
+        </button>
+
+    </div>
+
+    <!-- SEARCH SECTION -->
+    <div class="search-section" id="searchSection">
+
+        <h2>Find Rental Rooms</h2>
+
+        <input class="search"
+            type="text"
+            id="searchLocation"
+            placeholder="Enter city or location">
+
+        <button class="btn" id="searchButton" type="button">
+            Search Rooms
+        </button>
+
+        <div id="roomResults"></div>
+
     </div>
 
 </div>
 
+<!-- ROOM LISTING FORM -->
 <h2 class="form-heading">List Your Room</h2>
 
 <form id="roomForm" class="room-form">
 
     <label class="upload-box" for="roomImage">
+
         <span class="upload-icon">📷</span>
+
         <strong>Upload Room Images</strong>
+
         <small>Choose multiple photos of your room</small>
+
         <span class="upload-button">Choose Images</span>
 
         <div id="imagePreview" class="room-gallery"></div>
+
     </label>
 
     <input type="file"
@@ -254,6 +396,7 @@ header {
 
 </form>
 
+<!-- FIREBASE AND CLOUDINARY -->
 <script type="module">
 
 import { initializeApp } from
@@ -295,18 +438,16 @@ const submitButton = roomForm.querySelector('button[type="submit"]');
 const imagePreview = document.getElementById("imagePreview");
 
 let allRooms = [];
-
-// STORE ALL SELECTED IMAGES
 let selectedImages = [];
 
-// IMAGE PREVIEW - MULTIPLE SELECTION FIX
+// IMAGE PREVIEW
 roomImage.addEventListener("change", () => {
 
     const newFiles = Array.from(roomImage.files);
 
     if (selectedImages.length + newFiles.length > 5) {
-        alert("Maximum 5 images allowed. You can add " +
-            (5 - selectedImages.length) + " more images.");
+
+        alert("Maximum 5 images allowed.");
 
         roomImage.value = "";
         return;
@@ -318,18 +459,18 @@ roomImage.addEventListener("change", () => {
     );
 
     if (invalidFile) {
+
         alert("Each image must be a valid image under 5 MB.");
+
         roomImage.value = "";
         return;
     }
 
-    // ADD NEW PHOTOS WITHOUT REMOVING OLD PHOTOS
     selectedImages.push(...newFiles);
 
-    // UPDATE PREVIEW
     imagePreview.innerHTML = "";
 
-    selectedImages.forEach((file) => {
+    selectedImages.forEach(file => {
 
         const img = document.createElement("img");
 
@@ -340,7 +481,6 @@ roomImage.addEventListener("change", () => {
 
     });
 
-    // CLEAR INPUT SO USER CAN SELECT MORE PHOTOS
     roomImage.value = "";
 
 });
@@ -368,35 +508,40 @@ async function uploadImages(files) {
         const result = await response.json();
 
         if (!response.ok) {
+
             throw new Error(
                 result.error?.message || "Image upload failed"
             );
+
         }
 
         imageUrls.push(result.secure_url);
+
     }
 
     return imageUrls;
 }
 
-
-// DISPLAY ROOMS - MULTIPLE IMAGES FIX
+// DISPLAY ROOMS
 function showRooms(rooms) {
 
     roomResults.innerHTML = "";
 
     if (rooms.length === 0) {
+
         roomResults.textContent = "No rooms found!";
         return;
     }
 
-    rooms.forEach((room) => {
+    rooms.forEach(room => {
 
         const card = document.createElement("div");
         card.className = "room-card";
 
         const title = document.createElement("h3");
-        title.textContent = room.title || room.roomName || "Room";
+
+        title.textContent =
+            room.title || room.roomName || "Room";
 
         card.appendChild(title);
 
@@ -423,7 +568,7 @@ function showRooms(rooms) {
             photos.push(room["image URL"]);
         }
 
-        // REMOVE DUPLICATES AND INVALID URLS
+        // REMOVE DUPLICATES
         photos = [...new Set(
             photos.filter(url =>
                 typeof url === "string" &&
@@ -431,11 +576,11 @@ function showRooms(rooms) {
             )
         )];
 
-        // DISPLAY IMAGE GALLERY
+        // IMAGE GALLERY
         const gallery = document.createElement("div");
         gallery.className = "room-gallery";
 
-        photos.forEach((url) => {
+        photos.forEach(url => {
 
             const img = document.createElement("img");
 
@@ -448,25 +593,35 @@ function showRooms(rooms) {
         });
 
         if (photos.length > 0) {
+
             card.appendChild(gallery);
+
         } else {
+
             const noImage = document.createElement("p");
+
             noImage.textContent = "No images available";
+
             card.appendChild(noImage);
+
         }
 
         const location = document.createElement("p");
+
         location.textContent =
             "Location: " + (room.location || room.city || "");
 
         const rent = document.createElement("p");
+
         rent.textContent =
             "Monthly Rent: ₹" + (room.rent ?? room.price ?? "");
 
         const description = document.createElement("p");
+
         description.textContent = room.description || "";
 
         const contact = document.createElement("p");
+
         contact.textContent =
             "Contact: " + (room.contact || "");
 
@@ -476,7 +631,6 @@ function showRooms(rooms) {
 
     });
 }
-
 
 // LOAD ROOMS FROM FIREBASE
 async function loadRooms() {
@@ -509,6 +663,7 @@ searchButton.addEventListener("click", () => {
         searchLocation.value.trim().toLowerCase();
 
     if (!searchText) {
+
         showRooms(allRooms);
         return;
     }
@@ -519,9 +674,11 @@ searchButton.addEventListener("click", () => {
             (room.location || room.city || "").toLowerCase();
 
         return location.includes(searchText);
+
     });
 
     showRooms(filteredRooms);
+
 });
 
 // ADD ROOM AND UPLOAD PHOTOS
@@ -529,15 +686,16 @@ roomForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
-    // USE STORED PHOTOS, NOT INPUT FILE LIST
     const files = selectedImages;
 
     if (files.length === 0) {
+
         alert("Please select at least one room image.");
         return;
     }
 
     if (files.length > 5) {
+
         alert("Please select maximum 5 images.");
         return;
     }
@@ -548,6 +706,7 @@ roomForm.addEventListener("submit", async (e) => {
     );
 
     if (invalidFile) {
+
         alert("Each image must be a valid image under 5 MB.");
         return;
     }
@@ -573,10 +732,8 @@ roomForm.addEventListener("submit", async (e) => {
 
             contact: document.getElementById("contact").value.trim(),
 
-            // FIRST IMAGE URL
             imageUrl: imageUrls[0],
 
-            // ALL IMAGE URLS
             images: imageUrls,
 
             created: serverTimestamp()
@@ -590,9 +747,11 @@ roomForm.addEventListener("submit", async (e) => {
 
         alert("Room and all photos uploaded successfully!");
 
-        // RESET FORM AND SELECTED PHOTOS
+        // RESET FORM
         roomForm.reset();
+
         selectedImages = [];
+
         imagePreview.innerHTML = "";
 
         // STEP 4: RELOAD ROOM LIST
@@ -607,6 +766,7 @@ roomForm.addEventListener("submit", async (e) => {
     } finally {
 
         submitButton.disabled = false;
+
         submitButton.textContent = "Submit Room";
 
     }
