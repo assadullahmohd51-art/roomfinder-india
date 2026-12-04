@@ -149,7 +149,23 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;align-
  </button>
  <div style="text-align:center;margin:15px 0;color:#a0aec0;font-size:12px">OR</div>
  <input type="text" id="loginInput" placeholder="Mobile Number or Email" style="width:100%;padding:14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:12px">
+ <input
+ type="password"
+ id="loginPassword"
+ placeholder="Enter Password"
+ style="width:100%;padding:14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:12px"
+>
  <button type="button" class="auth-btn auth-btn-primary" onclick="continueLogin()">Continue</button>
+
+ <button type="button" class="auth-btn" onclick="emailRegister()">
+    <i class="fa-solid fa-user-plus"></i>
+    Create New Account
+</button>
+
+<button type="button" onclick="forgotPassword()" 
+style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:pointer">
+    Forgot Password?
+</button>
  <p style="text-align:center;font-size:11px;color:#718096;margin-top:8px">Continue to explore Find Room India</p>
 </div>
 
