@@ -161,10 +161,6 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;min-he
   content:"\f00d";
 }
 
-.facility-option input:checked ~ .facility-status{
-  color:#16a34a;
-}
-
 .facility-option:has(input:checked){
   border-color:#86efac;
   background:#f8fff9;
@@ -650,6 +646,26 @@ function getFacilityValues(prefix="facility"){
   return facilities;
 }
 
+/* FACILITY ICON TOGGLE */
+function initializeFacilityToggles(){
+  document.querySelectorAll(".facility-option").forEach(option=>{
+    const checkbox=option.querySelector('input[type="checkbox"]');
+    const statusIcon=option.querySelector(".facility-status");
+
+    if(!checkbox || !statusIcon)return;
+
+    function updateIcon(){
+      statusIcon.classList.toggle("fa-check",checkbox.checked);
+      statusIcon.classList.toggle("fa-xmark",!checkbox.checked);
+      statusIcon.style.color=checkbox.checked?"#16a34a":"#dc2626";
+    }
+
+    checkbox.addEventListener("change",updateIcon);
+
+    updateIcon();
+  });
+}
+
 function setFacilityValues(facilities={},prefix="editFacility"){
   const ids={
     bed:"Bed",
@@ -659,34 +675,12 @@ function setFacilityValues(facilities={},prefix="editFacility"){
     backup:"Backup"
   };
 
-  
-/* FACILITY ICON TOGGLE */
-function initializeFacilityToggles(){
-
-  document.querySelectorAll(".facility-option").forEach(option=>{
-
-    const checkbox=option.querySelector('input[type="checkbox"]');
-    const statusIcon=option.querySelector(".facility-status");
-
-    if(!checkbox || !statusIcon)return;
-
-    function updateIcon(){
-      statusIcon.classList.toggle("fa-check",checkbox.checked);
-      statusIcon.classList.toggle("fa-xmark",!checkbox.checked);
-
-      statusIcon.style.color=checkbox.checked?"#16a34a":"#dc2626";
-    }
-
-    checkbox.addEventListener("change",updateIcon);
-
-    updateIcon();
-  });
-}
   facilityDefinitions.forEach(item=>{
     const checkbox=$(prefix+ids[item.key]);
 
     if(checkbox){
       checkbox.checked=facilities?.[item.key]===true;
+      checkbox.dispatchEvent(new Event("change"));
     }
   });
 }
@@ -1619,7 +1613,7 @@ async function openRoomDetail(room,photos){
   $("detailLocation").textContent="Location: "+(room.location||"");
   $("detailDescription").textContent=room.description||"";
 
-  /* UPDATE 3: DISPLAY ROOM FACILITIES */
+  /* DISPLAY ROOM FACILITIES */
   renderRoomFacilities(room.facilities||{});
 
   $("detailStatus").innerHTML=statusHTML(roomStatus(room));
@@ -1720,9 +1714,9 @@ window.submitRoomRating=async function(){
   const user=auth.currentUser;
   console.log("AUTH USER:", auth.currentUser);
 
-console.log("EMAIL VERIFIED:", auth.currentUser?.emailVerified);
+  console.log("EMAIL VERIFIED:", auth.currentUser?.emailVerified);
 
-console.log("TOKEN CLAIMS:", await auth.currentUser?.getIdTokenResult(true));
+  console.log("TOKEN CLAIMS:", await auth.currentUser?.getIdTokenResult(true));
   const room=currentDetailRoom;
 
   if(!user||!user.emailVerified){
@@ -1882,7 +1876,7 @@ roomForm.addEventListener("submit",async e=>{
       description:$("description").value.trim(),
       contact:$("contact").value.trim(),
 
-      /* UPDATE 1: SAVE ADD PROPERTY FACILITIES */
+      /* SAVE ADD PROPERTY FACILITIES */
       facilities:getFacilityValues("facility"),
 
       imageUrl:imageUrls[0],
@@ -1898,6 +1892,7 @@ roomForm.addEventListener("submit",async e=>{
     await setDoc(doc(db,"rooms",pendingSubmissionId),roomData);
 
     roomForm.reset();
+    initializeFacilityToggles();
     imagePreview.innerHTML="";
     selectedImages=[];
 
@@ -1939,7 +1934,7 @@ function openEditProperty(room,focusImages=false){
   $("editDescription").value=room.description||"";
   $("editContact").value=room.contact||"";
 
-  /* UPDATE 2: LOAD EXISTING FACILITIES IN EDIT FORM */
+  /* LOAD EXISTING FACILITIES IN EDIT FORM */
   setFacilityValues(room.facilities||{},"editFacility");
 
   editExistingImageUrls=roomPhotos(room);
@@ -2085,7 +2080,7 @@ $("editRoomForm").addEventListener("submit",async e=>{
       description:$("editDescription").value.trim(),
       contact:$("editContact").value.trim(),
 
-      /* UPDATE 3: SAVE UPDATED EDIT FACILITIES */
+      /* SAVE UPDATED EDIT FACILITIES */
       facilities:getFacilityValues("editFacility"),
 
       images:finalImages,
