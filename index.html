@@ -48,9 +48,115 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;min-he
 .empty-state{background:white;margin:20px;padding:25px;border-radius:14px;text-align:center}
 .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .gallery-grid img{width:100%;height:110px;object-fit:cover;background:#f1f5f9;border-radius:6px}
-.amenities-row{display:flex;justify-content:space-around;padding:15px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin:15px 0}
-.amenity-icon{text-align:center;font-size:11px}
-.amenity-icon i{display:block;font-size:18px;color:#0f2b48;margin-bottom:5px}
+/* ROOM FACILITIES - COMPACT HORIZONTAL BOXES */
+.amenities-row{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:6px;
+  width:100%;
+  padding:14px 0;
+  margin:15px 0;
+  border-top:1px solid #eee;
+  border-bottom:1px solid #eee;
+}
+
+.amenity-box{
+  flex:1;
+  min-width:0;
+  height:76px;
+  border:1px solid #e2e8f0;
+  border-radius:9px;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:5px 2px;
+}
+
+.amenity-box .facility-main-icon{
+  font-size:17px;
+  color:#0f2b48;
+}
+
+.amenity-box .facility-name{
+  font-size:10px;
+  font-weight:600;
+  color:#334155;
+  white-space:nowrap;
+  line-height:1;
+}
+
+.amenity-box .facility-status{
+  font-size:12px;
+}
+
+.facility-status.available{
+  color:#16a34a;
+}
+
+.facility-status.unavailable{
+  color:#dc2626;
+}
+
+/* OWNER FACILITY SELECTOR */
+.facility-picker{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:6px;
+  width:100%;
+  margin:12px 0 18px;
+}
+
+.facility-option{
+  flex:1;
+  min-width:0;
+  height:82px;
+  border:1px solid #e2e8f0;
+  border-radius:9px;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:5px 2px;
+  cursor:pointer;
+}
+
+.facility-option input{
+  display:none;
+}
+
+.facility-option .facility-main-icon{
+  font-size:17px;
+  color:#0f2b48;
+}
+
+.facility-option .facility-name{
+  font-size:10px;
+  font-weight:600;
+  color:#334155;
+  white-space:nowrap;
+  line-height:1;
+}
+
+.facility-option .facility-status{
+  font-size:12px;
+  color:#dc2626;
+}
+
+.facility-option input:checked ~ .facility-status{
+  color:#16a34a;
+}
+
+.facility-option:has(input:checked){
+  border-color:#86efac;
+  background:#f8fff9;
+}
+
+  
 .stats-banner{background:#ebf8ff;border-radius:12px;padding:14px;margin:15px;display:flex;justify-content:space-around;text-align:center;gap:8px}
 .stat-item h4{font-size:11px}
 .stat-item span{font-size:18px;font-weight:bold;color:#0f2b48}
@@ -197,14 +303,8 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;min-he
       <p id="detailStatus" style="margin-top:8px"></p>
       <p id="detailDescription" style="font-size:13px;margin-top:12px"></p>
 
-      <div class="amenities-row">
-        <div class="amenity-icon"><i class="fa-solid fa-bed"></i>Bed</div>
-        <div class="amenity-icon"><i class="fa-solid fa-snowflake"></i>AC</div>
-        <div class="amenity-icon"><i class="fa-solid fa-wifi"></i>WiFi</div>
-        <div class="amenity-icon"><i class="fa-solid fa-utensils"></i>Food</div>
-        <div class="amenity-icon"><i class="fa-solid fa-bolt"></i>Backup</div>
-      </div>
-
+      
+<div class="amenities-row" id="detailFacilities"></div>
       <!-- RATINGS -->
       <div class="section-card" style="margin:12px 0">
         <h3 style="color:#0f2b48">Room Rating</h3>
@@ -432,6 +532,81 @@ function roomPhotos(room){
 function roomStatus(room){
   return ["available","rented","unavailable"].includes(room.status)?room.status:"available";
 }
+
+
+/* ROOM FACILITIES MANAGEMENT */
+
+const facilityDefinitions = [
+  {key:"bed",name:"Bed",icon:"fa-bed"},
+  {key:"ac",name:"AC",icon:"fa-snowflake"},
+  {key:"wifi",name:"Wi-Fi",icon:"fa-wifi"},
+  {key:"food",name:"Food",icon:"fa-utensils"},
+  {key:"backup",name:"Backup",icon:"fa-bolt"}
+];
+
+function getFacilityValues(prefix="facility"){
+  const ids = {
+    bed:"Bed",
+    ac:"AC",
+    wifi:"Wifi",
+    food:"Food",
+    backup:"Backup"
+  };
+
+  const facilities={};
+
+  facilityDefinitions.forEach(item=>{
+    const checkbox=$(prefix+ids[item.key]);
+    facilities[item.key]=checkbox?checkbox.checked:false;
+  });
+
+  return facilities;
+}
+
+function setFacilityValues(facilities={},prefix="editFacility"){
+  const ids = {
+    bed:"Bed",
+    ac:"AC",
+    wifi:"Wifi",
+    food:"Food",
+    backup:"Backup"
+  };
+
+  facilityDefinitions.forEach(item=>{
+    const checkbox=$(prefix+ids[item.key]);
+
+    if(checkbox){
+      checkbox.checked=facilities?.[item.key]===true;
+    }
+  });
+}
+
+function renderRoomFacilities(facilities={}){
+  const container=$("detailFacilities");
+  if(!container)return;
+
+  container.innerHTML=facilityDefinitions.map(item=>{
+    const available=facilities?.[item.key]===true;
+
+    return `
+      <div class="amenity-box">
+        <i class="fa-solid ${item.icon} facility-main-icon"></i>
+
+        <span class="facility-name">
+          ${item.name}
+        </span>
+
+        <i class="fa-solid ${
+          available
+          ? "fa-check facility-status available"
+          : "fa-xmark facility-status unavailable"
+        }"></i>
+      </div>
+    `;
+  }).join("");
+}
+
+  
 function statusLabel(status){
   return status==="rented"?"Rented":status==="unavailable"?"Unavailable":"Available";
 }
@@ -1100,7 +1275,11 @@ roomForm.addEventListener("submit",async e=>{
       rent:Number($("rent").value),
       description:$("description").value.trim(),
       contact:$("contact").value.trim(),
-      imageUrl:imageUrls[0],images:imageUrls,
+
+facilities:getFacilityValues("facility"),
+
+imageUrl:imageUrls[0],
+images:imageUrls,
       ownerUid:auth.currentUser.uid,status:"available",
       views:0,created:serverTimestamp(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()
     };
