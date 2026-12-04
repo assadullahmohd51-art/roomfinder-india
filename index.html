@@ -378,7 +378,8 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-
  createUserWithEmailAndPassword,
  signInWithEmailAndPassword,
  sendPasswordResetEmail,
- sendEmailVerification
+ sendEmailVerification,
+reload
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import {
  getFirestore,
@@ -474,6 +475,7 @@ document.getElementById("loginPassword").value = "";
 
 /* EMAIL LOGIN */
 window.emailLogin = async function() {
+
     const email = document.getElementById("loginInput").value.trim();
     const password = document.getElementById("loginPassword").value;
 
@@ -485,16 +487,24 @@ window.emailLogin = async function() {
     try {
         const result = await signInWithEmailAndPassword(auth, email, password);
 
+        // Refresh latest verification status
+        await reload(result.user);
+
         if (!result.user.emailVerified) {
+
             await signOut(auth);
-            alert("Please verify your email before login.");
+
+            alert("Your email is not verified yet. Please verify your email first.");
+
             return;
         }
 
         window.proceedToRole();
 
     } catch (error) {
+
         alert("Login Error: " + error.message);
+
     }
 };
 
