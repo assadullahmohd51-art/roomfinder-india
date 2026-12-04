@@ -24,6 +24,11 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;align-
 .auth-btn{width:100%;padding:14px;border-radius:12px;border:1px solid #e2e8f0;background:white;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;cursor:pointer}
 .auth-btn-primary{background:#0f2b48;color:white;border:none}
 .auth-btn:disabled{opacity:.6;cursor:not-allowed}
+.password-wrapper{position:relative;width:100%;margin-bottom:12px}
+.password-wrapper input{width:100%;padding:14px 45px 14px 14px;border:1px solid #e2e8f0;border-radius:10px;outline:none;font-size:14px}
+.password-eye{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#718096;cursor:pointer;font-size:17px}
+.auth-input{width:100%;padding:14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:12px;font-size:14px;outline:none}
+.auth-input:focus,.password-wrapper input:focus{border-color:#3182ce}
 .role-card{background:white;border:2px solid #e2e8f0;border-radius:16px;padding:24px;margin-bottom:20px;cursor:pointer;display:flex;align-items:center;gap:16px}
 .role-card:hover,.role-card.selected{border-color:#3182ce;background:#ebf8ff}
 .role-icon{width:50px;height:50px;border-radius:12px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0f2b48}
@@ -63,75 +68,22 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;align-
 .nav-item i{font-size:18px;margin-bottom:2px}
 
 /* SUCCESS POPUP */
-.success-overlay{
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.65);
- display:flex;
- align-items:center;
- justify-content:center;
- z-index:99999;
- pointer-events:auto;
-}
-.success-box{
- background:white;
- width:85%;
- max-width:340px;
- padding:30px 20px;
- border-radius:22px;
- text-align:center;
- position:relative;
- z-index:100000;
- pointer-events:auto;
- animation:successPop .4s ease;
-}
-.success-circle{
- width:90px;
- height:90px;
- background:#dcfce7;
- border-radius:50%;
- margin:0 auto 18px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.success-tick{
- font-size:55px;
- color:#16a34a;
- font-weight:bold;
- animation:tickPop .5s ease;
-}
-@keyframes successPop{
- from{transform:scale(.7);opacity:0}
- to{transform:scale(1);opacity:1}
-}
-@keyframes tickPop{
- 0%{transform:scale(0)}
- 70%{transform:scale(1.2)}
- 100%{transform:scale(1)}
-}
-.success-done{
- background:#0f2b48;
- color:white;
- border:none;
- padding:14px 45px;
- border-radius:10px;
- margin-top:20px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
- position:relative;
- z-index:100001;
- pointer-events:auto;
-}
+.success-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:99999;pointer-events:auto}
+.success-box{background:white;width:85%;max-width:340px;padding:30px 20px;border-radius:22px;text-align:center;position:relative;z-index:100000;pointer-events:auto;animation:successPop .4s ease}
+.success-circle{width:90px;height:90px;background:#dcfce7;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
+.success-tick{font-size:55px;color:#16a34a;font-weight:bold;animation:tickPop .5s ease}
+@keyframes successPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tickPop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.success-done{background:#0f2b48;color:white;border:none;padding:14px 45px;border-radius:10px;margin-top:20px;font-size:16px;font-weight:bold;cursor:pointer;position:relative;z-index:100001}
 </style>
 </head>
 
 <body>
 <div class="app-container">
 
-<!-- LOGIN -->
+<!-- LOGIN SCREEN -->
 <div id="screenAuth" class="screen-auth">
+
  <div class="auth-brand">
   <i class="fa-solid fa-building-user"></i>
   <h1>Find Room India</h1>
@@ -139,56 +91,99 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;align-
  </div>
 
  <button type="button" class="auth-btn" onclick="googleLogin()">
-  <i class="fa-brands fa-google" style="color:#ea4335"></i> Continue with Google
-</button>
- <button type="button" class="auth-btn" onclick="proceedToRole()">
-  <i class="fa-brands fa-apple"></i> Continue with Apple
+  <i class="fa-brands fa-google" style="color:#ea4335"></i>
+  Continue with Google
  </button>
+
  <button type="button" class="auth-btn" onclick="proceedToRole()">
-  <i class="fa-brands fa-facebook" style="color:#1877f2"></i> Continue with Facebook
+  <i class="fa-brands fa-apple"></i>
+  Continue with Apple
  </button>
+
+ <button type="button" class="auth-btn" onclick="proceedToRole()">
+  <i class="fa-brands fa-facebook" style="color:#1877f2"></i>
+  Continue with Facebook
+ </button>
+
  <div style="text-align:center;margin:15px 0;color:#a0aec0;font-size:12px">OR</div>
- <input type="text" id="loginInput" placeholder="Mobile Number or Email" style="width:100%;padding:14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:12px">
- <input
- type="password"
- id="loginPassword"
- placeholder="Enter Password"
- style="width:100%;padding:14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:12px"
->
- <button type="button" class="auth-btn auth-btn-primary" onclick="continueLogin()">Continue</button>
 
- <button type="button" class="auth-btn" onclick="emailRegister()">
-    <i class="fa-solid fa-user-plus"></i>
-    Create New Account
-</button>
+ <input type="text" id="loginInput" class="auth-input"
+ placeholder="Mobile Number or Email" autocomplete="email">
 
-<button type="button" onclick="forgotPassword()" 
-style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:pointer">
-    Forgot Password?
-</button>
- <p style="text-align:center;font-size:11px;color:#718096;margin-top:8px">Continue to explore Find Room India</p>
+ <!-- LOGIN PASSWORD -->
+ <div class="password-wrapper">
+  <input type="password" id="loginPassword"
+  placeholder="Enter Password" autocomplete="current-password">
+
+  <i class="fa-solid fa-eye password-eye"
+  id="loginEye"
+  onclick="togglePasswordVisibility('loginPassword','loginEye')"></i>
+ </div>
+
+ <!-- CONFIRM PASSWORD -->
+ <div class="password-wrapper hidden" id="confirmPasswordBox">
+  <input type="password" id="confirmPassword"
+  placeholder="Confirm Password" autocomplete="new-password">
+
+  <i class="fa-solid fa-eye password-eye"
+  id="confirmEye"
+  onclick="togglePasswordVisibility('confirmPassword','confirmEye')"></i>
+ </div>
+
+ <button type="button" class="auth-btn auth-btn-primary"
+ onclick="continueLogin()" id="loginButton">
+ Continue
+ </button>
+
+ <button type="button" class="auth-btn"
+ onclick="emailRegister()" id="registerButton">
+  <i class="fa-solid fa-user-plus"></i>
+  Create New Account
+ </button>
+
+ <button type="button" onclick="forgotPassword()"
+ style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:pointer">
+ Forgot Password?
+ </button>
+
+ <p style="text-align:center;font-size:11px;color:#718096;margin-top:8px">
+ Continue to explore Find Room India
+ </p>
 </div>
 
-<!-- ROLE -->
+<!-- ROLE SCREEN -->
 <div id="screenRole" class="screen-role hidden">
+
  <h2 style="color:#0f2b48;margin-bottom:8px">What are you looking for?</h2>
- <p style="color:#718096;font-size:13px;margin-bottom:25px">Choose your primary purpose to customize your app view.</p>
+
+ <p style="color:#718096;font-size:13px;margin-bottom:25px">
+ Choose your primary purpose to customize your app view.
+ </p>
+
  <div class="role-card" onclick="selectRole('tenant')">
   <div class="role-icon"><i class="fa-solid fa-bed"></i></div>
-  <div><strong style="font-size:16px;color:#0f2b48">I want to Rent a Room</strong>
-   <p style="font-size:12px;color:#718096;margin-top:2px">Discover PGs, Flats & Single rooms near you.</p>
+  <div>
+   <strong style="font-size:16px;color:#0f2b48">I want to Rent a Room</strong>
+   <p style="font-size:12px;color:#718096;margin-top:2px">
+   Discover PGs, Flats & Single rooms near you.
+   </p>
   </div>
  </div>
+
  <div class="role-card" onclick="selectRole('owner')">
   <div class="role-icon"><i class="fa-solid fa-house-circle-check"></i></div>
-  <div><strong style="font-size:16px;color:#0f2b48">I want to List a Room</strong>
-   <p style="font-size:12px;color:#718096;margin-top:2px">Post your property & manage bookings.</p>
+  <div>
+   <strong style="font-size:16px;color:#0f2b48">I want to List a Room</strong>
+   <p style="font-size:12px;color:#718096;margin-top:2px">
+   Post your property & manage bookings.
+   </p>
   </div>
  </div>
 </div>
 
 <!-- MAIN APP -->
 <div id="screenMainApp" class="hidden" style="height:100%;flex-direction:column">
+
  <div class="app-header">
   <span id="appTitle">Find Room India</span>
   <div class="header-icons">
@@ -201,39 +196,62 @@ style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:poi
 
   <!-- TENANT HOME -->
   <div id="viewTenantHome">
+
    <div class="search-container">
     <div class="search-bar">
      <i class="fa-solid fa-magnifying-glass" style="color:#a0aec0"></i>
-     <input type="text" id="searchLocation" placeholder="Search location, PG, Flat..." autocomplete="off">
-     <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" onclick="clearLocationSearch()">
+     <input type="text" id="searchLocation"
+     placeholder="Search location, PG, Flat..." autocomplete="off">
+
+     <button type="button" id="clearSearchBtn"
+     class="clear-search-btn hidden" onclick="clearLocationSearch()">
       <i class="fa-solid fa-circle-xmark"></i>
      </button>
     </div>
    </div>
+
    <div id="searchStatus" class="search-status">Loading rooms...</div>
+
    <div class="category-row">
-    <div class="cat-item"><div class="cat-icon"><i class="fa-solid fa-building"></i></div><span>PG</span></div>
-    <div class="cat-item"><div class="cat-icon"><i class="fa-solid fa-couch"></i></div><span>Flat</span></div>
-    <div class="cat-item"><div class="cat-icon"><i class="fa-solid fa-bed"></i></div><span>Single Room</span></div>
+    <div class="cat-item">
+     <div class="cat-icon"><i class="fa-solid fa-building"></i></div>
+     <span>PG</span>
+    </div>
+    <div class="cat-item">
+     <div class="cat-icon"><i class="fa-solid fa-couch"></i></div>
+     <span>Flat</span>
+    </div>
+    <div class="cat-item">
+     <div class="cat-icon"><i class="fa-solid fa-bed"></i></div>
+     <span>Single Room</span>
+    </div>
    </div>
+
    <div id="roomResults"></div>
   </div>
 
   <!-- ROOM DETAIL -->
   <div id="viewRoomDetail" class="hidden" style="background:#fff;padding:15px">
-   <button onclick="backToRooms()" style="border:none;background:white;color:#0f2b48;margin-bottom:12px;cursor:pointer">
+
+   <button onclick="backToRooms()"
+   style="border:none;background:white;color:#0f2b48;margin-bottom:12px;cursor:pointer">
     <i class="fa-solid fa-arrow-left"></i> Back to rooms
    </button>
+
    <div class="gallery-grid" id="detailGallery"></div>
+
    <div style="margin-top:15px">
     <h2 id="detailTitle" style="font-size:18px"></h2>
+
     <div style="display:flex;justify-content:space-between;margin-top:6px">
      <span id="detailPrice" style="font-size:18px;font-weight:bold;color:#0f2b48"></span>
      <span style="background:#fefcbf;color:#b7791f;padding:4px 8px;border-radius:6px;font-size:12px">4.5 ★</span>
     </div>
+
     <p id="detailLocation" style="color:#718096;font-size:13px;margin-top:4px"></p>
     <p id="detailDescription" style="font-size:13px;color:#4a5568;margin-top:12px"></p>
    </div>
+
    <div class="amenities-row">
     <div class="amenity-icon"><i class="fa-solid fa-bed"></i>Bed</div>
     <div class="amenity-icon"><i class="fa-solid fa-snowflake"></i>AC</div>
@@ -241,11 +259,14 @@ style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:poi
     <div class="amenity-icon"><i class="fa-solid fa-utensils"></i>Food</div>
     <div class="amenity-icon"><i class="fa-solid fa-bolt"></i>Backup</div>
    </div>
+
    <h3 style="font-size:15px;margin-bottom:10px">Reviews</h3>
+
    <div style="background:#f7fafc;padding:12px;border-radius:10px;font-size:13px">
     <strong>Customer Review</strong>
     <p style="color:#4a5568;margin-top:4px">Property details provided by the owner.</p>
    </div>
+
    <div style="display:flex;gap:10px;margin-top:20px">
     <a id="detailCall" href="#" class="auth-btn" style="flex:1;text-decoration:none">Call Owner</a>
     <button class="auth-btn auth-btn-primary" style="flex:1" onclick="alert('Visit Requested!')">Request Visit</button>
@@ -255,47 +276,92 @@ style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:poi
   <!-- BOOKINGS -->
   <div id="viewBookings" class="hidden" style="padding:15px">
    <h3 style="margin-bottom:15px;color:#0f2b48">Bookings & Schedule</h3>
+
    <div style="background:#e6fffa;border:1px solid #b2f5ea;padding:14px;border-radius:10px">
     <strong style="color:#234e52;font-size:13px">No new bookings</strong>
-    <p style="color:#2c7a7b;font-size:12px;margin-top:4px">Your requested visits will appear here.</p>
+    <p style="color:#2c7a7b;font-size:12px;margin-top:4px">
+    Your requested visits will appear here.
+    </p>
    </div>
   </div>
 
   <!-- OWNER LISTINGS -->
   <div id="viewOwnerListings" class="hidden">
+
    <div class="stats-banner">
-    <div class="stat-item"><h4>Total Properties</h4><span id="ownerTotalProp">0</span></div>
-    <div class="stat-item"><h4>Active Bookings</h4><span>12</span></div>
-    <div class="stat-item"><h4>Earnings</h4><span>Rs 1,15,000</span></div>
+    <div class="stat-item">
+     <h4>Total Properties</h4>
+     <span id="ownerTotalProp">0</span>
+    </div>
+    <div class="stat-item">
+     <h4>Active Bookings</h4>
+     <span>12</span>
+    </div>
+    <div class="stat-item">
+     <h4>Earnings</h4>
+     <span>Rs 1,15,000</span>
+    </div>
    </div>
+
    <div id="ownerPropertiesList"></div>
   </div>
 
   <!-- ADD PROPERTY -->
   <div id="viewAddProperty" class="hidden" style="padding:15px;background:#fff">
+
    <h3 style="color:#0f2b48;margin-bottom:15px">List New Property</h3>
+
    <form id="roomForm">
-    <label for="roomImage" style="border:2px dashed #cbd5e0;padding:20px;display:block;text-align:center;border-radius:10px;margin-bottom:15px;cursor:pointer">
+
+    <label for="roomImage"
+    style="border:2px dashed #cbd5e0;padding:20px;display:block;text-align:center;border-radius:10px;margin-bottom:15px;cursor:pointer">
+
      <i class="fa-solid fa-camera" style="font-size:24px;color:#a0aec0"></i>
-     <p style="font-size:13px;font-weight:600;margin-top:6px">Upload Room Images (Maximum 5)</p>
+
+     <p style="font-size:13px;font-weight:600;margin-top:6px">
+     Upload Room Images (Maximum 5)
+     </p>
+
      <div id="imagePreview" class="gallery-grid" style="margin-top:10px;height:auto"></div>
     </label>
+
     <input type="file" id="roomImage" accept="image/*" multiple style="display:none">
-    <input type="text" id="roomTitle" placeholder="Property Title (e.g. Modern 1RK)" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" required>
-    <input type="text" id="location" placeholder="City or Location" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" required>
-    <input type="number" id="rent" placeholder="Monthly Rent (₹)" min="1" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" required>
-    <textarea id="description" placeholder="Description & Amenities" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" rows="3" required></textarea>
-    <input type="tel" id="contact" placeholder="Contact Number" style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #cbd5e0;border-radius:8px" required>
-    <button type="submit" id="submitButton" class="auth-btn auth-btn-primary">Submit Property</button>
+
+    <input type="text" id="roomTitle" placeholder="Property Title (e.g. Modern 1RK)"
+    style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" required>
+
+    <input type="text" id="location" placeholder="City or Location"
+    style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" required>
+
+    <input type="number" id="rent" placeholder="Monthly Rent (₹)" min="1"
+    style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px" required>
+
+    <textarea id="description" placeholder="Description & Amenities"
+    style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e0;border-radius:8px"
+    rows="3" required></textarea>
+
+    <input type="tel" id="contact" placeholder="Contact Number"
+    style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #cbd5e0;border-radius:8px" required>
+
+    <button type="submit" id="submitButton" class="auth-btn auth-btn-primary">
+    Submit Property
+    </button>
+
    </form>
   </div>
 
   <!-- ANALYTICS -->
   <div id="viewAnalytics" class="hidden" style="padding:15px">
+
    <h3 style="color:#0f2b48;margin-bottom:15px">Property Analytics</h3>
+
    <div style="background:white;padding:15px;border-radius:12px">
     <p style="font-size:13px;color:#718096">Booking Trends (Last 6 Months)</p>
-    <div style="height:120px;background:#edf2f7;margin:10px 0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a0aec0">[ Analytics Chart View ]</div>
+
+    <div style="height:120px;background:#edf2f7;margin:10px 0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a0aec0">
+    [ Analytics Chart View ]
+    </div>
+
     <div style="display:flex;justify-content:space-around;text-align:center;margin-top:15px">
      <div><strong style="display:block">1,230</strong><span style="font-size:11px;color:#718096">Views</span></div>
      <div><strong style="display:block">45</strong><span style="font-size:11px;color:#718096">Requests</span></div>
@@ -311,53 +377,102 @@ style="border:none;background:none;color:#3182ce;margin:5px auto 15px;cursor:poi
  </button>
 
  <div class="bottom-nav">
-  <div class="nav-item active" id="navHome" onclick="switchNav('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-  <div class="nav-item" id="navSecondary" onclick="switchNav('secondary')"><i class="fa-regular fa-heart" id="navSecondaryIcon"></i><span id="navSecondaryText">Favorites</span></div>
-  <div class="nav-item" id="navBookings" onclick="switchNav('third')"><i class="fa-regular fa-calendar-check" id="navThirdIcon"></i><span id="navThirdText">Bookings</span></div>
-  <div class="nav-item" onclick="resetApp()"><i class="fa-regular fa-user"></i><span>Profile</span></div>
+  <div class="nav-item active" id="navHome" onclick="switchNav('home')">
+   <i class="fa-solid fa-house"></i><span>Home</span>
+  </div>
+
+  <div class="nav-item" id="navSecondary" onclick="switchNav('secondary')">
+   <i class="fa-regular fa-heart" id="navSecondaryIcon"></i>
+   <span id="navSecondaryText">Favorites</span>
+  </div>
+
+  <div class="nav-item" id="navBookings" onclick="switchNav('third')">
+   <i class="fa-regular fa-calendar-check" id="navThirdIcon"></i>
+   <span id="navThirdText">Bookings</span>
+  </div>
+
+  <div class="nav-item" onclick="resetApp()">
+   <i class="fa-regular fa-user"></i><span>Profile</span>
+  </div>
  </div>
+
 </div>
 </div>
 
 <!-- SUCCESS POPUP -->
 <div id="successPopup" class="success-overlay hidden">
+
  <div class="success-box">
-  <div class="success-circle"><div class="success-tick">✓</div></div>
+
+  <div class="success-circle">
+   <div class="success-tick">✓</div>
+  </div>
+
   <h2 style="color:#16a34a;margin-bottom:8px">Successfully Listed!</h2>
-  <p style="color:#718096;font-size:13px">Your property has been successfully added to Find Room India.</p>
+
+  <p style="color:#718096;font-size:13px">
+  Your property has been successfully added to Find Room India.
+  </p>
+
   <button type="button" id="successDoneButton" class="success-done"
-   onclick="document.getElementById('successPopup').classList.add('hidden')">
-   Done
+  onclick="closeSuccessPopup()">
+  Done
   </button>
+
  </div>
 </div>
 
 <!-- BASIC NAVIGATION -->
 <script>
-window.proceedToRole=function(){
- document.getElementById("screenAuth").classList.add("hidden");
- document.getElementById("screenRole").classList.remove("hidden");
+
+window.togglePasswordVisibility=function(inputId,iconId){
+
+ const input=document.getElementById(inputId);
+ const icon=document.getElementById(iconId);
+
+ if(input.type==="password"){
+  input.type="text";
+  icon.classList.remove("fa-eye");
+  icon.classList.add("fa-eye-slash");
+ }else{
+  input.type="password";
+  icon.classList.remove("fa-eye-slash");
+  icon.classList.add("fa-eye");
+ }
+
 };
 
+window.proceedToRole=function(){
 
-window.continueLogin = function() {
-    const input = document.getElementById("loginInput");
-    const email = input.value.trim();
+ document.getElementById("screenAuth").classList.add("hidden");
+ document.getElementById("screenRole").classList.remove("hidden");
 
-    if (!email) {
-        alert("Please enter your email or mobile number.");
-        return;
-    }
+};
 
-    if (email.includes("@")) {
-        if (typeof window.emailLogin === "function") {
-            window.emailLogin();
-        } else {
-            alert("Please wait. Authentication is loading.");
-        }
-    } else {
-        alert("Mobile OTP Login will be activated in the next step.");
-    }
+window.continueLogin=function(){
+
+ const input=document.getElementById("loginInput");
+ const email=input.value.trim();
+
+ if(!email){
+  alert("Please enter your email or mobile number.");
+  return;
+ }
+
+ if(email.includes("@")){
+
+  if(typeof window.emailLogin==="function"){
+   window.emailLogin();
+  }else{
+   alert("Please wait. Authentication is loading.");
+  }
+
+ }else{
+
+  alert("Mobile OTP Login will be activated in the next step.");
+
+ }
+
 };
 
 </script>
@@ -365,22 +480,21 @@ window.continueLogin = function() {
 <!-- FIREBASE -->
 <script type="module">
 
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
- import {
+import {
  getAuth,
  GoogleAuthProvider,
- signInWithRedirect,
- getRedirectResult,
  signInWithPopup,
- onAuthStateChanged,
  signOut,
  createUserWithEmailAndPassword,
  signInWithEmailAndPassword,
  sendPasswordResetEmail,
  sendEmailVerification,
-reload
+ reload
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
 import {
  getFirestore,
  collection,
@@ -406,123 +520,212 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
+const auth=getAuth(app);
 
- const auth = getAuth(app);
-
-const googleProvider = new GoogleAuthProvider();
+const googleProvider=new GoogleAuthProvider();
 
 googleProvider.setCustomParameters({
-    prompt: "select_account"
+ prompt:"select_account"
 });
 
+/* GOOGLE LOGIN */
+async function googleLogin(){
 
-async function googleLogin() {
-    try {
-        const result = await signInWithPopup(auth, googleProvider);
-        const user = result.user;
+ try{
 
-        console.log("Google Login Successful:", user);
+  const result=await signInWithPopup(auth,googleProvider);
+  const user=result.user;
 
-        // Open Tenant / Owner selection screen
-        window.proceedToRole();
+  console.log("Google Login Successful:",user);
 
-    } catch (error) {
-        console.error("Google Login Error:", error);
+  window.proceedToRole();
 
-        alert(
-            "Login Failed!\n" +
-            error.code + "\n" +
-            error.message
-        );
-    }
+ }catch(error){
+
+  console.error("Google Login Error:",error);
+
+  alert(
+   "Login Failed!\n"+
+   error.code+"\n"+
+   error.message
+  );
+
+ }
+
 }
 
-window.googleLogin = googleLogin;
+window.googleLogin=googleLogin;
 
- 
-window.googleLogin = googleLogin;
- 
-/* EMAIL REGISTRATION */
-window.emailRegister = async function() {
-    const email = document.getElementById("loginInput").value.trim();
-    const password = document.getElementById("loginPassword").value;
+/* EMAIL REGISTRATION MODE */
+let registrationMode=false;
 
-    if (!email || !email.includes("@")) {
-        alert("Please enter a valid email address.");
-        return;
-    }
+window.emailRegister=async function(){
 
-    if (password.length < 6) {
-        alert("Password must be at least 6 characters.");
-        return;
-    }
+ const email=document.getElementById("loginInput").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const confirmPassword=document.getElementById("confirmPassword").value;
 
-    try {
-        const result = await createUserWithEmailAndPassword(auth, email, password);
+ const confirmBox=document.getElementById("confirmPasswordBox");
+ const registerButton=document.getElementById("registerButton");
 
-        await sendEmailVerification(result.user);
+ /* OPEN REGISTRATION MODE */
+ if(!registrationMode){
 
-        await signOut(auth);
+  registrationMode=true;
 
-alert("Account created! Verification link sent to your email. Please verify it, then login.");
+  confirmBox.classList.remove("hidden");
 
-document.getElementById("loginPassword").value = "";
+  registerButton.innerHTML=
+   '<i class="fa-solid fa-user-check"></i> Register Now';
 
-    } catch (error) {
-        alert("Registration Error: " + error.message);
-    }
+  return;
+
+ }
+
+ /* EMAIL VALIDATION */
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+
+  alert("Please enter a valid email address.");
+  return;
+
+ }
+
+ /* PASSWORD VALIDATION */
+ if(password.length<6){
+
+  alert("Password must be at least 6 characters.");
+  return;
+
+ }
+
+ /* CONFIRM PASSWORD */
+ if(password!==confirmPassword){
+
+  alert("Password and Confirm Password do not match.");
+  return;
+
+ }
+
+ try{
+
+  registerButton.disabled=true;
+  registerButton.textContent="Creating Account...";
+
+  const result=await createUserWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
+
+  await sendEmailVerification(result.user);
+
+  await signOut(auth);
+
+  alert(
+   "Account created successfully!\n\n"+
+   "Verification link has been sent to your email.\n\n"+
+   "Please verify your email before login."
+  );
+
+  /* RESET REGISTRATION */
+  registrationMode=false;
+
+  confirmBox.classList.add("hidden");
+
+  document.getElementById("loginPassword").value="";
+  document.getElementById("confirmPassword").value="";
+
+  registerButton.innerHTML=
+   '<i class="fa-solid fa-user-plus"></i> Create New Account';
+
+ }catch(error){
+
+  console.error("Registration Error:",error);
+
+  alert("Registration Error: "+error.message);
+
+ }finally{
+
+  registerButton.disabled=false;
+
+ }
+
 };
 
 /* EMAIL LOGIN */
-window.emailLogin = async function() {
+window.emailLogin=async function(){
 
-    const email = document.getElementById("loginInput").value.trim();
-    const password = document.getElementById("loginPassword").value;
+ const email=document.getElementById("loginInput").value.trim();
+ const password=document.getElementById("loginPassword").value;
 
-    if (!email || !password) {
-        alert("Enter your email and password.");
-        return;
-    }
+ if(!email||!password){
 
-    try {
-        const result = await signInWithEmailAndPassword(auth, email, password);
+  alert("Enter your email and password.");
+  return;
 
-        // Refresh latest verification status
-        await reload(result.user);
+ }
 
-        if (!result.user.emailVerified) {
+ try{
 
-            await signOut(auth);
+  const result=await signInWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
 
-            alert("Your email is not verified yet. Please verify your email first.");
+  await reload(result.user);
 
-            return;
-        }
+  if(!result.user.emailVerified){
 
-        window.proceedToRole();
+   await signOut(auth);
 
-    } catch (error) {
+   alert(
+    "Your email is not verified yet.\n\n"+
+    "Please open your verification email and verify your account first."
+   );
 
-        alert("Login Error: " + error.message);
+   return;
 
-    }
+  }
+
+  window.proceedToRole();
+
+ }catch(error){
+
+  console.error("Email Login Error:",error);
+
+  alert("Login Error: "+error.message);
+
+ }
+
 };
 
 /* FORGOT PASSWORD */
-window.forgotPassword = async function() {
-    const email = document.getElementById("loginInput").value.trim();
+window.forgotPassword=async function(){
 
-    if (!email || !email.includes("@")) {
-        alert("Enter your email address first.");
-        return;
-    }
+ const email=document.getElementById("loginInput").value.trim();
 
-    try {
-        await sendPasswordResetEmail(auth, email);
-        alert("Password reset link sent to your email.");
-    } catch (error) {
-        alert("Password Reset Error: " + error.message);
-    }
+ if(!email||!email.includes("@")){
+
+  alert("Enter your email address first.");
+  return;
+
+ }
+
+ try{
+
+  await sendPasswordResetEmail(auth,email);
+
+  alert("Password reset link sent to your email.");
+
+ }catch(error){
+
+  console.error("Password Reset Error:",error);
+
+  alert("Password Reset Error: "+error.message);
+
+ }
+
 };
 
 /* GLOBAL VARIABLES */
@@ -545,20 +748,28 @@ const submitButton=document.getElementById("submitButton");
 
 /* AUDIO INITIALIZATION */
 submitButton.addEventListener("pointerdown",async()=>{
+
  try{
+
   if(!successAudioContext){
    successAudioContext=new(window.AudioContext||window.webkitAudioContext)();
   }
+
   if(successAudioContext.state==="suspended"){
    await successAudioContext.resume();
   }
+
  }catch(error){
+
   console.log("Audio initialization:",error);
+
  }
+
 });
 
 /* SAFE TEXT */
 function escapeHTML(value){
+
  return String(value??"").replace(/[&<>"']/g,char=>({
   "&":"&amp;",
   "<":"&lt;",
@@ -566,46 +777,68 @@ function escapeHTML(value){
   '"':"&quot;",
   "'":"&#39;"
  })[char]);
+
 }
 
 /* ROLE SELECTION */
 window.selectRole=function(role){
+
  currentRole=role;
 
  document.getElementById("screenAuth").classList.add("hidden");
  document.getElementById("screenRole").classList.add("hidden");
 
  const main=document.getElementById("screenMainApp");
+
  main.classList.remove("hidden");
  main.style.display="flex";
 
  if(role==="owner"){
+
   document.getElementById("appTitle").textContent="My Listings";
+
   document.getElementById("navSecondaryText").textContent="Listings";
   document.getElementById("navSecondaryIcon").className="fa-solid fa-list";
+
   document.getElementById("navThirdText").textContent="Analytics";
   document.getElementById("navThirdIcon").className="fa-solid fa-chart-line";
+
   document.getElementById("fabListProperty").classList.remove("hidden");
+
   switchNav("secondary");
+
  }else{
+
   document.getElementById("appTitle").textContent="Find Room India";
+
   document.getElementById("navSecondaryText").textContent="Favorites";
   document.getElementById("navSecondaryIcon").className="fa-regular fa-heart";
+
   document.getElementById("navThirdText").textContent="Bookings";
   document.getElementById("navThirdIcon").className="fa-regular fa-calendar-check";
+
   document.getElementById("fabListProperty").classList.add("hidden");
+
   switchNav("home");
+
  }
+
 };
 
 /* NAVIGATION */
 function setActiveNav(navId){
- document.querySelectorAll(".bottom-nav .nav-item").forEach(item=>item.classList.remove("active"));
+
+ document.querySelectorAll(".bottom-nav .nav-item")
+ .forEach(item=>item.classList.remove("active"));
+
  const target=document.getElementById(navId);
+
  if(target)target.classList.add("active");
+
 }
 
 function hideAllViews(){
+
  [
   "viewTenantHome",
   "viewRoomDetail",
@@ -614,96 +847,147 @@ function hideAllViews(){
   "viewAddProperty",
   "viewAnalytics"
  ].forEach(id=>document.getElementById(id).classList.add("hidden"));
+
 }
 
 window.switchNav=function(tab){
+
  hideAllViews();
 
  if(currentRole==="tenant"){
+
   if(tab==="home"){
+
    document.getElementById("viewTenantHome").classList.remove("hidden");
    setActiveNav("navHome");
    applyLocationSearch();
+
   }else if(tab==="secondary"){
+
    document.getElementById("viewTenantHome").classList.remove("hidden");
    setActiveNav("navSecondary");
+
   }else if(tab==="third"){
+
    document.getElementById("viewBookings").classList.remove("hidden");
    setActiveNav("navBookings");
+
   }
+
  }else{
+
   if(tab==="home"||tab==="secondary"){
+
    document.getElementById("viewOwnerListings").classList.remove("hidden");
    setActiveNav(tab==="home"?"navHome":"navSecondary");
+
   }else if(tab==="third"){
+
    document.getElementById("viewAnalytics").classList.remove("hidden");
    setActiveNav("navBookings");
+
   }
+
  }
+
 };
 
 /* ADD PROPERTY SCREEN */
 window.showOwnerTab=function(tab){
+
  if(tab==="add"){
+
   hideAllViews();
+
   document.getElementById("viewAddProperty").classList.remove("hidden");
+
   document.querySelector(".app-content").scrollTop=0;
+
  }
+
 };
 
-/* LOGOUT */
+/* LOGOUT / RESET */
 window.resetApp=function(){
+
  if(isSubmitting){
+
   alert("Please wait until property submission finishes.");
   return;
+
  }
+
  document.getElementById("screenMainApp").classList.add("hidden");
  document.getElementById("screenRole").classList.add("hidden");
  document.getElementById("screenAuth").classList.remove("hidden");
+
  document.getElementById("loginInput").value="";
+ document.getElementById("loginPassword").value="";
+ document.getElementById("confirmPassword").value="";
+
 };
 
 /* SEARCH */
 function applyLocationSearch(){
+
  const query=String(searchLocationInput.value||"").trim().toLowerCase();
+
  clearSearchBtn.classList.toggle("hidden",query.length===0);
 
  const filtered=!query?allRooms:allRooms.filter(room=>{
+
   const location=String(room.location||room.city||room.area||"").toLowerCase();
   const title=String(room.title||"").toLowerCase();
   const description=String(room.description||"").toLowerCase();
 
   return location.includes(query)||title.includes(query)||description.includes(query);
+
  });
 
  if(allRooms.length===0){
+
   searchStatusEl.textContent="0 rooms in database yet";
+
  }else if(query){
+
   searchStatusEl.textContent=`Showing ${filtered.length} of ${allRooms.length} rooms for "${query}"`;
+
  }else{
+
   searchStatusEl.textContent=`Showing all ${allRooms.length} rooms`;
+
  }
 
  showRooms(filtered,query);
+
 }
 
 searchLocationInput.addEventListener("input",applyLocationSearch);
 
 searchLocationInput.addEventListener("keydown",e=>{
+
  if(e.key==="Enter"){
+
   e.preventDefault();
   applyLocationSearch();
+
  }
+
 });
 
 window.clearLocationSearch=function(){
+
  searchLocationInput.value="";
+
  applyLocationSearch();
+
  searchLocationInput.focus();
+
 };
 
 /* DISPLAY ROOMS */
 function showRooms(rooms,searchQuery=""){
+
  const roomResults=document.getElementById("roomResults");
  const ownerList=document.getElementById("ownerPropertiesList");
 
@@ -711,6 +995,7 @@ function showRooms(rooms,searchQuery=""){
  ownerList.innerHTML="";
 
  if(rooms.length===0){
+
   roomResults.innerHTML=`
    <div class="empty-state">
     <i class="fa-solid fa-location-dot" style="font-size:26px;color:#a0aec0;margin-bottom:8px"></i>
@@ -721,9 +1006,11 @@ function showRooms(rooms,searchQuery=""){
      Try another area, city, or room keyword.
     </p>
    </div>`;
+
  }
 
  rooms.forEach(room=>{
+
   let photos=Array.isArray(room.images)?room.images:(room.imageUrl?[room.imageUrl]:[]);
 
   photos=photos.filter(url=>
@@ -734,6 +1021,7 @@ function showRooms(rooms,searchQuery=""){
    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='180'><rect width='300' height='180' fill='%23e2e8f0'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%234a5568' font-size='14'>No Image</text></svg>";
 
   const card=document.createElement("div");
+
   card.className="room-card";
 
   card.innerHTML=`
@@ -750,9 +1038,11 @@ function showRooms(rooms,searchQuery=""){
    </div>`;
 
   card.addEventListener("click",()=>openRoomDetail(room,photos));
+
   roomResults.appendChild(card);
 
   const ownerCard=document.createElement("div");
+
   ownerCard.className="room-card";
 
   ownerCard.innerHTML=`
@@ -767,13 +1057,16 @@ function showRooms(rooms,searchQuery=""){
    </div>`;
 
   ownerList.appendChild(ownerCard);
+
  });
 
  document.getElementById("ownerTotalProp").textContent=allRooms.length;
+
 }
 
 /* ROOM DETAIL */
 function openRoomDetail(room,photos){
+
  lastOpenedRoom=room;
 
  document.getElementById("viewTenantHome").classList.add("hidden");
@@ -788,79 +1081,113 @@ function openRoomDetail(room,photos){
  document.getElementById("detailDescription").textContent=room.description||"";
 
  const phone=String(room.contact||"").replace(/[^\d+]/g,"");
+
  document.getElementById("detailCall").href=phone?`tel:${phone}`:"#";
 
  const gallery=document.getElementById("detailGallery");
+
  gallery.innerHTML="";
 
  if(photos.length===0){
+
   gallery.innerHTML=`
    <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;color:#718096;background:#f1f5f9">
     No Image Available
    </div>`;
+
  }else{
+
   photos.slice(0,3).forEach(url=>{
+
    const img=document.createElement("img");
+
    img.src=url;
    img.alt="Room Image";
+
    gallery.appendChild(img);
+
   });
+
  }
+
 }
 
 window.backToRooms=function(){
+
  document.getElementById("viewRoomDetail").classList.add("hidden");
  document.getElementById("viewTenantHome").classList.remove("hidden");
+
 };
 
 /* MULTIPLE IMAGE SELECTION */
 roomImage.addEventListener("change",()=>{
+
  const newFiles=Array.from(roomImage.files||[]);
+
  if(newFiles.length===0)return;
 
  const combinedFiles=[...selectedImages,...newFiles];
 
  if(combinedFiles.length>5){
+
   alert("Maximum 5 images allowed.");
   roomImage.value="";
   return;
+
  }
 
  selectedImages=combinedFiles;
+
  imagePreview.innerHTML="";
 
  selectedImages.forEach(file=>{
+
   const img=document.createElement("img");
+
   const objectURL=URL.createObjectURL(file);
+
   img.src=objectURL;
   img.style.height="110px";
   img.style.width="100%";
   img.style.objectFit="contain";
+
   img.onload=()=>URL.revokeObjectURL(objectURL);
+
   imagePreview.appendChild(img);
+
  });
 
  roomImage.value="";
+
 });
 
 /* CLOUDINARY IMAGE UPLOAD */
 async function uploadImages(files){
+
  const imageUrls=[];
 
  if(!files||files.length===0){
+
   throw new Error("Please select at least one room image.");
+
  }
 
  for(const file of files){
+
   if(!file.type.startsWith("image/")){
+
    throw new Error(`${file.name} is not a valid image.`);
+
   }
 
   if(file.size>10*1024*1024){
+
    throw new Error(`${file.name} exceeds the 10 MB image limit.`);
+
   }
 
   const formData=new FormData();
+
   formData.append("file",file);
   formData.append("upload_preset",UPLOAD_PRESET);
 
@@ -872,18 +1199,24 @@ async function uploadImages(files){
   const result=await response.json();
 
   if(!response.ok||!result.secure_url){
+
    throw new Error(result.error?.message||"Image upload failed.");
+
   }
 
   imageUrls.push(result.secure_url);
+
  }
 
  return imageUrls;
+
 }
 
 /* SUCCESS SOUND */
 async function playSuccessSound(){
+
  try{
+
   if(!successAudioContext)return;
 
   if(successAudioContext.state==="suspended"){
@@ -898,6 +1231,7 @@ async function playSuccessSound(){
   ];
 
   notes.forEach(note=>{
+
    const oscillator=ctx.createOscillator();
    const gain=ctx.createGain();
 
@@ -915,70 +1249,102 @@ async function playSuccessSound(){
 
    oscillator.start(start);
    oscillator.stop(start+.31);
+
   });
+
  }catch(error){
+
   console.log("Sound error:",error);
+
  }
+
 }
 
 /* SUCCESS POPUP */
 window.showSuccessPopup=function(){
+
  const popup=document.getElementById("successPopup");
+
  popup.classList.remove("hidden");
+
  playSuccessSound();
+
 };
 
 window.closeSuccessPopup=function(){
+
  document.getElementById("successPopup").classList.add("hidden");
+
 };
 
 /* PROPERTY SUBMISSION */
 roomForm.addEventListener("submit",async e=>{
+
  e.preventDefault();
 
  if(isSubmitting)return;
+
  if(!roomForm.reportValidity())return;
 
  if(selectedImages.length===0){
+
   alert("Please select at least one room image.");
   return;
+
  }
 
  if(selectedImages.length>5){
+
   alert("Please select maximum 5 images.");
   return;
+
  }
 
  isSubmitting=true;
+
  submitButton.disabled=true;
  submitButton.textContent="Uploading... Please wait";
 
  if(!pendingSubmissionId){
+
   pendingSubmissionId=(
    crypto.randomUUID?
    crypto.randomUUID():
    "room_"+Date.now()+"_"+Math.random().toString(36).slice(2)
   );
+
  }
 
  try{
+
   /* STEP 1: UPLOAD IMAGES */
   const imageUrls=await uploadImages(selectedImages);
 
   if(imageUrls.length!==selectedImages.length){
+
    throw new Error("Some images could not be uploaded.");
+
   }
 
   /* STEP 2: PREPARE PROPERTY */
   const roomData={
+
    title:document.getElementById("roomTitle").value.trim(),
+
    location:document.getElementById("location").value.trim(),
+
    rent:Number(document.getElementById("rent").value),
+
    description:document.getElementById("description").value.trim(),
+
    contact:document.getElementById("contact").value.trim(),
+
    imageUrl:imageUrls[0],
+
    images:imageUrls,
+
    created:serverTimestamp()
+
   };
 
   /* STEP 3: SAVE TO FIRESTORE */
@@ -989,8 +1355,11 @@ roomForm.addEventListener("submit",async e=>{
 
   /* STEP 4: RESET FORM */
   roomForm.reset();
+
   imagePreview.innerHTML="";
+
   selectedImages=[];
+
   pendingSubmissionId=null;
 
   /* STEP 5: REFRESH LISTINGS */
@@ -998,9 +1367,11 @@ roomForm.addEventListener("submit",async e=>{
 
   /* STEP 6: SHOW SUCCESS */
   switchNav("secondary");
+
   showSuccessPopup();
 
  }catch(error){
+
   console.error("PROPERTY SUBMISSION ERROR:",error);
 
   alert(
@@ -1009,30 +1380,45 @@ roomForm.addEventListener("submit",async e=>{
   );
 
  }finally{
+
   isSubmitting=false;
+
   submitButton.disabled=false;
+
   submitButton.textContent="Submit Property";
+
  }
+
 });
 
 /* LOAD FIRESTORE ROOMS */
 async function loadRooms(){
+
  try{
+
   searchStatusEl.textContent="Loading rooms...";
 
   const snapshot=await getDocs(collection(db,"rooms"));
 
   allRooms=snapshot.docs.map(document=>({
+
    id:document.id,
+
    ...document.data()
+
   }));
 
   applyLocationSearch();
 
  }catch(error){
+
   console.error("FIRESTORE LOAD ERROR:",error);
-  searchStatusEl.textContent="Could not load rooms. Check Firebase connection and Firestore rules.";
+
+  searchStatusEl.textContent=
+   "Could not load rooms. Check Firebase connection and Firestore rules.";
+
  }
+
 }
 
 /* START APPLICATION */
