@@ -143,8 +143,22 @@ body{background:#f2f4f8;color:#1a202c;display:flex;justify-content:center;min-he
 }
 
 .facility-option .facility-status{
-  font-size:12px;
+  font-size:15px;
   color:#dc2626;
+  transition:color .2s, transform .2s;
+}
+
+.facility-option input:checked ~ .facility-status{
+  color:#16a34a;
+  transform:scale(1.15);
+}
+
+.facility-option input:checked ~ .facility-status::before{
+  content:"\f00c";
+}
+
+.facility-option input:not(:checked) ~ .facility-status::before{
+  content:"\f00d";
 }
 
 .facility-option input:checked ~ .facility-status{
@@ -645,6 +659,29 @@ function setFacilityValues(facilities={},prefix="editFacility"){
     backup:"Backup"
   };
 
+  
+/* FACILITY ICON TOGGLE */
+function initializeFacilityToggles(){
+
+  document.querySelectorAll(".facility-option").forEach(option=>{
+
+    const checkbox=option.querySelector('input[type="checkbox"]');
+    const statusIcon=option.querySelector(".facility-status");
+
+    if(!checkbox || !statusIcon)return;
+
+    function updateIcon(){
+      statusIcon.classList.toggle("fa-check",checkbox.checked);
+      statusIcon.classList.toggle("fa-xmark",!checkbox.checked);
+
+      statusIcon.style.color=checkbox.checked?"#16a34a":"#dc2626";
+    }
+
+    checkbox.addEventListener("change",updateIcon);
+
+    updateIcon();
+  });
+}
   facilityDefinitions.forEach(item=>{
     const checkbox=$(prefix+ids[item.key]);
 
@@ -2136,8 +2173,8 @@ window.deleteProperty=async function(room){
 };
 
 /* INITIAL LOAD */
+initializeFacilityToggles();
 loadRooms();
-
 </script>
 </body>
 </html>
