@@ -1681,6 +1681,7 @@ $("ratingStars").querySelectorAll("button").forEach(button=>{
 
 window.submitRoomRating=async function(){
   const user=auth.currentUser;
+  await user.getIdToken(true);
   const room=currentDetailRoom;
 
   if(!user||!user.emailVerified){
@@ -1713,7 +1714,7 @@ window.submitRoomRating=async function(){
       doc(db,"rooms",room.id,"ratings",user.uid),
       {
         userUid:user.uid,
-        rating:selectedRating,
+        rating: Number(selectedRating),
         updatedAt:serverTimestamp()
       },
       {merge:true}
