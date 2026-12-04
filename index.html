@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,13 +8,13 @@
 
 <style>
 :root{
-  --bg:#f2f4f8;--card:#fff;--text:#1a202c;--muted:#718096;
-  --primary:#0f2b48;--border:#e2e8f0;--soft:#f1f5f9;
-  --green:#16a34a;--red:#dc2626;--shadow:#0002;
+--bg:#f2f4f8;--card:#fff;--text:#1a202c;--muted:#718096;
+--primary:#0f2b48;--border:#e2e8f0;--soft:#f1f5f9;
+--green:#16a34a;--red:#dc2626;--shadow:#0002;
 }
 body.dark{
-  --bg:#101827;--card:#182437;--text:#e5edf7;--muted:#a5b4c7;
-  --primary:#244b70;--border:#34445a;--soft:#233247;--shadow:#0005;
+--bg:#101827;--card:#182437;--text:#e5edf7;--muted:#a5b4c7;
+--primary:#244b70;--border:#34445a;--soft:#233247;--shadow:#0005;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:var(--bg);color:var(--text);display:flex;justify-content:center;min-height:100vh}
@@ -27,8 +26,8 @@ button{cursor:pointer}
 .auth-brand{text-align:center;margin-bottom:28px}
 .auth-brand i{font-size:46px;color:var(--primary);margin-bottom:10px}
 .auth-brand h1{font-size:26px;color:var(--primary)}
-.auth-input,.password-wrapper input,.property-form input,.property-form textarea,.section-card input,.section-card textarea,.section-card select,.booking-form input,.booking-form textarea,.booking-form select{
- width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;margin:7px 0;background:var(--card);color:var(--text);outline:none
+.auth-input,.password-wrapper input,.property-form input,.property-form textarea,.property-form select,.section-card input,.section-card textarea,.section-card select,.booking-form input,.booking-form textarea,.booking-form select{
+width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;margin:7px 0;background:var(--card);color:var(--text);outline:none
 }
 .password-wrapper{position:relative}
 .password-wrapper input{padding-right:42px}
@@ -47,11 +46,20 @@ button{cursor:pointer}
 .search-bar{display:flex;align-items:center;background:var(--soft);border-radius:10px;padding:11px;gap:9px}
 .search-bar input{border:none;background:transparent;color:var(--text);width:100%;outline:none}
 .search-status{font-size:12px;color:var(--muted);padding:10px;background:var(--card)}
-.category-row{display:flex;justify-content:space-around;padding:13px;background:var(--card)}
-.cat-item{text-align:center;font-size:12px;color:var(--muted)}
-.cat-icon{width:43px;height:43px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--primary);margin:auto auto 5px}
+.category-row{display:flex;justify-content:space-around;padding:13px;background:var(--card);gap:8px}
+.cat-item{text-align:center;font-size:12px;color:var(--muted);cursor:pointer;flex:1}
+.cat-icon{width:43px;height:43px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--primary);margin:auto auto 5px;border:1px solid transparent}
+.cat-item.active .cat-icon{background:var(--primary);color:white}
+.cat-item.active{color:var(--primary);font-weight:bold}
+.filter-panel{background:var(--card);padding:10px 13px;border-top:1px solid var(--border)}
+.filter-heading{font-size:12px;color:var(--muted);font-weight:bold;margin-bottom:8px}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filter-grid input,.filter-grid select{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--soft);color:var(--text);font-size:12px}
+.filter-label{font-size:10px;color:var(--muted);margin-bottom:3px;display:block}
+.filter-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.filter-actions button{border:0;background:none;color:var(--primary);font-size:12px;font-weight:bold;padding:5px}
 .room-card{background:var(--card);margin:12px 13px;border-radius:13px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);border:1px solid var(--border)}
-.room-img-container{height:180px;position:relative}
+.room-img-container{height:180px;position:relative;cursor:pointer}
 .room-img-container img{width:100%;height:100%;object-fit:cover}
 .favorite-btn{position:absolute;right:12px;top:12px;background:white;border:0;border-radius:50%;width:37px;height:37px;color:#dc2626;font-size:18px}
 .room-card-info{padding:13px}
@@ -67,20 +75,20 @@ button{cursor:pointer}
 .status-pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#dcfce7;color:#166534}
 .status-pill.pending{background:#fef3c7;color:#92400e}
 .status-pill.accepted{background:#dbeafe;color:#1d4ed8}
-.status-pill.rejected,.status-pill.cancelled{background:#fee2e2;color:#991b1b}
+.status-pill.rejected,.status-pill.cancelled,.status-pill.unavailable{background:#fee2e2;color:#991b1b}
 .status-pill.completed{background:#dcfce7;color:#166534}
 .status-pill.rented{background:#fef3c7;color:#92400e}
-.status-pill.unavailable{background:#fee2e2;color:#991b1b}
 .amenities-row{display:flex;gap:5px;margin:14px 0;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .amenity-box{flex:1;min-width:0;text-align:center;border:1px solid var(--border);border-radius:8px;padding:8px 2px;background:var(--card)}
 .amenity-box i{display:block;color:var(--primary);font-size:16px;margin-bottom:5px}
 .amenity-box span{font-size:9px;font-weight:bold}
 .available-icon{color:#16a34a!important}.unavailable-icon{color:#dc2626!important}
-.facility-picker{display:flex;gap:5px;margin:12px 0}
-.facility-option{flex:1;min-width:0;text-align:center;border:1px solid var(--border);border-radius:8px;padding:8px 2px;background:var(--card);font-size:10px}
-.facility-option input{width:auto;margin:5px}
+.facility-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}
+.facility-option{min-width:0;text-align:center;border:1px solid var(--border);border-radius:8px;padding:9px 2px;background:var(--card);font-size:10px;cursor:pointer}
+.facility-option i{display:block;font-size:16px;color:var(--primary);margin-bottom:5px}
+.facility-option input{width:auto;margin:4px}
 .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.gallery-grid img{width:100%;height:115px;object-fit:cover;border-radius:7px}
+.gallery-grid img{width:100%;height:115px;object-fit:cover;border-radius:7px;cursor:zoom-in}
 .stats-banner{background:var(--soft);border-radius:12px;padding:13px;margin:12px;display:flex;justify-content:space-around;text-align:center}
 .stat-item h4{font-size:10px;color:var(--muted)}.stat-item span{font-size:18px;font-weight:bold;color:var(--primary)}
 .bottom-nav{position:absolute;bottom:0;width:100%;height:61px;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10}
@@ -109,6 +117,24 @@ button{cursor:pointer}
 .rating-stars button{border:0;background:none;font-size:27px;color:#cbd5e1}
 .rating-stars button.selected{color:#f59e0b}
 .analytics-rating{padding:12px;background:var(--soft);border-radius:9px;margin:8px 0}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px}
+.chart-title{font-size:13px;font-weight:bold;margin-bottom:14px}
+.bar-chart{height:170px;display:flex;align-items:flex-end;gap:10px;border-bottom:1px solid var(--border);padding:0 5px}
+.bar-column{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.bar-value{font-size:10px;color:var(--muted)}
+.bar{width:70%;max-width:35px;min-height:3px;background:#2563eb;border-radius:5px 5px 0 0}
+.bar-label{font-size:9px;color:var(--muted);text-align:center;max-width:65px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status-selector{margin-top:9px;position:relative}
+.status-current{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--soft);border:1px solid var(--border);border-radius:8px;color:var(--text)}
+.status-options{border:1px solid var(--border);border-radius:8px;margin-top:5px;overflow:hidden;background:var(--card)}
+.status-option{width:100%;padding:11px;text-align:left;background:var(--card);color:var(--text);border:0;border-bottom:1px solid var(--border);font-size:12px}
+.status-option:last-child{border-bottom:0}
+.status-option:hover{background:var(--soft)}
+.photo-viewer{position:fixed;inset:0;background:#000f;z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.photo-viewer img{max-width:100%;max-height:78vh;object-fit:contain;transform-origin:center;transition:transform .15s}
+.photo-tools{position:absolute;bottom:25px;display:flex;gap:14px}
+.photo-tools button,.photo-close{border:0;background:#ffffffdd;color:#111;padding:12px 16px;border-radius:50%;font-size:18px}
+.photo-close{position:absolute;top:20px;right:18px}
 body.dark .auth-brand h1,body.dark h2,body.dark h3,body.dark h4{color:var(--text)}
 body.dark .facility-option,body.dark .amenity-box{background:var(--card)}
 </style>
@@ -118,258 +144,322 @@ body.dark .facility-option,body.dark .amenity-box{background:var(--card)}
 <div class="app-container">
 
 <div id="screenAuth" class="screen-auth">
- <div class="auth-brand">
-  <i class="fa-solid fa-building-user"></i>
-  <h1>Find Room India</h1>
-  <p style="color:var(--muted);font-size:13px;margin-top:6px">Find Your Room, Anywhere in India</p>
- </div>
- <button class="auth-btn" onclick="googleLogin()"><i class="fa-brands fa-google" style="color:#ea4335"></i> Continue with Google</button>
- <div style="text-align:center;color:var(--muted);margin:12px">OR</div>
- <input id="loginInput" class="auth-input" type="email" placeholder="Email Address">
- <div class="password-wrapper">
-  <input id="loginPassword" type="password" placeholder="Password">
-  <i class="fa-solid fa-eye password-eye" onclick="togglePassword()"></i>
- </div>
- <input id="confirmPassword" class="auth-input hidden" type="password" placeholder="Confirm Password">
- <button class="auth-btn auth-btn-primary" id="loginButton" onclick="emailLogin()">Login</button>
- <button class="auth-btn" id="registerButton" onclick="emailRegister()">Create New Account</button>
- <button style="border:0;background:none;color:#3182ce;margin:8px" onclick="forgotPassword()">Forgot Password?</button>
- <button style="border:0;background:none;color:#3182ce;margin:5px" onclick="resendVerification()">Resend Verification Email</button>
- <p class="form-help" style="text-align:center">Email verification is required for email accounts.</p>
+<div class="auth-brand">
+<i class="fa-solid fa-building-user"></i>
+<h1>Find Room India</h1>
+<p style="color:var(--muted);font-size:13px;margin-top:6px">Find Your Room, Anywhere in India</p>
+</div>
+<button class="auth-btn" onclick="googleLogin()"><i class="fa-brands fa-google" style="color:#ea4335"></i> Continue with Google</button>
+<div style="text-align:center;color:var(--muted);margin:12px">OR</div>
+<input id="loginInput" class="auth-input" type="email" placeholder="Email Address">
+<div class="password-wrapper">
+<input id="loginPassword" type="password" placeholder="Password">
+<i class="fa-solid fa-eye password-eye" onclick="togglePassword()"></i>
+</div>
+<input id="confirmPassword" class="auth-input hidden" type="password" placeholder="Confirm Password">
+<button class="auth-btn auth-btn-primary" id="loginButton" onclick="emailLogin()">Login</button>
+<button class="auth-btn" id="registerButton" onclick="emailRegister()">Create New Account</button>
+<button style="border:0;background:none;color:#3182ce;margin:8px" onclick="forgotPassword()">Forgot Password?</button>
+<button style="border:0;background:none;color:#3182ce;margin:5px" onclick="resendVerification()">Resend Verification Email</button>
+<p class="form-help" style="text-align:center">Email verification is required for email accounts.</p>
 </div>
 
 <div id="screenRole" class="screen-role hidden">
- <h2 style="color:var(--primary)">What are you looking for?</h2>
- <div class="role-card" onclick="selectRole('tenant')"><div class="role-icon"><i class="fa-solid fa-bed"></i></div><div><b>I want to Rent a Room</b><p class="form-help">Find rooms, PGs and flats.</p></div></div>
- <div class="role-card" onclick="selectRole('owner')"><div class="role-icon"><i class="fa-solid fa-house"></i></div><div><b>I want to List a Room</b><p class="form-help">Manage your properties and visit requests.</p></div></div>
+<h2 style="color:var(--primary)">What are you looking for?</h2>
+<div class="role-card" onclick="selectRole('tenant')"><div class="role-icon"><i class="fa-solid fa-bed"></i></div><div><b>I want to Rent a Room</b><p class="form-help">Find rooms, PGs and flats.</p></div></div>
+<div class="role-card" onclick="selectRole('owner')"><div class="role-icon"><i class="fa-solid fa-house"></i></div><div><b>I want to List a Room</b><p class="form-help">Manage your properties and visit requests.</p></div></div>
 </div>
 
 <div id="screenMainApp" class="hidden" style="height:100vh;flex-direction:column">
- <div class="app-header">
-  <b id="appTitle">Find Room India</b>
-  <div class="header-actions">
-   <i class="fa-solid fa-bell" onclick="alert('No new notifications.')"></i>
-   <img id="headerAvatar" class="header-avatar" src="https://ui-avatars.com/api/?name=User" onclick="openProfile()">
-  </div>
- </div>
+<div class="app-header">
+<b id="appTitle">Find Room India</b>
+<div class="header-actions">
+<i class="fa-solid fa-bell" onclick="alert('No new notifications.')"></i>
+<img id="headerAvatar" class="header-avatar" src="https://ui-avatars.com/api/?name=User" onclick="openProfile()">
+</div>
+</div>
 
- <div class="app-content">
-  <div id="viewTenantHome">
-   <div class="search-container">
-    <div class="search-bar"><i class="fa-solid fa-search"></i><input id="searchLocation" placeholder="Search city, location or room"><button onclick="clearSearch()" style="border:0;background:none;color:var(--text)">✕</button></div>
-   </div>
-   <div id="searchStatus" class="search-status">Loading rooms...</div>
-   <div class="category-row">
-    <div class="cat-item"><div class="cat-icon"><i class="fa-solid fa-building"></i></div>PG</div>
-    <div class="cat-item"><div class="cat-icon"><i class="fa-solid fa-couch"></i></div>Flat</div>
-    <div class="cat-item"><div class="cat-icon"><i class="fa-solid fa-bed"></i></div>Room</div>
-   </div>
-   <div id="roomResults"></div>
-  </div>
+<div class="app-content">
+<div id="viewTenantHome">
+<div class="search-container">
+<div class="search-bar">
+<i class="fa-solid fa-search"></i>
+<input id="searchLocation" placeholder="Search city, location or room">
+<button onclick="clearSearch()" style="border:0;background:none;color:var(--text)">✕</button>
+</div>
+</div>
+<div class="category-row">
+<div class="cat-item active" data-type="all" onclick="selectCategory('all')"><div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>All</div>
+<div class="cat-item" data-type="PG" onclick="selectCategory('PG')"><div class="cat-icon"><i class="fa-solid fa-building"></i></div>PG</div>
+<div class="cat-item" data-type="Flat" onclick="selectCategory('Flat')"><div class="cat-icon"><i class="fa-solid fa-couch"></i></div>Flat</div>
+<div class="cat-item" data-type="Single Room" onclick="selectCategory('Single Room')"><div class="cat-icon"><i class="fa-solid fa-bed"></i></div>Single Room</div>
+</div>
 
-  <div id="viewRoomDetail" class="hidden" style="padding:14px;background:var(--card)">
-   <button class="back-btn" onclick="backToRooms()"><i class="fa fa-arrow-left"></i> Back</button>
-   <div id="detailGallery" class="gallery-grid"></div>
-   <h2 id="detailTitle" style="font-size:19px;margin-top:14px"></h2>
-   <div id="detailOwnerBadge"></div>
-   <p id="detailPrice" style="color:var(--primary);font-weight:bold;margin-top:8px"></p>
-   <p id="detailLocation" style="color:var(--muted);font-size:13px;margin-top:5px"></p>
-   <p id="detailStatus" style="margin-top:8px"></p>
-   <p id="detailDescription" style="font-size:13px;margin-top:12px;white-space:pre-wrap"></p>
-   <div id="detailFacilities" class="amenities-row"></div>
-   <div class="section-card" style="margin:10px 0">
-    <h3>Room Rating</h3>
-    <p id="roomRatingSummary" class="form-help">Loading ratings...</p>
-    <div id="ratingArea">
-     <p class="form-help">Rate this room:</p>
-     <div id="ratingStars" class="rating-stars">
-      <button data-rating="1">★</button><button data-rating="2">★</button><button data-rating="3">★</button><button data-rating="4">★</button><button data-rating="5">★</button>
-     </div>
-     <button class="small-btn" onclick="submitRoomRating()">Submit / Update Rating</button>
-    </div>
-   </div>
-   <button id="detailFavorite" class="auth-btn" onclick="toggleFavoriteCurrent()"><i class="fa-regular fa-heart"></i> Add to Favorites</button>
-   <a id="detailCall" class="auth-btn" href="#"><i class="fa-solid fa-phone"></i> Call Owner</a>
-   <a id="detailWhatsApp" class="auth-btn" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#16a34a"></i> WhatsApp Owner</a>
-   <button id="requestVisitButton" class="auth-btn auth-btn-primary" onclick="openVisitForm()">Request a Visit</button>
-   <div id="visitForm" class="section-card hidden">
-    <h3>Request a Visit</h3>
-    <form id="visitRequestForm" class="booking-form">
-     <label class="form-help">Preferred visit date</label>
-     <input type="date" id="visitDate" required>
-     <label class="form-help">Preferred visit time</label>
-     <input type="time" id="visitTime" required>
-     <textarea id="visitMessage" rows="3" maxlength="500" placeholder="Message to owner (optional)"></textarea>
-     <button class="auth-btn auth-btn-primary" id="sendVisitButton" type="submit">Send Visit Request</button>
-    </form>
-   </div>
-  </div>
+<div class="filter-panel">
+<div class="filter-heading"><i class="fa-solid fa-sliders"></i> FILTER ROOMS</div>
+<div class="filter-grid">
+<div><label class="filter-label">Minimum Rent ₹</label><input type="number" id="minRent" min="0" placeholder="Min rent" oninput="applySearch()"></div>
+<div><label class="filter-label">Maximum Rent ₹</label><input type="number" id="maxRent" min="0" placeholder="Max rent" oninput="applySearch()"></div>
+<div><label class="filter-label">Sort By</label>
+<select id="sortRooms" onchange="applySearch()">
+<option value="newest">Newest First</option>
+<option value="low">Rent: Low to High</option>
+<option value="high">Rent: High to Low</option>
+</select></div>
+<div><label class="filter-label">Availability</label>
+<select id="availabilityFilter" onchange="applySearch()">
+<option value="available">Available</option>
+<option value="all">All Statuses</option>
+<option value="rented">Rented</option>
+<option value="unavailable">Unavailable</option>
+</select></div>
+</div>
+<div class="filter-actions">
+<span id="filterCount" class="form-help">Filters applied</span>
+<button onclick="resetFilters()"><i class="fa-solid fa-rotate-left"></i> Reset Filters</button>
+</div>
+</div>
+<div id="searchStatus" class="search-status">Loading rooms...</div>
+<div id="roomResults"></div>
+</div>
 
-  <div id="viewFavorites" class="hidden">
-   <h3 style="padding:15px">My Favorite Rooms</h3>
-   <div id="favoriteResults"></div>
-  </div>
+<div id="viewRoomDetail" class="hidden" style="padding:14px;background:var(--card)">
+<button class="back-btn" onclick="backToRooms()"><i class="fa fa-arrow-left"></i> Back</button>
+<div id="detailGallery" class="gallery-grid"></div>
+<h2 id="detailTitle" style="font-size:19px;margin-top:14px"></h2>
+<div id="detailOwnerBadge"></div>
+<p id="detailPrice" style="color:var(--primary);font-weight:bold;margin-top:8px"></p>
+<p id="detailLocation" style="color:var(--muted);font-size:13px;margin-top:5px"></p>
+<p id="detailStatus" style="margin-top:8px"></p>
+<p id="detailDescription" style="font-size:13px;margin-top:12px;white-space:pre-wrap"></p>
+<div id="detailFacilities" class="amenities-row"></div>
+<div class="section-card" style="margin:10px 0">
+<h3>Room Rating</h3>
+<p id="roomRatingSummary" class="form-help">Loading ratings...</p>
+<div id="ratingArea">
+<p class="form-help">Rate this room:</p>
+<div id="ratingStars" class="rating-stars">
+<button data-rating="1">★</button><button data-rating="2">★</button><button data-rating="3">★</button><button data-rating="4">★</button><button data-rating="5">★</button>
+</div>
+<button class="small-btn" onclick="submitRoomRating()">Submit / Update Rating</button>
+</div>
+</div>
+<button id="detailFavorite" class="auth-btn" onclick="toggleFavoriteCurrent()"><i class="fa-regular fa-heart"></i> Add to Favorites</button>
+<a id="detailCall" class="auth-btn" href="#"><i class="fa-solid fa-phone"></i> Call Owner</a>
+<a id="detailWhatsApp" class="auth-btn" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#16a34a"></i> WhatsApp Owner</a>
+<button id="requestVisitButton" class="auth-btn auth-btn-primary" onclick="openVisitForm()">Request a Visit</button>
+<div id="visitForm" class="section-card hidden">
+<h3>Request a Visit</h3>
+<form id="visitRequestForm" class="booking-form">
+<label class="form-help">Preferred visit date</label>
+<input type="date" id="visitDate" required>
+<label class="form-help">Preferred visit time</label>
+<input type="time" id="visitTime" required>
+<textarea id="visitMessage" rows="3" maxlength="500" placeholder="Message to owner (optional)"></textarea>
+<button class="auth-btn auth-btn-primary" id="sendVisitButton" type="submit">Send Visit Request</button>
+</form>
+</div>
+</div>
 
-  <div id="viewBookings" class="hidden">
-   <h3 style="padding:15px" id="bookingHeading">My Bookings</h3>
-   <div id="bookingResults"></div>
-  </div>
+<div id="viewFavorites" class="hidden">
+<h3 style="padding:15px">My Favorite Rooms</h3>
+<div id="favoriteResults"></div>
+</div>
 
-  <div id="viewOwnerListings" class="hidden">
-   <div class="stats-banner">
-    <div class="stat-item"><h4>Properties</h4><span id="ownerTotalProp">0</span></div>
-    <div class="stat-item"><h4>Views</h4><span id="ownerTotalViews">0</span></div>
-    <div class="stat-item"><h4>Available</h4><span id="ownerAvailable">0</span></div>
-   </div>
-   <h3 style="padding:5px 15px">My Properties</h3>
-   <div id="ownerPropertiesList"></div>
-  </div>
+<div id="viewBookings" class="hidden">
+<h3 style="padding:15px" id="bookingHeading">My Bookings</h3>
+<div id="bookingResults"></div>
+</div>
 
-  <div id="viewAddProperty" class="hidden" style="padding:15px">
-   <button class="back-btn" onclick="showOwnerListings()">← Back</button>
-   <h3>List New Property</h3>
-   <form id="roomForm" class="property-form">
-    <input id="roomTitle" placeholder="Property Title" maxlength="100" required>
-    <input id="location" placeholder="City / Location" maxlength="150" required>
-    <input id="rent" type="number" min="1" placeholder="Monthly Rent ₹" required>
-    <textarea id="description" rows="4" maxlength="2000" placeholder="Description" required></textarea>
-    <input id="contact" type="tel" maxlength="20" placeholder="Contact Number" required>
-    <label class="form-help">Upload up to 5 room photos (max 5 MB each)</label>
-    <input id="roomImages" type="file" accept="image/*" multiple required>
-    <h4>Facilities</h4>
-    <div class="facility-picker">
-     <label class="facility-option"><input type="checkbox" id="facilityBed"> Bed</label>
-     <label class="facility-option"><input type="checkbox" id="facilityAC"> AC</label>
-     <label class="facility-option"><input type="checkbox" id="facilityWifi"> Wi-Fi</label>
-     <label class="facility-option"><input type="checkbox" id="facilityFood"> Food</label>
-     <label class="facility-option"><input type="checkbox" id="facilityBackup"> Backup</label>
-    </div>
-    <button class="auth-btn auth-btn-primary" id="submitButton">Submit Property</button>
-   </form>
-  </div>
+<div id="viewOwnerListings" class="hidden">
+<div class="stats-banner">
+<div class="stat-item"><h4>Properties</h4><span id="ownerTotalProp">0</span></div>
+<div class="stat-item"><h4>Views</h4><span id="ownerTotalViews">0</span></div>
+<div class="stat-item"><h4>Available</h4><span id="ownerAvailable">0</span></div>
+</div>
+<h3 style="padding:5px 15px">My Properties</h3>
+<div id="ownerPropertiesList"></div>
+</div>
 
-  <div id="viewEditProperty" class="hidden" style="padding:15px">
-   <button class="back-btn" onclick="showOwnerListings()">← Back</button>
-   <h3>Edit Property</h3>
-   <form id="editRoomForm" class="property-form">
-    <input type="hidden" id="editRoomId">
-    <input id="editRoomTitle" placeholder="Title" required>
-    <input id="editLocation" placeholder="Location" required>
-    <input id="editRent" type="number" min="1" placeholder="Rent" required>
-    <textarea id="editDescription" rows="4" placeholder="Description" required></textarea>
-    <input id="editContact" type="tel" placeholder="Contact" required>
-    <h4>Facilities</h4>
-    <div class="facility-picker">
-     <label class="facility-option"><input type="checkbox" id="editFacilityBed"> Bed</label>
-     <label class="facility-option"><input type="checkbox" id="editFacilityAC"> AC</label>
-     <label class="facility-option"><input type="checkbox" id="editFacilityWifi"> Wi-Fi</label>
-     <label class="facility-option"><input type="checkbox" id="editFacilityFood"> Food</label>
-     <label class="facility-option"><input type="checkbox" id="editFacilityBackup"> Backup</label>
-    </div>
-    <p class="form-help">Existing photos are kept. New photos can be added up to 5 total.</p>
-    <input id="editRoomImages" type="file" accept="image/*" multiple>
-    <button class="auth-btn auth-btn-primary" id="saveEditButton">Save Changes</button>
-   </form>
-  </div>
+<div id="viewAddProperty" class="hidden" style="padding:15px">
+<button class="back-btn" onclick="showOwnerListings()">← Back</button>
+<h3>List New Property</h3>
+<form id="roomForm" class="property-form">
+<input id="roomTitle" placeholder="Property Title" maxlength="100" required>
+<select id="propertyType" required>
+<option value="">Select Property Type</option>
+<option value="PG">PG</option>
+<option value="Flat">Flat</option>
+<option value="Single Room">Single Room</option>
+</select>
+<input id="location" placeholder="City / Location" maxlength="150" required>
+<input id="rent" type="number" min="1" placeholder="Monthly Rent ₹" required>
+<textarea id="description" rows="4" maxlength="2000" placeholder="Description" required></textarea>
+<input id="contact" type="tel" maxlength="20" placeholder="Contact Number" required>
+<label class="form-help">Upload up to 5 room photos (max 5 MB each)</label>
+<input id="roomImages" type="file" accept="image/*" multiple required>
+<h4>Facilities</h4>
+<div class="facility-picker">
+<label class="facility-option"><i class="fa-solid fa-bed"></i><input type="checkbox" id="facilityBed">Bed</label>
+<label class="facility-option"><i class="fa-solid fa-faucet"></i><input type="checkbox" id="facilityWaterTap">Water</label>
+<label class="facility-option"><i class="fa-solid fa-wifi"></i><input type="checkbox" id="facilityWifi">Wi-Fi</label>
+<label class="facility-option"><i class="fa-solid fa-bolt"></i><input type="checkbox" id="facilityElectricity">Electric</label>
+<label class="facility-option"><i class="fa-solid fa-toilet"></i><input type="checkbox" id="facilityWashroom">Washroom</label>
+</div>
+<button class="auth-btn auth-btn-primary" id="submitButton">Submit Property</button>
+</form>
+</div>
 
-  <div id="viewAnalytics" class="hidden" style="padding:15px">
-   <h3>Property Analytics</h3>
-   <div class="section-card">
-    <p>Total Properties: <b id="analyticsProperties">0</b></p>
-    <p>Total Views: <b id="analyticsViews">0</b></p>
-    <p>Available: <b id="analyticsAvailable">0</b></p>
-    <p>Total Ratings: <b id="analyticsRatingCount">0</b></p>
-    <p>Average Rating: <b id="analyticsAverageRating">—</b></p>
-    <div id="analyticsRoomRatings"></div>
-   </div>
-  </div>
+<div id="viewEditProperty" class="hidden" style="padding:15px">
+<button class="back-btn" onclick="showOwnerListings()">← Back</button>
+<h3>Edit Property</h3>
+<form id="editRoomForm" class="property-form">
+<input type="hidden" id="editRoomId">
+<input id="editRoomTitle" placeholder="Title" required>
+<select id="editPropertyType" required>
+<option value="">Select Property Type</option>
+<option value="PG">PG</option>
+<option value="Flat">Flat</option>
+<option value="Single Room">Single Room</option>
+</select>
+<input id="editLocation" placeholder="Location" required>
+<input id="editRent" type="number" min="1" placeholder="Rent" required>
+<textarea id="editDescription" rows="4" placeholder="Description" required></textarea>
+<input id="editContact" type="tel" placeholder="Contact" required>
+<h4>Facilities</h4>
+<div class="facility-picker">
+<label class="facility-option"><i class="fa-solid fa-bed"></i><input type="checkbox" id="editFacilityBed">Bed</label>
+<label class="facility-option"><i class="fa-solid fa-faucet"></i><input type="checkbox" id="editFacilityWaterTap">Water</label>
+<label class="facility-option"><i class="fa-solid fa-wifi"></i><input type="checkbox" id="editFacilityWifi">Wi-Fi</label>
+<label class="facility-option"><i class="fa-solid fa-bolt"></i><input type="checkbox" id="editFacilityElectricity">Electric</label>
+<label class="facility-option"><i class="fa-solid fa-toilet"></i><input type="checkbox" id="editFacilityWashroom">Washroom</label>
+</div>
+<p class="form-help">Existing photos are kept. New photos can be added up to 5 total.</p>
+<input id="editRoomImages" type="file" accept="image/*" multiple>
+<button class="auth-btn auth-btn-primary" id="saveEditButton">Save Changes</button>
+</form>
+</div>
 
-  <div id="viewProfile" class="hidden">
-   <button class="back-btn" onclick="backFromProfile()">← Back</button>
-   <div class="profile-card" style="text-align:center">
-    <img id="profileAvatar" class="profile-avatar" src="https://ui-avatars.com/api/?name=User">
-    <br><label class="small-btn" for="profileImageInput">Change Photo</label>
-    <input id="profileImageInput" type="file" accept="image/*" style="display:none">
-    <div class="profile-info" style="text-align:left">
-     <p><strong>Name:</strong> <span id="profileName"></span></p>
-     <p><strong>Email:</strong> <span id="profileEmail"></span></p>
-     <p><strong>Email Status:</strong> <span id="profileEmailStatus"></span></p>
-     <p><strong>Owner Status:</strong> <span id="ownerVerificationStatus"></span></p>
-     <div id="profileVerifiedBadge"></div>
-    </div>
-   </div>
-   <div class="section-card">
-    <h3>Edit Profile</h3>
-    <input id="editProfileName" maxlength="60" placeholder="Your Name">
-    <button class="small-btn" onclick="saveProfile()">Save Profile</button>
-   </div>
-   <div class="section-card">
-    <h3>Appearance / Theme</h3>
-    <p class="form-help">Choose your preferred website theme.</p>
-    <div class="theme-row">
-     <button id="lightThemeButton" class="theme-choice" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
-     <button id="darkThemeButton" class="theme-choice" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
-    </div>
-   </div>
-   <div class="section-card">
-    <h3>Optional Owner Verification</h3>
-    <input id="verificationName" placeholder="Full Name">
-    <input id="verificationPhone" placeholder="Contact Number">
-    <textarea id="verificationNote" rows="3" placeholder="Additional information (optional)"></textarea>
-    <button class="small-btn" onclick="requestOwnerVerification()">Submit Verification Request</button>
-   </div>
-   <div class="section-card"><button class="auth-btn auth-btn-primary" onclick="logoutUser()">Logout</button></div>
-  </div>
- </div>
+<div id="viewAnalytics" class="hidden" style="padding:15px">
+<h3>Property Analytics</h3>
+<div class="section-card">
+<p>Total Properties: <b id="analyticsProperties">0</b></p>
+<p>Total Views: <b id="analyticsViews">0</b></p>
+<p>Available: <b id="analyticsAvailable">0</b></p>
+<p>Total Ratings: <b id="analyticsRatingCount">0</b></p>
+<p>Average Rating: <b id="analyticsAverageRating">—</b></p>
+</div>
+<div class="chart-card">
+<div class="chart-title">Property Views</div>
+<div id="viewsChart" class="bar-chart"></div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Property Availability</div>
+<div id="statusChart" class="bar-chart"></div>
+</div>
+<div class="section-card">
+<h3>Room Rating Details</h3>
+<div id="analyticsRoomRatings"></div>
+</div>
+</div>
 
- <button id="fabListProperty" class="fab-button hidden" onclick="showAddProperty()"><i class="fa fa-plus"></i> List Property</button>
- <div class="bottom-nav">
-  <div class="nav-item active" id="navHome" onclick="switchNav('home')"><i class="fa fa-house"></i>Home</div>
-  <div class="nav-item" id="navSecondary" onclick="switchNav('secondary')"><i id="navSecondaryIcon" class="fa-regular fa-heart"></i><span id="navSecondaryText">Favorites</span></div>
-  <div class="nav-item" id="navBookings" onclick="switchNav('third')"><i class="fa-regular fa-calendar-check"></i><span id="navThirdText">Bookings</span></div>
-  <div class="nav-item" onclick="openProfile()"><i class="fa fa-user"></i>Profile</div>
- </div>
+<div id="viewProfile" class="hidden">
+<button class="back-btn" onclick="backFromProfile()">← Back</button>
+<div class="profile-card" style="text-align:center">
+<img id="profileAvatar" class="profile-avatar" src="https://ui-avatars.com/api/?name=User">
+<br><label class="small-btn" for="profileImageInput">Change Photo</label>
+<input id="profileImageInput" type="file" accept="image/*" style="display:none">
+<div class="profile-info" style="text-align:left">
+<p><strong>Name:</strong> <span id="profileName"></span></p>
+<p><strong>Email:</strong> <span id="profileEmail"></span></p>
+<p><strong>Email Status:</strong> <span id="profileEmailStatus"></span></p>
+<p><strong>Owner Status:</strong> <span id="ownerVerificationStatus"></span></p>
+<div id="profileVerifiedBadge"></div>
+</div>
+</div>
+<div class="section-card">
+<h3>Edit Profile</h3>
+<input id="editProfileName" maxlength="60" placeholder="Your Name">
+<button class="small-btn" onclick="saveProfile()">Save Profile</button>
+</div>
+<div class="section-card">
+<h3>Appearance / Theme</h3>
+<p class="form-help">Choose your preferred website theme.</p>
+<div class="theme-row">
+<button id="lightThemeButton" class="theme-choice" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+<button id="darkThemeButton" class="theme-choice" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+</div>
+</div>
+<div class="section-card">
+<h3>Optional Owner Verification</h3>
+<input id="verificationName" placeholder="Full Name">
+<input id="verificationPhone" placeholder="Contact Number">
+<textarea id="verificationNote" rows="3" placeholder="Additional information (optional)"></textarea>
+<button class="small-btn" onclick="requestOwnerVerification()">Submit Verification Request</button>
+</div>
+<div class="section-card"><button class="auth-btn auth-btn-primary" onclick="logoutUser()">Logout</button></div>
+</div>
+</div>
+
+<button id="fabListProperty" class="fab-button hidden" onclick="showAddProperty()"><i class="fa fa-plus"></i> List Property</button>
+<div class="bottom-nav">
+<div class="nav-item active" id="navHome" onclick="switchNav('home')"><i class="fa fa-house"></i><span id="navHomeText">Home</span></div>
+<div class="nav-item" id="navSecondary" onclick="switchNav('secondary')"><i id="navSecondaryIcon" class="fa-regular fa-heart"></i><span id="navSecondaryText">Favorites</span></div>
+<div class="nav-item" id="navBookings" onclick="switchNav('third')"><i class="fa-regular fa-calendar-check"></i><span id="navThirdText">Bookings</span></div>
+<div class="nav-item" onclick="openProfile()"><i class="fa fa-user"></i>Profile</div>
+</div>
 </div>
 </div>
 
 <div id="successPopup" class="success-overlay hidden">
- <div class="success-box">
-  <div class="success-circle"><i class="fa fa-circle-check"></i></div>
-  <h3 id="successTitle">Success!</h3>
-  <p id="successMessage" style="font-size:13px;color:var(--muted);margin-top:8px"></p>
-  <button class="success-done" onclick="closeSuccess()">Done</button>
- </div>
+<div class="success-box">
+<div class="success-circle"><i class="fa fa-circle-check"></i></div>
+<h3 id="successTitle">Success!</h3>
+<p id="successMessage" style="font-size:13px;color:var(--muted);margin-top:8px"></p>
+<button class="success-done" onclick="closeSuccess()">Done</button>
+</div>
+</div>
+
+<div id="photoViewer" class="photo-viewer hidden">
+<button class="photo-close" onclick="closePhotoViewer()"><i class="fa-solid fa-xmark"></i></button>
+<img id="fullPhoto" src="" alt="Room photo">
+<div class="photo-tools">
+<button onclick="zoomPhoto(1)" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+<button onclick="zoomPhoto(-1)" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+<button onclick="resetPhotoZoom()" aria-label="Reset zoom"><i class="fa-solid fa-expand"></i></button>
+</div>
 </div>
 
 <script>
 function togglePassword(){
- const p=document.getElementById("loginPassword");
- p.type=p.type==="password"?"text":"password";
+const p=document.getElementById("loginPassword");
+p.type=p.type==="password"?"text":"password";
 }
 </script>
 
-<script type="module">
+
+  <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import {
- getAuth,GoogleAuthProvider,signInWithPopup,signOut,
- createUserWithEmailAndPassword,signInWithEmailAndPassword,
- sendPasswordResetEmail,sendEmailVerification,reload,updateProfile
+getAuth,GoogleAuthProvider,signInWithPopup,signOut,
+createUserWithEmailAndPassword,signInWithEmailAndPassword,
+sendPasswordResetEmail,sendEmailVerification,reload,updateProfile
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import {
- getFirestore,collection,getDocs,setDoc,doc,serverTimestamp,
- getDoc,addDoc,query,where,limit,updateDoc,deleteDoc,increment
+getFirestore,collection,getDocs,setDoc,doc,serverTimestamp,
+getDoc,addDoc,query,where,limit,updateDoc,deleteDoc,increment
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const CLOUD_NAME="qasxpppq";
 const UPLOAD_PRESET="roomfinder_upload";
 
 const firebaseConfig={
- apiKey:"AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
- authDomain:"roomfinder-india-1a18f.firebaseapp.com",
- projectId:"roomfinder-india-1a18f",
- storageBucket:"roomfinder-india-1a18f.firebasestorage.app",
- messagingSenderId:"289295264571",
- appId:"1:289295264571:web:66dc2493eb9a1c9203251e"
+apiKey:"AIzaSyBbyLvBYmjpD5yBlzNdM9dASclh8yCdS0g",
+authDomain:"roomfinder-india-1a18f.firebaseapp.com",
+projectId:"roomfinder-india-1a18f",
+storageBucket:"roomfinder-india-1a18f.firebasestorage.app",
+messagingSenderId:"289295264571",
+appId:"1:289295264571:web:66dc2493eb9a1c9203251e"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -387,647 +477,805 @@ let previousView="home";
 let editImages=[];
 let isSubmitting=false;
 let registrationMode=false;
+let selectedCategory="all";
+let photoZoom=1;
 
 const facilities=[
- {key:"bed",label:"Bed",icon:"fa-bed"},
- {key:"ac",label:"AC",icon:"fa-snowflake"},
- {key:"wifi",label:"Wi-Fi",icon:"fa-wifi"},
- {key:"food",label:"Food",icon:"fa-utensils"},
- {key:"backup",label:"Backup",icon:"fa-bolt"}
+{key:"bed",label:"Bed",icon:"fa-bed"},
+{key:"waterTap",label:"Water",icon:"fa-faucet"},
+{key:"wifi",label:"Wi-Fi",icon:"fa-wifi"},
+{key:"electricity",label:"Electricity",icon:"fa-bolt"},
+{key:"washroom",label:"Washroom",icon:"fa-toilet"}
 ];
 
 function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function avatar(name="User"){
- return "https://ui-avatars.com/api/?background=0f2b48&color=fff&name="+encodeURIComponent(name);
+return "https://ui-avatars.com/api/?background=0f2b48&color=fff&name="+encodeURIComponent(name);
 }
 function photos(room){
- const arr=Array.isArray(room.images)?room.images:(room.imageUrl?[room.imageUrl]:[]);
- return arr.filter(x=>typeof x==="string"&&x.startsWith("https://res.cloudinary.com/")).slice(0,5);
+const arr=Array.isArray(room.images)?room.images:(room.imageUrl?[room.imageUrl]:[]);
+return arr.filter(x=>typeof x==="string"&&x.startsWith("https://res.cloudinary.com/")).slice(0,5);
 }
 function status(room){
- return ["available","rented","unavailable"].includes(room.status)?room.status:"available";
+return ["available","rented","unavailable"].includes(room.status)?room.status:"available";
 }
 function statusPill(s){
- return `<span class="status-pill ${safe(s)}">${safe(s.charAt(0).toUpperCase()+s.slice(1))}</span>`;
+return `<span class="status-pill ${safe(s)}">${safe(s.charAt(0).toUpperCase()+s.slice(1))}</span>`;
 }
 function showSuccess(title,message){
- $("successTitle").textContent=title;
- $("successMessage").textContent=message;
- $("successPopup").classList.remove("hidden");
+$("successTitle").textContent=title;
+$("successMessage").textContent=message;
+$("successPopup").classList.remove("hidden");
 }
 window.closeSuccess=()=> $("successPopup").classList.add("hidden");
 
 function setView(id){
- ["viewTenantHome","viewRoomDetail","viewFavorites","viewBookings","viewOwnerListings","viewAddProperty","viewEditProperty","viewAnalytics","viewProfile"].forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
+["viewTenantHome","viewRoomDetail","viewFavorites","viewBookings","viewOwnerListings","viewAddProperty","viewEditProperty","viewAnalytics","viewProfile"].forEach(x=>$(x).classList.add("hidden"));
+$(id).classList.remove("hidden");
 }
 function setActive(id){
- document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
- $(id)?.classList.add("active");
+document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
+$(id)?.classList.add("active");
 }
 
 /* THEME */
 window.setTheme=function(theme){
- const dark=theme==="dark";
- document.body.classList.toggle("dark",dark);
- localStorage.setItem("findRoomTheme",dark?"dark":"light");
- $("lightThemeButton")?.classList.toggle("active",!dark);
- $("darkThemeButton")?.classList.toggle("active",dark);
+const dark=theme==="dark";
+document.body.classList.toggle("dark",dark);
+localStorage.setItem("findRoomTheme",dark?"dark":"light");
+$("lightThemeButton")?.classList.toggle("active",!dark);
+$("darkThemeButton")?.classList.toggle("active",dark);
 };
 setTheme(localStorage.getItem("findRoomTheme")||"light");
 
 /* AUTH */
 window.googleLogin=async()=>{
- try{await signInWithPopup(auth,googleProvider);await afterLogin();}
- catch(e){alert("Google login error: "+e.message);}
+try{await signInWithPopup(auth,googleProvider);await afterLogin();}
+catch(e){alert("Google login error: "+e.message);}
 };
 window.emailRegister=async()=>{
- const email=$("loginInput").value.trim(),password=$("loginPassword").value;
- if(!registrationMode){
-  registrationMode=true;
-  $("confirmPassword").classList.remove("hidden");
-  $("registerButton").textContent="Register Now";
-  return;
- }
- if(!email||password.length<6){alert("Enter a valid email and password (minimum 6 characters).");return;}
- if(password!==$("confirmPassword").value){alert("Passwords do not match.");return;}
- try{
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await sendEmailVerification(result.user);
-  await signOut(auth);
-  registrationMode=false;
-  $("confirmPassword").classList.add("hidden");
-  $("registerButton").textContent="Create New Account";
-  alert("Account created. Verify your email before login.");
- }catch(e){alert("Registration error: "+e.message);}
+const email=$("loginInput").value.trim(),password=$("loginPassword").value;
+if(!registrationMode){
+registrationMode=true;
+$("confirmPassword").classList.remove("hidden");
+$("registerButton").textContent="Register Now";
+return;
+}
+if(!email||password.length<6){alert("Enter a valid email and password (minimum 6 characters).");return;}
+if(password!==$("confirmPassword").value){alert("Passwords do not match.");return;}
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await sendEmailVerification(result.user);
+await signOut(auth);
+registrationMode=false;
+$("confirmPassword").classList.add("hidden");
+$("registerButton").textContent="Create New Account";
+alert("Account created. Verify your email before login.");
+}catch(e){alert("Registration error: "+e.message);}
 };
 window.emailLogin=async()=>{
- const email=$("loginInput").value.trim(),password=$("loginPassword").value;
- if(!email||!password){alert("Enter email and password.");return;}
- try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  await reload(result.user);
-  if(!result.user.emailVerified){await signOut(auth);alert("Please verify your email first.");return;}
-  await afterLogin();
- }catch(e){alert("Login error: "+e.message);}
+const email=$("loginInput").value.trim(),password=$("loginPassword").value;
+if(!email||!password){alert("Enter email and password.");return;}
+try{
+const result=await signInWithEmailAndPassword(auth,email,password);
+await reload(result.user);
+if(!result.user.emailVerified){await signOut(auth);alert("Please verify your email first.");return;}
+await afterLogin();
+}catch(e){alert("Login error: "+e.message);}
 };
 window.forgotPassword=async()=>{
- const email=$("loginInput").value.trim();
- if(!email){alert("Enter your email first.");return;}
- try{await sendPasswordResetEmail(auth,email);alert("Password reset email sent.");}
- catch(e){alert(e.message);}
+const email=$("loginInput").value.trim();
+if(!email){alert("Enter your email first.");return;}
+try{await sendPasswordResetEmail(auth,email);alert("Password reset email sent.");}
+catch(e){alert(e.message);}
 };
 window.resendVerification=async()=>{
- const email=$("loginInput").value.trim(),password=$("loginPassword").value;
- if(!email||!password){alert("Enter email and password first.");return;}
- try{
-  const r=await signInWithEmailAndPassword(auth,email,password);
-  await reload(r.user);
-  if(r.user.emailVerified){await signOut(auth);alert("Email is already verified.");return;}
-  await sendEmailVerification(r.user);await signOut(auth);
-  alert("Verification email sent.");
- }catch(e){alert(e.message);if(auth.currentUser)await signOut(auth).catch(()=>{});}
+const email=$("loginInput").value.trim(),password=$("loginPassword").value;
+if(!email||!password){alert("Enter email and password first.");return;}
+try{
+const r=await signInWithEmailAndPassword(auth,email,password);
+await reload(r.user);
+if(r.user.emailVerified){await signOut(auth);alert("Email is already verified.");return;}
+await sendEmailVerification(r.user);await signOut(auth);
+alert("Verification email sent.");
+}catch(e){alert(e.message);if(auth.currentUser)await signOut(auth).catch(()=>{});}
 };
 async function ensureProfile(user){
- const ref=doc(db,"users",user.uid);
- try{
-  const snap=await getDoc(ref);
-  if(!snap.exists()){
-   await setDoc(ref,{uid:user.uid,name:user.displayName||user.email?.split("@")[0]||"User",email:user.email||"",photoURL:user.photoURL||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-  }
-  const latest=await getDoc(ref);
-  profileData=latest.data()||{};
- }catch(e){
-  profileData={uid:user.uid,name:user.displayName||"User",email:user.email||"",photoURL:user.photoURL||""};
- }
- return profileData;
+const ref=doc(db,"users",user.uid);
+try{
+const snap=await getDoc(ref);
+if(!snap.exists()){
+await setDoc(ref,{uid:user.uid,name:user.displayName||user.email?.split("@")[0]||"User",email:user.email||"",photoURL:user.photoURL||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+}
+const latest=await getDoc(ref);
+profileData=latest.data()||{};
+}catch(e){
+profileData={uid:user.uid,name:user.displayName||"User",email:user.email||"",photoURL:user.photoURL||""};
+}
+return profileData;
 }
 async function afterLogin(){
- await ensureProfile(auth.currentUser);
- $("screenAuth").classList.add("hidden");
- $("screenRole").classList.remove("hidden");
+await ensureProfile(auth.currentUser);
+$("screenAuth").classList.add("hidden");
+$("screenRole").classList.remove("hidden");
 }
 
 /* ROLE AND NAV */
 window.selectRole=function(role){
- currentRole=role;
- $("screenRole").classList.add("hidden");
- $("screenMainApp").classList.remove("hidden");
- $("screenMainApp").style.display="flex";
- if(role==="owner"){
-  $("appTitle").textContent="Owner Dashboard";
-  $("navSecondaryText").textContent="Properties";
-  $("navSecondaryIcon").className="fa-solid fa-list";
-  $("navThirdText").textContent="Requests";
-  $("fabListProperty").classList.remove("hidden");
-  switchNav("secondary");
- }else{
-  $("appTitle").textContent="Find Room India";
-  $("navSecondaryText").textContent="Favorites";
-  $("navSecondaryIcon").className="fa-regular fa-heart";
-  $("navThirdText").textContent="Bookings";
-  $("fabListProperty").classList.add("hidden");
-  switchNav("home");
- }
- refreshAvatar();
+currentRole=role;
+$("screenRole").classList.add("hidden");
+$("screenMainApp").classList.remove("hidden");
+$("screenMainApp").style.display="flex";
+if(role==="owner"){
+$("appTitle").textContent="Owner Dashboard";
+$("navHomeText").textContent="Analytics";
+$("navHome").querySelector("i").className="fa-solid fa-chart-column";
+$("navSecondaryText").textContent="Home";
+$("navSecondaryIcon").className="fa-solid fa-house";
+$("navThirdText").textContent="Requests";
+$("fabListProperty").classList.remove("hidden");
+switchNav("home");
+}else{
+$("appTitle").textContent="Find Room India";
+$("navHomeText").textContent="Home";
+$("navHome").querySelector("i").className="fa-solid fa-house";
+$("navSecondaryText").textContent="Favorites";
+$("navSecondaryIcon").className="fa-regular fa-heart";
+$("navThirdText").textContent="Bookings";
+$("fabListProperty").classList.add("hidden");
+switchNav("home");
+}
+refreshAvatar();
 };
 window.switchNav=function(tab){
- if(currentRole==="owner"){
-  if(tab==="home"||tab==="secondary"){
-   setView("viewOwnerListings");setActive("navSecondary");showOwnerListings();$("fabListProperty").classList.remove("hidden");
-  }else{
-   setView("viewBookings");setActive("navBookings");$("bookingHeading").textContent="Visit Requests";$("fabListProperty").classList.add("hidden");loadBookings();
-  }
- }else{
-  if(tab==="home"){
-   setView("viewTenantHome");setActive("navHome");$("fabListProperty").classList.add("hidden");applySearch();
-  }else if(tab==="secondary"){
-   setView("viewFavorites");setActive("navSecondary");loadFavorites();
-  }else{
-   setView("viewBookings");setActive("navBookings");$("bookingHeading").textContent="My Bookings";loadBookings();
-  }
- }
+if(currentRole==="owner"){
+if(tab==="home"){
+setView("viewAnalytics");setActive("navHome");
+$("fabListProperty").classList.add("hidden");loadAnalytics();
+}else if(tab==="secondary"){
+setView("viewOwnerListings");setActive("navSecondary");
+showOwnerListings();$("fabListProperty").classList.remove("hidden");
+}else{
+setView("viewBookings");setActive("navBookings");
+$("bookingHeading").textContent="Incoming Visit Requests";
+$("fabListProperty").classList.add("hidden");loadBookings();
+}
+}else{
+if(tab==="home"){
+setView("viewTenantHome");setActive("navHome");
+$("fabListProperty").classList.add("hidden");applySearch();
+}else if(tab==="secondary"){
+setView("viewFavorites");setActive("navSecondary");loadFavorites();
+}else{
+setView("viewBookings");setActive("navBookings");
+$("bookingHeading").textContent="My Bookings";loadBookings();
+}
+}
 };
 window.showAddProperty=()=>{setView("viewAddProperty");$("fabListProperty").classList.add("hidden");};
 window.showOwnerListings=()=>{setView("viewOwnerListings");$("fabListProperty").classList.remove("hidden");loadOwnerListings();};
 
 /* PROFILE */
 async function refreshAvatar(){
- const p=await ensureProfile(auth.currentUser);
- $("headerAvatar").src=p.photoURL||auth.currentUser.photoURL||avatar(p.name);
+const p=await ensureProfile(auth.currentUser);
+$("headerAvatar").src=p.photoURL||auth.currentUser.photoURL||avatar(p.name);
 }
 window.openProfile=async()=>{
- if(!auth.currentUser)return;
- previousView=currentRole==="owner"?"secondary":"home";
- setView("viewProfile");$("fabListProperty").classList.add("hidden");
- const p=await ensureProfile(auth.currentUser);
- $("profileAvatar").src=p.photoURL||auth.currentUser.photoURL||avatar(p.name);
- $("profileName").textContent=p.name||"User";
- $("profileEmail").textContent=auth.currentUser.email||"";
- $("profileEmailStatus").textContent=auth.currentUser.emailVerified?"Verified":"Not verified";
- $("editProfileName").value=p.name||"";
- $("ownerVerificationStatus").textContent="Not requested";
- try{await loadVerificationStatus();}catch(e){console.warn(e);}
- setTheme(localStorage.getItem("findRoomTheme")||"light");
+if(!auth.currentUser)return;
+previousView=currentRole==="owner"?"secondary":"home";
+setView("viewProfile");$("fabListProperty").classList.add("hidden");
+const p=await ensureProfile(auth.currentUser);
+$("profileAvatar").src=p.photoURL||auth.currentUser.photoURL||avatar(p.name);
+$("profileName").textContent=p.name||"User";
+$("profileEmail").textContent=auth.currentUser.email||"";
+$("profileEmailStatus").textContent=auth.currentUser.emailVerified?"Verified":"Not verified";
+$("editProfileName").value=p.name||"";
+$("ownerVerificationStatus").textContent="Not requested";
+try{await loadVerificationStatus();}catch(e){console.warn(e);}
+setTheme(localStorage.getItem("findRoomTheme")||"light");
 };
 window.backFromProfile=()=>switchNav(previousView==="secondary"?"secondary":"home");
 window.saveProfile=async()=>{
- const name=$("editProfileName").value.trim();
- if(!name){alert("Enter your name.");return;}
- try{
-  await setDoc(doc(db,"users",auth.currentUser.uid),{name,updatedAt:serverTimestamp()},{merge:true});
-  await updateProfile(auth.currentUser,{displayName:name});
-  profileData.name=name;$("profileName").textContent=name;await refreshAvatar();
-  showSuccess("Profile Updated","Your profile was saved.");
- }catch(e){alert("Profile update failed: "+e.message);}
+const name=$("editProfileName").value.trim();
+if(!name){alert("Enter your name.");return;}
+try{
+await setDoc(doc(db,"users",auth.currentUser.uid),{name,updatedAt:serverTimestamp()},{merge:true});
+await updateProfile(auth.currentUser,{displayName:name});
+profileData.name=name;$("profileName").textContent=name;await refreshAvatar();
+showSuccess("Profile Updated","Your profile was saved.");
+}catch(e){alert("Profile update failed: "+e.message);}
 };
 $("profileImageInput").addEventListener("change",async()=>{
- const file=$("profileImageInput").files[0];if(!file)return;
- try{
-  const url=await uploadImage(file);
-  await setDoc(doc(db,"users",auth.currentUser.uid),{photoURL:url,updatedAt:serverTimestamp()},{merge:true});
-  await updateProfile(auth.currentUser,{photoURL:url});
-  profileData.photoURL=url;$("profileAvatar").src=url;$("headerAvatar").src=url;
-  showSuccess("Photo Updated","Profile picture saved.");
- }catch(e){alert(e.message);}
+const file=$("profileImageInput").files[0];if(!file)return;
+try{
+const url=await uploadImage(file);
+await setDoc(doc(db,"users",auth.currentUser.uid),{photoURL:url,updatedAt:serverTimestamp()},{merge:true});
+await updateProfile(auth.currentUser,{photoURL:url});
+profileData.photoURL=url;$("profileAvatar").src=url;$("headerAvatar").src=url;
+showSuccess("Photo Updated","Profile picture saved.");
+}catch(e){alert(e.message);}
 });
 window.logoutUser=async()=>{
- if(!confirm("Are you sure you want to logout?"))return;
- await signOut(auth);
- $("screenMainApp").classList.add("hidden");
- $("screenRole").classList.add("hidden");
- $("screenAuth").classList.remove("hidden");
- $("screenMainApp").style.display="none";
+if(!confirm("Are you sure you want to logout?"))return;
+await signOut(auth);
+$("screenMainApp").classList.add("hidden");
+$("screenRole").classList.add("hidden");
+$("screenAuth").classList.remove("hidden");
+$("screenMainApp").style.display="none";
 };
 
 /* OWNER VERIFICATION */
 async function loadVerificationStatus(){
- const uid=auth.currentUser.uid;
- const pub=await getDoc(doc(db,"publicOwnerProfiles",uid));
- if(pub.exists()&&pub.data().ownerVerified===true){
-  $("ownerVerificationStatus").innerHTML="Verified Owner";
-  $("profileVerifiedBadge").innerHTML='<span class="verified-badge"><i class="fa fa-circle-check"></i> Verified Owner</span>';
-  return;
- }
- const q=query(collection(db,"ownerVerificationRequests"),where("ownerUid","==",uid),limit(1));
- const snap=await getDocs(q);
- if(!snap.empty)$("ownerVerificationStatus").textContent=snap.docs[0].data().status||"Pending";
+const uid=auth.currentUser.uid;
+const pub=await getDoc(doc(db,"publicOwnerProfiles",uid));
+if(pub.exists()&&pub.data().ownerVerified===true){
+$("ownerVerificationStatus").innerHTML="Verified Owner";
+$("profileVerifiedBadge").innerHTML='<span class="verified-badge"><i class="fa fa-circle-check"></i> Verified Owner</span>';
+return;
+}
+const q=query(collection(db,"ownerVerificationRequests"),where("ownerUid","==",uid),limit(1));
+const snap=await getDocs(q);
+if(!snap.empty)$("ownerVerificationStatus").textContent=snap.docs[0].data().status||"Pending";
 }
 window.requestOwnerVerification=async()=>{
- const user=auth.currentUser;
- const name=$("verificationName").value.trim(),phone=$("verificationPhone").value.trim();
- if(!name||!phone){alert("Enter your name and phone number.");return;}
- try{
-  const q=query(collection(db,"ownerVerificationRequests"),where("ownerUid","==",user.uid),limit(1));
-  const old=await getDocs(q);
-  if(!old.empty&&old.docs[0].data().status==="pending"){alert("You already have a pending request.");return;}
-  await addDoc(collection(db,"ownerVerificationRequests"),{
-   ownerUid:user.uid,name,email:user.email,phone,
-   note:$("verificationNote").value.trim(),status:"pending",createdAt:serverTimestamp()
-  });
-  showSuccess("Request Submitted","Your verification request was sent.");
-  await loadVerificationStatus();
- }catch(e){alert("Verification request failed: "+e.message);}
+const user=auth.currentUser;
+const name=$("verificationName").value.trim(),phone=$("verificationPhone").value.trim();
+if(!name||!phone){alert("Enter your name and phone number.");return;}
+try{
+const q=query(collection(db,"ownerVerificationRequests"),where("ownerUid","==",user.uid),limit(1));
+const old=await getDocs(q);
+if(!old.empty&&old.docs[0].data().status==="pending"){alert("You already have a pending request.");return;}
+await addDoc(collection(db,"ownerVerificationRequests"),{
+ownerUid:user.uid,name,email:user.email,phone,
+note:$("verificationNote").value.trim(),status:"pending",createdAt:serverTimestamp()
+});
+showSuccess("Request Submitted","Your verification request was sent.");
+await loadVerificationStatus();
+}catch(e){alert("Verification request failed: "+e.message);}
 };
 
 /* CLOUDINARY */
 async function uploadImage(file){
- if(!file.type.startsWith("image/")||file.size>5*1024*1024)throw new Error("Select an image smaller than 5 MB.");
- const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);
- const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:"POST",body:form});
- const data=await response.json();
- if(!response.ok||!data.secure_url)throw new Error(data.error?.message||"Image upload failed.");
- return data.secure_url;
+if(!file.type.startsWith("image/")||file.size>5*1024*1024)throw new Error("Select an image smaller than 5 MB.");
+const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);
+const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:"POST",body:form});
+const data=await response.json();
+if(!response.ok||!data.secure_url)throw new Error(data.error?.message||"Image upload failed.");
+return data.secure_url;
 }
 async function uploadMany(files){
- const out=[];for(const f of files)out.push(await uploadImage(f));return out;
+const out=[];for(const f of files)out.push(await uploadImage(f));return out;
 }
 
-/* ROOM DATA */
+/* ROOM DATA AND FILTERS */
 async function loadRooms(){
- try{
-  const snap=await getDocs(collection(db,"rooms"));
-  allRooms=snap.docs.map(d=>({id:d.id,...d.data()}));
-  applySearch();
- }catch(e){
-  console.error(e);$("searchStatus").textContent="Could not load rooms. Check Firestore Rules.";
- }
+try{
+const snap=await getDocs(collection(db,"rooms"));
+allRooms=snap.docs.map(d=>({id:d.id,...d.data()}));
+applySearch();
+}catch(e){
+console.error(e);$("searchStatus").textContent="Could not load rooms. Check Firestore Rules.";
+}
+}
+function roomType(room){
+return room.propertyType||room.type||"";
 }
 function applySearch(){
- const term=($("searchLocation").value||"").trim().toLowerCase();
- const found=allRooms.filter(r=>status(r)==="available"&&(
-  !term||[r.title,r.location,r.description].some(v=>String(v||"").toLowerCase().includes(term))
- ));
- $("searchStatus").textContent=`Showing ${found.length} available room(s)`;
- renderRooms(found,$("roomResults"));
+const term=($("searchLocation").value||"").trim().toLowerCase();
+const min=Number($("minRent").value)||0;
+const max=Number($("maxRent").value)||Infinity;
+const availability=$("availabilityFilter").value||"available";
+const sort=$("sortRooms").value||"newest";
+
+let found=allRooms.filter(r=>{
+const roomStatus=status(r);
+const matchesText=!term||[r.title,r.location,r.description].some(v=>String(v||"").toLowerCase().includes(term));
+const matchesType=selectedCategory==="all"||roomType(r)===selectedCategory;
+const rent=Number(r.rent)||0;
+const matchesRent=rent>=min&&rent<=max;
+const matchesAvailability=availability==="all"||roomStatus===availability;
+return matchesText&&matchesType&&matchesRent&&matchesAvailability;
+});
+
+if(sort==="low")found.sort((a,b)=>(Number(a.rent)||0)-(Number(b.rent)||0));
+else if(sort==="high")found.sort((a,b)=>(Number(b.rent)||0)-(Number(a.rent)||0));
+else found.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+$("searchStatus").textContent=`Showing ${found.length} room(s)`;
+$("filterCount").textContent=`${found.length} result(s)`;
+renderRooms(found,$("roomResults"));
 }
 $("searchLocation").addEventListener("input",applySearch);
 window.clearSearch=()=>{$("searchLocation").value="";applySearch();};
+window.selectCategory=type=>{
+selectedCategory=type;
+document.querySelectorAll(".cat-item").forEach(el=>el.classList.toggle("active",el.dataset.type===type));
+applySearch();
+};
+window.resetFilters=()=>{
+$("searchLocation").value="";
+$("minRent").value="";
+$("maxRent").value="";
+$("sortRooms").value="newest";
+$("availabilityFilter").value="available";
+selectedCategory="all";
+document.querySelectorAll(".cat-item").forEach(el=>el.classList.toggle("active",el.dataset.type==="all"));
+applySearch();
+};
 
 async function ownerBadge(uid){
- if(!uid)return "";
- try{
-  const s=await getDoc(doc(db,"publicOwnerProfiles",uid));
-  return s.exists()&&s.data().ownerVerified===true?'<span class="verified-badge"><i class="fa fa-circle-check"></i> Verified Owner</span>':"";
- }catch(e){return "";}
+if(!uid)return "";
+try{
+const s=await getDoc(doc(db,"publicOwnerProfiles",uid));
+return s.exists()&&s.data().ownerVerified===true?'<span class="verified-badge"><i class="fa fa-circle-check"></i> Verified Owner</span>':"";
+}catch(e){return "";}
 }
 function renderRooms(rooms,container){
- container.innerHTML="";
- if(!rooms.length){container.innerHTML='<div class="empty-state"><i class="fa fa-house"></i><p style="margin-top:10px">No rooms found.</p><p class="form-help">Try another location.</p></div>';return;}
- rooms.forEach(room=>{
-  const image=photos(room)[0]||"https://placehold.co/600x400?text=Room";
-  const card=document.createElement("div");card.className="room-card";
-  card.innerHTML=`
-   <div class="room-img-container">
-    <img src="${safe(image)}" alt="Room">
-    <button class="favorite-btn" title="Favorite"><i class="fa-regular fa-heart"></i></button>
-   </div>
-   <div class="room-card-info">
-    <div class="room-title">${safe(room.title||"Room")}</div>
-    <div class="room-price">₹${safe(room.rent||0)}/month</div>
-    <div class="room-meta"><span><i class="fa fa-location-dot"></i> ${safe(room.location||"")}</span>${statusPill(status(room))}</div>
-    <div class="owner-badge-slot"></div>
-   </div>`;
-  card.querySelector(".room-img-container").addEventListener("click",()=>openRoom(room));
-  card.querySelector(".room-card-info").addEventListener("click",()=>openRoom(room));
-  card.querySelector(".favorite-btn").addEventListener("click",e=>{e.stopPropagation();toggleFavorite(room);});
-  container.appendChild(card);
-  ownerBadge(room.ownerUid).then(html=>{const slot=card.querySelector(".owner-badge-slot");if(slot)slot.innerHTML=html;});
- });
+container.innerHTML="";
+if(!rooms.length){
+container.innerHTML='<div class="empty-state"><i class="fa fa-house"></i><p style="margin-top:10px">No rooms found.</p><p class="form-help">Try changing your filters.</p></div>';
+return;
+}
+rooms.forEach(room=>{
+const image=photos(room)[0]||"https://placehold.co/600x400?text=Room";
+const card=document.createElement("div");card.className="room-card";
+card.innerHTML=`
+<div class="room-img-container">
+<img src="${safe(image)}" alt="Room">
+<button class="favorite-btn" title="Favorite"><i class="fa-regular fa-heart"></i></button>
+</div>
+<div class="room-card-info">
+<div class="room-title">${safe(room.title||"Room")}</div>
+<div class="room-price">₹${safe(room.rent||0)}/month</div>
+<div class="room-meta"><span><i class="fa fa-location-dot"></i> ${safe(room.location||"")}</span>${statusPill(status(room))}</div>
+<p class="form-help">${safe(roomType(room)||"Property")}</p>
+<div class="owner-badge-slot"></div>
+</div>`;
+card.querySelector(".room-img-container").addEventListener("click",()=>openRoom(room));
+card.querySelector(".room-card-info").addEventListener("click",()=>openRoom(room));
+card.querySelector(".favorite-btn").addEventListener("click",e=>{e.stopPropagation();toggleFavorite(room);});
+container.appendChild(card);
+ownerBadge(room.ownerUid).then(html=>{const slot=card.querySelector(".owner-badge-slot");if(slot)slot.innerHTML=html;});
+});
 }
 async function loadOwnerListings(){
- await loadRooms();
- const mine=allRooms.filter(r=>r.ownerUid===auth.currentUser.uid);
- $("ownerTotalProp").textContent=mine.length;
- $("ownerTotalViews").textContent=mine.reduce((s,r)=>s+(Number(r.views)||0),0);
- $("ownerAvailable").textContent=mine.filter(r=>status(r)==="available").length;
- const list=$("ownerPropertiesList");list.innerHTML="";
- if(!mine.length){list.innerHTML='<div class="empty-state">You have not listed any properties yet.</div>';return;}
- mine.forEach(room=>{
-  const card=document.createElement("div");card.className="room-card";
-  card.innerHTML=`
-   <div style="display:flex;padding:12px;gap:12px">
-    <img src="${safe(photos(room)[0]||"https://placehold.co/150")}" style="width:90px;height:90px;object-fit:cover;border-radius:8px">
-    <div style="flex:1"><b>${safe(room.title)}</b><p class="form-help">${safe(room.location)}</p><b>₹${safe(room.rent)}/month</b><p style="margin-top:5px">${statusPill(status(room))}</p><p class="form-help">Views: ${Number(room.views)||0}</p></div>
-   </div>
-   <div class="owner-actions">
-    <button class="small-btn" data-edit><i class="fa fa-pen"></i> Edit</button>
-    <button class="small-btn secondary" data-status><i class="fa fa-repeat"></i> Status</button>
-    <button class="small-btn danger" data-delete><i class="fa fa-trash"></i></button>
-   </div>`;
-  card.querySelector("[data-edit]").onclick=()=>openEdit(room);
-  card.querySelector("[data-delete]").onclick=()=>deleteRoom(room);
-  card.querySelector("[data-status]").onclick=()=>changeRoomStatus(room);
-  list.appendChild(card);
- });
+await loadRooms();
+const mine=allRooms.filter(r=>r.ownerUid===auth.currentUser.uid);
+$("ownerTotalProp").textContent=mine.length;
+$("ownerTotalViews").textContent=mine.reduce((s,r)=>s+(Number(r.views)||0),0);
+$("ownerAvailable").textContent=mine.filter(r=>status(r)==="available").length;
+const list=$("ownerPropertiesList");list.innerHTML="";
+if(!mine.length){list.innerHTML='<div class="empty-state">You have not listed any properties yet.</div>';return;}
+mine.forEach(room=>{
+const card=document.createElement("div");card.className="room-card";
+card.innerHTML=`
+<div style="display:flex;padding:12px;gap:12px">
+<img src="${safe(photos(room)[0]||"https://placehold.co/150")}" style="width:90px;height:90px;object-fit:cover;border-radius:8px">
+<div style="flex:1"><b>${safe(room.title)}</b><p class="form-help">${safe(room.location)}</p><b>₹${safe(room.rent)}/month</b><p style="margin-top:5px">${statusPill(status(room))}</p><p class="form-help">Type: ${safe(roomType(room)||"Not specified")}</p><p class="form-help">Views: ${Number(room.views)||0}</p></div>
+</div>
+<div class="status-selector">
+<button class="status-current" data-status-toggle>
+<span>${safe(status(room).charAt(0).toUpperCase()+status(room).slice(1))}</span>
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+<div class="status-options hidden">
+${["available","rented","unavailable"].filter(s=>s!==status(room)).map(s=>`<button class="status-option" data-status="${s}">${s.charAt(0).toUpperCase()+s.slice(1)}</button>`).join("")}
+</div>
+</div>
+<div class="owner-actions">
+<button class="small-btn" data-edit><i class="fa fa-pen"></i> Edit</button>
+<button class="small-btn danger" data-delete><i class="fa fa-trash"></i></button>
+</div>`;
+card.querySelector("[data-edit]").onclick=()=>openEdit(room);
+card.querySelector("[data-delete]").onclick=()=>deleteRoom(room);
+const toggle=card.querySelector("[data-status-toggle]");
+const options=card.querySelector(".status-options");
+toggle.onclick=()=>options.classList.toggle("hidden");
+card.querySelectorAll("[data-status]").forEach(btn=>{
+btn.onclick=()=>changeRoomStatus(room,btn.dataset.status);
+});
+list.appendChild(card);
+});
 }
-window.changeRoomStatus=async room=>{
- const next=prompt("Enter status: available, rented, unavailable",status(room));
- if(!["available","rented","unavailable"].includes(next))return;
- try{await updateDoc(doc(db,"rooms",room.id),{status:next,updatedAt:serverTimestamp()});await loadOwnerListings();showSuccess("Status Updated","Property status changed.");}
- catch(e){alert(e.message);}
+window.changeRoomStatus=async(room,next)=>{
+if(!["available","rented","unavailable"].includes(next))return;
+try{
+await updateDoc(doc(db,"rooms",room.id),{status:next,updatedAt:serverTimestamp()});
+await loadOwnerListings();
+showSuccess("Status Updated","Property status changed to "+next+".");
+}catch(e){alert("Status update failed: "+e.message);}
 };
 window.deleteRoom=async room=>{
- if(!confirm("Delete this property?"))return;
- try{await deleteDoc(doc(db,"rooms",room.id));await loadOwnerListings();showSuccess("Deleted","Property removed.");}
- catch(e){alert(e.message);}
+if(!confirm("Delete this property?"))return;
+try{await deleteDoc(doc(db,"rooms",room.id));await loadOwnerListings();showSuccess("Deleted","Property removed.");}
+catch(e){alert(e.message);}
 };
 
 /* FACILITIES */
 function facilityValues(prefix="facility"){
- const ids={bed:"Bed",ac:"AC",wifi:"Wifi",food:"Food",backup:"Backup"};
- const out={};facilities.forEach(f=>out[f.key]=$(prefix+ids[f.key])?.checked===true);return out;
+const ids={bed:"Bed",waterTap:"WaterTap",wifi:"Wifi",electricity:"Electricity",washroom:"Washroom"};
+const out={};
+facilities.forEach(f=>{
+const el=$(prefix+ids[f.key]);
+out[f.key]=el?.checked===true;
+});
+return out;
+}
+function normalizedFacilities(values={}){
+return {
+bed:values.bed===true,
+waterTap:values.waterTap===true||values.ac===true,
+wifi:values.wifi===true,
+electricity:values.electricity===true||values.food===true,
+washroom:values.washroom===true||values.backup===true
+};
 }
 function fillFacilities(values={},prefix="editFacility"){
- const ids={bed:"Bed",ac:"AC",wifi:"Wifi",food:"Food",backup:"Backup"};
- facilities.forEach(f=>{const el=$(prefix+ids[f.key]);if(el)el.checked=values[f.key]===true;});
+const ids={bed:"Bed",waterTap:"WaterTap",wifi:"Wifi",electricity:"Electricity",washroom:"Washroom"};
+const data=normalizedFacilities(values);
+facilities.forEach(f=>{
+const el=$(prefix+ids[f.key]);
+if(el)el.checked=data[f.key]===true;
+});
 }
 function showFacilities(values={}){
- $("detailFacilities").innerHTML=facilities.map(f=>{
-  const yes=values[f.key]===true;
-  return `<div class="amenity-box"><i class="fa-solid ${f.icon}"></i><span>${f.label}</span><i class="fa-solid ${yes?"fa-check available-icon":"fa-xmark unavailable-icon"}" style="margin-top:5px"></i></div>`;
- }).join("");
+const data=normalizedFacilities(values);
+$("detailFacilities").innerHTML=facilities.map(f=>{
+const yes=data[f.key]===true;
+return `<div class="amenity-box"><i class="fa-solid ${f.icon}"></i><span>${f.label}</span><i class="fa-solid ${yes?"fa-check available-icon":"fa-xmark unavailable-icon"}" style="margin-top:5px"></i></div>`;
+}).join("");
 }
 
 /* ADD PROPERTY */
 $("roomForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(isSubmitting)return;
- const files=Array.from($("roomImages").files||[]);
- if(!files.length||files.length>5){alert("Select 1 to 5 room photos.");return;}
- if(!auth.currentUser?.emailVerified){alert("Please use a verified account.");return;}
- isSubmitting=true;$("submitButton").disabled=true;$("submitButton").textContent="Uploading...";
- try{
-  const urls=await uploadMany(files);
-  const data={
-   title:$("roomTitle").value.trim(),location:$("location").value.trim(),
-   rent:Number($("rent").value),description:$("description").value.trim(),
-   contact:$("contact").value.trim(),facilities:facilityValues(),
-   imageUrl:urls[0],images:urls,ownerUid:auth.currentUser.uid,
-   status:"available",views:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()
-  };
-  await addDoc(collection(db,"rooms"),data);
-  $("roomForm").reset();await loadOwnerListings();setView("viewOwnerListings");
-  showSuccess("Property Listed","Your property is now listed.");
- }catch(e){console.error(e);alert("Property submission failed: "+e.message);}
- finally{isSubmitting=false;$("submitButton").disabled=false;$("submitButton").textContent="Submit Property";}
+e.preventDefault();
+if(isSubmitting)return;
+const files=Array.from($("roomImages").files||[]);
+if(!files.length||files.length>5){alert("Select 1 to 5 room photos.");return;}
+if(!auth.currentUser?.emailVerified){alert("Please use a verified account.");return;}
+if(!$("propertyType").value){alert("Select a property type.");return;}
+isSubmitting=true;$("submitButton").disabled=true;$("submitButton").textContent="Uploading...";
+try{
+const urls=await uploadMany(files);
+const data={
+title:$("roomTitle").value.trim(),
+propertyType:$("propertyType").value,
+location:$("location").value.trim(),
+rent:Number($("rent").value),
+description:$("description").value.trim(),
+contact:$("contact").value.trim(),
+facilities:facilityValues(),
+imageUrl:urls[0],images:urls,ownerUid:auth.currentUser.uid,
+status:"available",views:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+};
+await addDoc(collection(db,"rooms"),data);
+$("roomForm").reset();await loadOwnerListings();setView("viewOwnerListings");
+showSuccess("Property Listed","Your property is now listed.");
+}catch(e){console.error(e);alert("Property submission failed: "+e.message);}
+finally{isSubmitting=false;$("submitButton").disabled=false;$("submitButton").textContent="Submit Property";}
 });
 
 /* EDIT PROPERTY */
 function openEdit(room){
- $("editRoomId").value=room.id;$("editRoomTitle").value=room.title||"";
- $("editLocation").value=room.location||"";$("editRent").value=room.rent||"";
- $("editDescription").value=room.description||"";$("editContact").value=room.contact||"";
- fillFacilities(room.facilities||{});
- editImages=photos(room);
- $("editRoomImages").value="";
- setView("viewEditProperty");$("fabListProperty").classList.add("hidden");
+$("editRoomId").value=room.id;
+$("editRoomTitle").value=room.title||"";
+$("editPropertyType").value=roomType(room)||"";
+$("editLocation").value=room.location||"";
+$("editRent").value=room.rent||"";
+$("editDescription").value=room.description||"";
+$("editContact").value=room.contact||"";
+fillFacilities(room.facilities||{});
+editImages=photos(room);
+$("editRoomImages").value="";
+setView("viewEditProperty");$("fabListProperty").classList.add("hidden");
 }
 $("editRoomForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const id=$("editRoomId").value;
- const room=allRooms.find(r=>r.id===id);
- if(!room||room.ownerUid!==auth.currentUser.uid){alert("You can edit only your own property.");return;}
- const files=Array.from($("editRoomImages").files||[]);
- if(editImages.length+files.length>5){alert("Maximum 5 photos total.");return;}
- try{
-  $("saveEditButton").disabled=true;
-  const newUrls=files.length?await uploadMany(files):[];
-  const finalImages=[...editImages,...newUrls];
-  if(!finalImages.length){alert("At least one photo is required.");return;}
-  await updateDoc(doc(db,"rooms",id),{
-   title:$("editRoomTitle").value.trim(),location:$("editLocation").value.trim(),
-   rent:Number($("editRent").value),description:$("editDescription").value.trim(),
-   contact:$("editContact").value.trim(),facilities:facilityValues("editFacility"),
-   images:finalImages,imageUrl:finalImages[0],updatedAt:serverTimestamp()
-  });
-  await loadOwnerListings();showSuccess("Updated","Property changes saved.");
- }catch(e){alert("Edit failed: "+e.message);}
- finally{$("saveEditButton").disabled=false;}
+e.preventDefault();
+const id=$("editRoomId").value;
+const room=allRooms.find(r=>r.id===id);
+if(!room||room.ownerUid!==auth.currentUser.uid){alert("You can edit only your own property.");return;}
+const files=Array.from($("editRoomImages").files||[]);
+if(editImages.length+files.length>5){alert("Maximum 5 photos total.");return;}
+try{
+$("saveEditButton").disabled=true;
+const newUrls=files.length?await uploadMany(files):[];
+const finalImages=[...editImages,...newUrls];
+if(!finalImages.length){alert("At least one photo is required.");return;}
+await updateDoc(doc(db,"rooms",id),{
+title:$("editRoomTitle").value.trim(),
+propertyType:$("editPropertyType").value,
+location:$("editLocation").value.trim(),
+rent:Number($("editRent").value),
+description:$("editDescription").value.trim(),
+contact:$("editContact").value.trim(),
+facilities:facilityValues("editFacility"),
+images:finalImages,imageUrl:finalImages[0],updatedAt:serverTimestamp()
 });
+await loadOwnerListings();showSuccess("Updated","Property changes saved.");
+}catch(e){alert("Edit failed: "+e.message);}
+finally{$("saveEditButton").disabled=false;}
+});
+
+/* FULLSCREEN PHOTO VIEWER */
+window.openPhotoViewer=url=>{
+photoZoom=1;
+$("fullPhoto").src=url;
+$("fullPhoto").style.transform="scale(1)";
+$("photoViewer").classList.remove("hidden");
+};
+window.closePhotoViewer=()=>{
+$("photoViewer").classList.add("hidden");
+$("fullPhoto").src="";
+};
+window.zoomPhoto=direction=>{
+photoZoom=Math.min(4,Math.max(1,photoZoom+direction*.25));
+$("fullPhoto").style.transform=`scale(${photoZoom})`;
+};
+window.resetPhotoZoom=()=>{
+photoZoom=1;
+$("fullPhoto").style.transform="scale(1)";
+};
+$("photoViewer").addEventListener("click",e=>{
+if(e.target===$("photoViewer"))closePhotoViewer();
+});
+$("fullPhoto").addEventListener("wheel",e=>{
+e.preventDefault();
+zoomPhoto(e.deltaY<0?1:-1);
+},{passive:false});
 
 /* ROOM DETAIL AND RATINGS */
 window.openRoom=async room=>{
- currentRoom=room;selectedRating=0;
- setView("viewRoomDetail");
- $("detailTitle").textContent=room.title||"Room";
- $("detailPrice").textContent="₹"+(room.rent||0)+"/month";
- $("detailLocation").textContent="Location: "+(room.location||"");
- $("detailDescription").textContent=room.description||"";
- $("detailStatus").innerHTML=statusPill(status(room));
- $("detailOwnerBadge").innerHTML=await ownerBadge(room.ownerUid);
- showFacilities(room.facilities||{});
- const gallery=$("detailGallery");gallery.innerHTML="";
- const imgs=photos(room);
- if(!imgs.length)gallery.innerHTML="<p>No photos available.</p>";
- imgs.forEach(url=>{const im=document.createElement("img");im.src=url;im.alt="Room photo";gallery.appendChild(im);});
- const phone=String(room.contact||"").replace(/[^\d]/g,"");
- $("detailCall").href=phone?"tel:"+phone:"#";
- $("detailWhatsApp").href=phone?"https://wa.me/"+phone.replace(/^0/,""):"https://wa.me/";
- const own=room.ownerUid===auth.currentUser.uid;
- $("ratingArea").classList.toggle("hidden",own);
- $("requestVisitButton").classList.toggle("hidden",own||status(room)!=="available");
- $("detailFavorite").classList.toggle("hidden",own);
- await refreshFavoriteButton();
- await loadRating(room.id);
- if(!own)await loadMyRating(room.id);
- if(!own){
-  try{await updateDoc(doc(db,"rooms",room.id),{views:increment(1)});room.views=(Number(room.views)||0)+1;}
-  catch(e){console.warn("View count not updated",e);}
- }
+currentRoom=room;selectedRating=0;
+setView("viewRoomDetail");
+$("detailTitle").textContent=room.title||"Room";
+$("detailPrice").textContent="₹"+(room.rent||0)+"/month";
+$("detailLocation").textContent="Location: "+(room.location||"");
+$("detailDescription").textContent=room.description||"";
+$("detailStatus").innerHTML=statusPill(status(room));
+$("detailOwnerBadge").innerHTML=await ownerBadge(room.ownerUid);
+showFacilities(room.facilities||{});
+const gallery=$("detailGallery");gallery.innerHTML="";
+const imgs=photos(room);
+if(!imgs.length)gallery.innerHTML="<p>No photos available.</p>";
+imgs.forEach(url=>{
+const im=document.createElement("img");
+im.src=url;im.alt="Room photo";
+im.addEventListener("click",()=>openPhotoViewer(url));
+gallery.appendChild(im);
+});
+const phone=String(room.contact||"").replace(/[^\d]/g,"");
+$("detailCall").href=phone?"tel:"+phone:"#";
+$("detailWhatsApp").href=phone?"https://wa.me/"+phone.replace(/^0/,""):"https://wa.me/";
+const own=room.ownerUid===auth.currentUser.uid;
+$("ratingArea").classList.toggle("hidden",own);
+$("requestVisitButton").classList.toggle("hidden",own||status(room)!=="available");
+$("detailFavorite").classList.toggle("hidden",own);
+await refreshFavoriteButton();
+await loadRating(room.id);
+if(!own)await loadMyRating(room.id);
+if(!own){
+try{await updateDoc(doc(db,"rooms",room.id),{views:increment(1)});room.views=(Number(room.views)||0)+1;}
+catch(e){console.warn("View count not updated",e);}
+}
 };
 window.backToRooms=()=>switchNav("home");
 async function loadRating(roomId){
- try{
-  const snap=await getDocs(collection(db,"rooms",roomId,"ratings"));
-  let total=0,count=0;
-  snap.forEach(d=>{const n=Number(d.data().rating);if(n>=1&&n<=5){total+=n;count++;}});
-  $("roomRatingSummary").textContent=count?`${(total/count).toFixed(1)} / 5 ★ · ${count} rating(s)`:"No ratings yet.";
- }catch(e){$("roomRatingSummary").textContent="Ratings unavailable.";}
+try{
+const snap=await getDocs(collection(db,"rooms",roomId,"ratings"));
+let total=0,count=0;
+snap.forEach(d=>{const n=Number(d.data().rating);if(n>=1&&n<=5){total+=n;count++;}});
+$("roomRatingSummary").textContent=count?`${(total/count).toFixed(1)} / 5 ★ · ${count} rating(s)`:"No ratings yet.";
+}catch(e){$("roomRatingSummary").textContent="Ratings unavailable.";}
 }
 async function loadMyRating(roomId){
- try{
-  const snap=await getDoc(doc(db,"rooms",roomId,"ratings",auth.currentUser.uid));
-  if(snap.exists()){selectedRating=Number(snap.data().rating)||0;paintStars();}
- }catch(e){console.warn(e);}
+try{
+const snap=await getDoc(doc(db,"rooms",roomId,"ratings",auth.currentUser.uid));
+if(snap.exists()){selectedRating=Number(snap.data().rating)||0;paintStars();}
+}catch(e){console.warn(e);}
 }
 function paintStars(){
- document.querySelectorAll("#ratingStars button").forEach(b=>b.classList.toggle("selected",Number(b.dataset.rating)<=selectedRating));
+document.querySelectorAll("#ratingStars button").forEach(b=>b.classList.toggle("selected",Number(b.dataset.rating)<=selectedRating));
 }
 document.querySelectorAll("#ratingStars button").forEach(b=>b.addEventListener("click",()=>{selectedRating=Number(b.dataset.rating);paintStars();}));
 window.submitRoomRating=async()=>{
- if(!currentRoom||!auth.currentUser?.emailVerified){alert("Login with a verified account first.");return;}
- if(currentRoom.ownerUid===auth.currentUser.uid){alert("You cannot rate your own property.");return;}
- if(selectedRating<1||selectedRating>5){alert("Select a star rating.");return;}
- try{
-  await setDoc(doc(db,"rooms",currentRoom.id,"ratings",auth.currentUser.uid),{
-   userUid:auth.currentUser.uid,rating:Number(selectedRating),updatedAt:serverTimestamp()
-  },{merge:true});
-  await loadRating(currentRoom.id);showSuccess("Rating Saved","Thank you for rating this room.");
- }catch(e){alert("Could not submit rating: "+e.message);}
+if(!currentRoom||!auth.currentUser?.emailVerified){alert("Login with a verified account first.");return;}
+if(currentRoom.ownerUid===auth.currentUser.uid){alert("You cannot rate your own property.");return;}
+if(selectedRating<1||selectedRating>5){alert("Select a star rating.");return;}
+try{
+await setDoc(doc(db,"rooms",currentRoom.id,"ratings",auth.currentUser.uid),{
+userUid:auth.currentUser.uid,rating:Number(selectedRating),updatedAt:serverTimestamp()
+},{merge:true});
+await loadRating(currentRoom.id);showSuccess("Rating Saved","Thank you for rating this room.");
+}catch(e){alert("Could not submit rating: "+e.message);}
 };
 
-/* FAVORITES: users/{uid}/favorites/{roomId} */
+/* FAVORITES */
 async function isFavorite(roomId){
- const snap=await getDoc(doc(db,"users",auth.currentUser.uid,"favorites",roomId));
- return snap.exists();
+const snap=await getDoc(doc(db,"users",auth.currentUser.uid,"favorites",roomId));
+return snap.exists();
 }
 async function refreshFavoriteButton(){
- if(!currentRoom)return;
- try{
-  const yes=await isFavorite(currentRoom.id);
-  $("detailFavorite").innerHTML=yes?'<i class="fa-solid fa-heart" style="color:#dc2626"></i> Remove from Favorites':'<i class="fa-regular fa-heart"></i> Add to Favorites';
- }catch(e){console.warn(e);}
+if(!currentRoom)return;
+try{
+const yes=await isFavorite(currentRoom.id);
+$("detailFavorite").innerHTML=yes?'<i class="fa-solid fa-heart" style="color:#dc2626"></i> Remove from Favorites':'<i class="fa-regular fa-heart"></i> Add to Favorites';
+}catch(e){console.warn(e);}
 }
 window.toggleFavoriteCurrent=()=>currentRoom&&toggleFavorite(currentRoom);
 async function toggleFavorite(room){
- if(!auth.currentUser?.emailVerified){alert("Login with a verified account first.");return;}
- const ref=doc(db,"users",auth.currentUser.uid,"favorites",room.id);
- try{
-  const old=await getDoc(ref);
-  if(old.exists()){
-   await deleteDoc(ref);
-   showSuccess("Removed","Room removed from Favorites.");
-  }else{
-   await setDoc(ref,{
-    roomId:room.id,userUid:auth.currentUser.uid,
-    roomTitle:room.title||"Room",roomImage:photos(room)[0]||"",
-    rent:Number(room.rent)||0,location:room.location||"",
-    createdAt:serverTimestamp()
-   });
-   showSuccess("Saved","Room added to Favorites.");
-  }
-  await refreshFavoriteButton();
-  if(!$("viewFavorites").classList.contains("hidden"))await loadFavorites();
- }catch(e){console.error(e);alert("Favorite update failed: "+e.message);}
+if(!auth.currentUser?.emailVerified){alert("Login with a verified account first.");return;}
+const ref=doc(db,"users",auth.currentUser.uid,"favorites",room.id);
+try{
+const old=await getDoc(ref);
+if(old.exists()){
+await deleteDoc(ref);
+showSuccess("Removed","Room removed from Favorites.");
+}else{
+await setDoc(ref,{
+roomId:room.id,userUid:auth.currentUser.uid,
+roomTitle:room.title||"Room",roomImage:photos(room)[0]||"",
+rent:Number(room.rent)||0,location:room.location||"",
+createdAt:serverTimestamp()
+});
+showSuccess("Saved","Room added to Favorites.");
+}
+await refreshFavoriteButton();
+if(!$("viewFavorites").classList.contains("hidden"))await loadFavorites();
+}catch(e){console.error(e);alert("Favorite update failed: "+e.message);}
 }
 async function loadFavorites(){
- const box=$("favoriteResults");box.innerHTML='<div class="empty-state">Loading favorites...</div>';
- try{
-  const snap=await getDocs(collection(db,"users",auth.currentUser.uid,"favorites"));
-  const ids=snap.docs.map(d=>d.id);
-  const rooms=allRooms.filter(r=>ids.includes(r.id));
-  renderRooms(rooms,box);
-  if(!rooms.length)box.innerHTML='<div class="empty-state"><i class="fa-regular fa-heart"></i><p style="margin-top:10px">No favorite rooms saved yet.</p></div>';
- }catch(e){box.innerHTML='<div class="empty-state">Could not load favorites. Check Firestore Rules.</div>';console.error(e);}
+const box=$("favoriteResults");box.innerHTML='<div class="empty-state">Loading favorites...</div>';
+try{
+const snap=await getDocs(collection(db,"users",auth.currentUser.uid,"favorites"));
+const ids=snap.docs.map(d=>d.id);
+const rooms=allRooms.filter(r=>ids.includes(r.id));
+renderRooms(rooms,box);
+if(!rooms.length)box.innerHTML='<div class="empty-state"><i class="fa-regular fa-heart"></i><p style="margin-top:10px">No favorite rooms saved yet.</p></div>';
+}catch(e){box.innerHTML='<div class="empty-state">Could not load favorites. Check Firestore Rules.</div>';console.error(e);}
 };
 
 /* REQUEST VISIT */
 window.openVisitForm=()=>{
- $("visitForm").classList.toggle("hidden");
- const d=new Date();d.setDate(d.getDate()+1);
- $("visitDate").min=d.toISOString().slice(0,10);
+$("visitForm").classList.toggle("hidden");
+const d=new Date();d.setDate(d.getDate()+1);
+$("visitDate").min=d.toISOString().slice(0,10);
 };
 $("visitRequestForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const user=auth.currentUser,room=currentRoom;
- if(!user?.emailVerified||!room){alert("Please login with a verified account.");return;}
- if(room.ownerUid===user.uid){alert("You cannot request a visit for your own room.");return;}
- if(status(room)!=="available"){alert("This room is not available.");return;}
- const date=$("visitDate").value,time=$("visitTime").value;
- if(!date||!time){alert("Select date and time.");return;}
- const btn=$("sendVisitButton");
- try{
-  btn.disabled=true;btn.textContent="Sending...";
-  const p=await ensureProfile(user);
-  await addDoc(collection(db,"bookings"),{
-   roomId:room.id,roomTitle:room.title||"Room",
-   ownerUid:room.ownerUid,tenantUid:user.uid,
-   tenantName:p.name||user.displayName||"Tenant",
-   tenantEmail:user.email||"",visitDate:date,visitTime:time,
-   message:$("visitMessage").value.trim(),status:"pending",
-   createdAt:serverTimestamp()
-  });
-  $("visitRequestForm").reset();$("visitForm").classList.add("hidden");
-  showSuccess("Visit Requested","Your request has been sent to the owner.");
- }catch(e){console.error(e);alert("Visit request failed: "+e.message);}
- finally{btn.disabled=false;btn.textContent="Send Visit Request";}
+e.preventDefault();
+const user=auth.currentUser,room=currentRoom;
+if(!user?.emailVerified||!room){alert("Please login with a verified account.");return;}
+if(room.ownerUid===user.uid){alert("You cannot request a visit for your own room.");return;}
+if(status(room)!=="available"){alert("This room is not available.");return;}
+const date=$("visitDate").value,time=$("visitTime").value;
+if(!date||!time){alert("Select date and time.");return;}
+const btn=$("sendVisitButton");
+try{
+btn.disabled=true;btn.textContent="Sending...";
+const p=await ensureProfile(user);
+await addDoc(collection(db,"bookings"),{
+roomId:room.id,roomTitle:room.title||"Room",
+ownerUid:room.ownerUid,tenantUid:user.uid,
+tenantName:p.name||user.displayName||"Tenant",
+tenantEmail:user.email||"",visitDate:date,visitTime:time,
+message:$("visitMessage").value.trim(),status:"pending",
+createdAt:serverTimestamp()
+});
+$("visitRequestForm").reset();$("visitForm").classList.add("hidden");
+showSuccess("Visit Requested","Your request has been sent to the owner.");
+}catch(e){console.error(e);alert("Visit request failed: "+e.message);}
+finally{btn.disabled=false;btn.textContent="Send Visit Request";}
 });
 
-/* BOOKINGS: TENANT + OWNER */
+/* BOOKINGS */
 async function loadBookings(){
- const box=$("bookingResults");box.innerHTML='<div class="empty-state">Loading bookings...</div>';
- try{
-  const field=currentRole==="owner"?"ownerUid":"tenantUid";
-  const q=query(collection(db,"bookings"),where(field,"==",auth.currentUser.uid));
-  const snap=await getDocs(q);
-  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
-  items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  box.innerHTML="";
-  if(!items.length){box.innerHTML='<div class="empty-state">No booking requests found.</div>';return;}
-  items.forEach(item=>{
-   const card=document.createElement("div");card.className="booking-card";
-   const owner=currentRole==="owner";
-   card.innerHTML=`
-    <h4>${safe(item.roomTitle||"Room")}</h4>
-    <p><b>Visit:</b> ${safe(item.visitDate||"")} at ${safe(item.visitTime||"")}</p>
-    <p><b>Status:</b> ${statusPill(item.status||"pending")}</p>
-    <p><b>${owner?"Tenant":"Owner"}:</b> ${safe(owner?(item.tenantName||"Tenant"):(item.ownerUid||"Owner"))}</p>
-    ${owner?`<p><b>Email:</b> ${safe(item.tenantEmail||"")}</p>`:""}
-    <p><b>Message:</b> ${safe(item.message||"No message")}</p>
-    <div class="booking-actions"></div>`;
-   const actions=card.querySelector(".booking-actions");
-   if(owner&&item.status==="pending"){
-    actions.innerHTML=`<button class="small-btn" data-accept>Accept</button><button class="small-btn danger" data-reject>Reject</button>`;
-    actions.querySelector("[data-accept]").onclick=()=>updateBookingStatus(item,"accepted");
-    actions.querySelector("[data-reject]").onclick=()=>updateBookingStatus(item,"rejected");
-   }else if(owner&&item.status==="accepted"){
-    actions.innerHTML='<button class="small-btn" data-complete>Mark Visit Completed</button>';
-    actions.querySelector("[data-complete]").onclick=()=>updateBookingStatus(item,"completed");
-   }else if(!owner&&["pending","accepted"].includes(item.status)){
-    actions.innerHTML='<button class="small-btn danger" data-cancel>Cancel Request</button>';
-    actions.querySelector("[data-cancel]").onclick=()=>updateBookingStatus(item,"cancelled");
-   }
-   box.appendChild(card);
-  });
- }catch(e){console.error(e);box.innerHTML='<div class="empty-state">Could not load bookings. Check Firestore Rules.</div>';}
+const box=$("bookingResults");box.innerHTML='<div class="empty-state">Loading bookings...</div>';
+try{
+const field=currentRole==="owner"?"ownerUid":"tenantUid";
+const q=query(collection(db,"bookings"),where(field,"==",auth.currentUser.uid));
+const snap=await getDocs(q);
+const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+box.innerHTML="";
+if(!items.length){box.innerHTML='<div class="empty-state">No booking requests found.</div>';return;}
+items.forEach(item=>{
+const card=document.createElement("div");card.className="booking-card";
+const owner=currentRole==="owner";
+card.innerHTML=`
+<h4>${safe(item.roomTitle||"Room")}</h4>
+<p><b>Visit:</b> ${safe(item.visitDate||"")} at ${safe(item.visitTime||"")}</p>
+<p><b>Status:</b> ${statusPill(item.status||"pending")}</p>
+<p><b>${owner?"Tenant":"Owner"}:</b> ${safe(owner?(item.tenantName||"Tenant"):(item.ownerUid||"Owner"))}</p>
+${owner?`<p><b>Email:</b> ${safe(item.tenantEmail||"")}</p>`:""}
+<p><b>Message:</b> ${safe(item.message||"No message")}</p>
+<div class="booking-actions"></div>`;
+const actions=card.querySelector(".booking-actions");
+if(owner&&item.status==="pending"){
+actions.innerHTML=`<button class="small-btn" data-accept>Accept</button><button class="small-btn danger" data-reject>Reject</button>`;
+actions.querySelector("[data-accept]").onclick=()=>updateBookingStatus(item,"accepted");
+actions.querySelector("[data-reject]").onclick=()=>updateBookingStatus(item,"rejected");
+}else if(owner&&item.status==="accepted"){
+actions.innerHTML='<button class="small-btn" data-complete>Mark Visit Completed</button>';
+actions.querySelector("[data-complete]").onclick=()=>updateBookingStatus(item,"completed");
+}else if(!owner&&["pending","accepted"].includes(item.status)){
+actions.innerHTML='<button class="small-btn danger" data-cancel>Cancel Request</button>';
+actions.querySelector("[data-cancel]").onclick=()=>updateBookingStatus(item,"cancelled");
+}
+box.appendChild(card);
+});
+}catch(e){console.error(e);box.innerHTML='<div class="empty-state">Could not load bookings. Check Firestore Rules.</div>';}
 }
 async function updateBookingStatus(item,next){
- if(!confirm("Change booking status to "+next+"?"))return;
- try{
-  await updateDoc(doc(db,"bookings",item.id),{status:next});
-  showSuccess("Booking Updated","Status changed to "+next+".");
-  await loadBookings();
- }catch(e){console.error(e);alert("Could not update booking: "+e.message);}
+if(!confirm("Change booking status to "+next+"?"))return;
+try{
+await updateDoc(doc(db,"bookings",item.id),{status:next});
+showSuccess("Booking Updated","Status changed to "+next+".");
+await loadBookings();
+}catch(e){console.error(e);alert("Could not update booking: "+e.message);}
 }
 
-/* ANALYTICS */
+/* ANALYTICS WITH GRAPHS */
 async function loadAnalytics(){
- await loadRooms();
- const mine=allRooms.filter(r=>r.ownerUid===auth.currentUser.uid);
- $("analyticsProperties").textContent=mine.length;
- $("analyticsViews").textContent=mine.reduce((s,r)=>s+(Number(r.views)||0),0);
- $("analyticsAvailable").textContent=mine.filter(r=>status(r)==="available").length;
- let total=0,sum=0;
- const area=$("analyticsRoomRatings");area.innerHTML="";
- for(const room of mine){
-  try{
-   const snap=await getDocs(collection(db,"rooms",room.id,"ratings"));
-   let count=0,ratingSum=0;
-   snap.forEach(d=>{const n=Number(d.data().rating);if(n>=1&&n<=5){count++;ratingSum+=n;}});
-   total+=count;sum+=ratingSum;
-   const div=document.createElement("div");div.className="analytics-rating";
-   div.innerHTML=`<b>${safe(room.title)}</b><p class="form-help">${count} rating(s) · ${count?(ratingSum/count).toFixed(1)+" / 5 ★":"No ratings"}</p>`;
-   area.appendChild(div);
-  }catch(e){console.warn(e);}
- }
- $("analyticsRatingCount").textContent=total;
- $("analyticsAverageRating").textContent=total?(sum/total).toFixed(1)+" / 5 ★":"No ratings";
+await loadRooms();
+const mine=allRooms.filter(r=>r.ownerUid===auth.currentUser.uid);
+$("analyticsProperties").textContent=mine.length;
+$("analyticsViews").textContent=mine.reduce((s,r)=>s+(Number(r.views)||0),0);
+$("analyticsAvailable").textContent=mine.filter(r=>status(r)==="available").length;
+
+const viewsChart=$("viewsChart");
+viewsChart.innerHTML="";
+const maxViews=Math.max(1,...mine.map(r=>Number(r.views)||0));
+const chartRooms=mine.slice(0,8);
+if(!chartRooms.length){
+viewsChart.innerHTML='<p class="form-help">No property data available yet.</p>';
+}else{
+chartRooms.forEach(room=>{
+const value=Number(room.views)||0;
+const col=document.createElement("div");
+col.className="bar-column";
+col.innerHTML=`
+<span class="bar-value">${value}</span>
+<div class="bar" style="height:${Math.max(3,value/maxViews*125)}px"></div>
+<span class="bar-label">${safe(room.title||"Room")}</span>`;
+viewsChart.appendChild(col);
+});
 }
 
-/* OWNER DASHBOARD NAV THIRD */
-const originalSwitchNav=window.switchNav;
-window.switchNav=function(tab){
- if(currentRole==="owner"&&tab==="third"){
-  setView("viewBookings");setActive("navBookings");$("bookingHeading").textContent="Incoming Visit Requests";$("fabListProperty").classList.add("hidden");loadBookings();return;
- }
- if(currentRole==="owner"&&tab==="home"){
-  setView("viewAnalytics");setActive("navHome");$("fabListProperty").classList.add("hidden");loadAnalytics();return;
- }
- originalSwitchNav(tab);
+const counts={
+available:mine.filter(r=>status(r)==="available").length,
+rented:mine.filter(r=>status(r)==="rented").length,
+unavailable:mine.filter(r=>status(r)==="unavailable").length
 };
+const statusChart=$("statusChart");
+statusChart.innerHTML="";
+const maxStatus=Math.max(1,...Object.values(counts));
+Object.entries(counts).forEach(([name,value])=>{
+const col=document.createElement("div");
+col.className="bar-column";
+col.innerHTML=`
+<span class="bar-value">${value}</span>
+<div class="bar" style="height:${Math.max(3,value/maxStatus*125)}px"></div>
+<span class="bar-label">${name}</span>`;
+statusChart.appendChild(col);
+});
+
+let total=0,sum=0;
+const area=$("analyticsRoomRatings");area.innerHTML="";
+for(const room of mine){
+try{
+const snap=await getDocs(collection(db,"rooms",room.id,"ratings"));
+let count=0,ratingSum=0;
+snap.forEach(d=>{const n=Number(d.data().rating);if(n>=1&&n<=5){count++;ratingSum+=n;}});
+total+=count;sum+=ratingSum;
+const div=document.createElement("div");div.className="analytics-rating";
+div.innerHTML=`<b>${safe(room.title)}</b><p class="form-help">${count} rating(s) · ${count?(ratingSum/count).toFixed(1)+" / 5 ★":"No ratings"}</p>`;
+area.appendChild(div);
+}catch(e){console.warn(e);}
+}
+$("analyticsRatingCount").textContent=total;
+$("analyticsAverageRating").textContent=total?(sum/total).toFixed(1)+" / 5 ★":"No ratings";
+}
 
 /* INITIAL LOAD */
 $("searchStatus").textContent="Loading rooms...";
