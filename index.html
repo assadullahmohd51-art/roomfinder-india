@@ -1681,7 +1681,11 @@ $("ratingStars").querySelectorAll("button").forEach(button=>{
 
 window.submitRoomRating=async function(){
   const user=auth.currentUser;
-  await user.getIdToken(true);
+  console.log("AUTH USER:", auth.currentUser);
+
+console.log("EMAIL VERIFIED:", auth.currentUser?.emailVerified);
+
+console.log("TOKEN CLAIMS:", await auth.currentUser?.getIdTokenResult(true));
   const room=currentDetailRoom;
 
   if(!user||!user.emailVerified){
