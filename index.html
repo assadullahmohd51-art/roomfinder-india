@@ -339,29 +339,46 @@ window.proceedToRole=function(){
  document.getElementById("screenRole").classList.remove("hidden");
 };
 
-window.continueLogin=function(){
- const input=document.getElementById("loginInput");
- if(!input.value.trim()){
-  alert("Please enter your mobile number or email.");
-  return;
- }
- window.proceedToRole();
+
+window.continueLogin = function() {
+    const input = document.getElementById("loginInput");
+    const email = input.value.trim();
+
+    if (!email) {
+        alert("Please enter your email or mobile number.");
+        return;
+    }
+
+    if (email.includes("@")) {
+        if (typeof window.emailLogin === "function") {
+            window.emailLogin();
+        } else {
+            alert("Please wait. Authentication is loading.");
+        }
+    } else {
+        alert("Mobile OTP Login will be activated in the next step.");
+    }
 };
+
 </script>
 
 <!-- FIREBASE -->
 <script type="module">
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
- 
-import {
+
+ import {
  getAuth,
  GoogleAuthProvider,
  signInWithRedirect,
  getRedirectResult,
  signInWithPopup,
  onAuthStateChanged,
- signOut
+ signOut,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import {
  getFirestore,
@@ -423,6 +440,81 @@ window.googleLogin = googleLogin;
 
  
 window.googleLogin = googleLogin;
+ 
+/* EMAIL REGISTRATION */
+window.emailRegister = async function() {
+    const email = document.getElementById("loginInput").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !email.includes("@")) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+    }
+
+    try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+
+        await sendEmailVerification(result.user);
+
+        await signOut(auth);
+
+alert("Account created! Verification link sent to your email. Please verify it, then login.");
+
+document.getElementById("loginPassword").value = "";
+
+    } catch (error) {
+        alert("Registration Error: " + error.message);
+    }
+};
+
+/* EMAIL LOGIN */
+window.emailLogin = async function() {
+    const email = document.getElementById("loginInput").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        alert("Enter your email and password.");
+        return;
+    }
+
+    try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+
+        if (!result.user.emailVerified) {
+            await signOut(auth);
+            alert("Please verify your email before login.");
+            return;
+        }
+
+        window.proceedToRole();
+
+    } catch (error) {
+        alert("Login Error: " + error.message);
+    }
+};
+
+/* FORGOT PASSWORD */
+window.forgotPassword = async function() {
+    const email = document.getElementById("loginInput").value.trim();
+
+    if (!email || !email.includes("@")) {
+        alert("Enter your email address first.");
+        return;
+    }
+
+    try {
+        await sendPasswordResetEmail(auth, email);
+        alert("Password reset link sent to your email.");
+    } catch (error) {
+        alert("Password Reset Error: " + error.message);
+    }
+};
+
 /* GLOBAL VARIABLES */
 let currentRole="tenant";
 let allRooms=[];
