@@ -388,6 +388,11 @@ color:var(--text);border-radius:14px;padding:18px
 width:100%;padding:11px;margin:8px 0;border:1px solid var(--border);  
 border-radius:8px;background:var(--card);color:var(--text)  
 }  
+
+.robot-box{
+margin:10px 0;padding:10px;border:1px solid var(--border);
+border-radius:10px;background:var(--soft);overflow-x:auto
+}
   
 /* RESPONSIVE */  
 @media(min-width:600px){  
@@ -657,14 +662,8 @@ body.dark .auth-brand h1,body.dark h2,body.dark h3,body.dark h4{color:var(--text
 <input id="location" placeholder="City / Location" maxlength="150" required>  
 <input id="rent" type="number" min="1" placeholder="Monthly Rent ₹" required>  
 <textarea id="description" rows="4" maxlength="2000" placeholder="Description" required></textarea>  
-<label class="form-help">Verified 10-digit Indian mobile number</label>  
+<label class="form-help">10-digit Indian mobile number (no OTP required)</label>  
 <input id="contact" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>  
-<div id="contactVerificationStatus" class="form-help">Mobile number not verified</div>  
-<button type="button" class="small-btn" onclick="sendPhoneOTP('contact')">Verify Mobile Number</button>  
-<div id="phoneOtpBox" class="hidden">  
-<input id="phoneOtpInput" inputmode="numeric" maxlength="6" placeholder="Enter OTP">  
-<button type="button" class="small-btn" onclick="confirmPhoneOTP()">Confirm OTP</button>  
-</div>  
 <label class="form-help">Upload up to 5 room photos (max 5 MB each)</label>  
 <input id="roomImages" type="file" accept="image/*" multiple required>  
 <h4>Facilities</h4>  
@@ -675,6 +674,9 @@ body.dark .auth-brand h1,body.dark h2,body.dark h3,body.dark h4{color:var(--text
 <label class="facility-option"><i class="fa-solid fa-bolt"></i><input type="checkbox" id="facilityElectricity">Electric</label>  
 <label class="facility-option"><i class="fa-solid fa-toilet"></i><input type="checkbox" id="facilityWashroom">Washroom</label>  
 </div>  
+<div class="robot-box">
+<div id="listing-recaptcha-container"></div>
+</div>
 <button class="auth-btn auth-btn-primary" id="submitButton">Submit Property</button>  
 </form>  
 </div>  
@@ -848,23 +850,6 @@ body.dark .auth-brand h1,body.dark h2,body.dark h3,body.dark h4{color:var(--text
 </div>  
 </div>  
 
-<!-- PHONE OTP MODAL -->  
-<div id="phoneOtpModal" class="modal-overlay hidden">  
-<div class="modal-box">  
-<h3>Verify Mobile Number</h3>  
-<p class="form-help">An SMS OTP will be sent to your mobile number.</p>  
-<div id="recaptcha-container"></div>  
-<input id="otpPhoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">  
-<button class="auth-btn auth-btn-primary" onclick="startPhoneVerification()">Send OTP</button>  
-<div id="otpEntryArea" class="hidden">  
-<input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP">  
-<button class="auth-btn auth-btn-primary" onclick="verifyPhoneOTP()">Verify OTP</button>  
-</div>  
-<button class="auth-btn" onclick="closePhoneOtpModal()">Cancel</button>  
-<p id="otpStatus" class="form-help"></p>  
-</div>  
-</div>  
-
 <!-- SUCCESS POPUP WITH AUDIO SOUND -->  
 <div id="successPopup" class="success-overlay hidden">  
 <div class="success-box">  
@@ -909,10 +894,6 @@ import {
   onAuthStateChanged,  
   signOut,  
   updateProfile,  
-  linkWithPhoneNumber,  
-  EmailAuthProvider,  
-  reauthenticateWithCredential,  
-  updatePassword,  
   RecaptchaVerifier  
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";  
   
@@ -928,7 +909,6 @@ import {
   deleteDoc,  
   query,  
   where,  
-  orderBy,  
   serverTimestamp,  
   increment,  
   onSnapshot  
@@ -962,11 +942,10 @@ let currentRoom = null;
 let currentMap = null;  
 let mapMarkers = [];  
 let currentRating = 0;  
-let currentPhoneConfirmation = null;  
-let phoneVerifier = null;  
-let verifiedPhone = "";  
+let listingRobotVerifier = null;  
+let listingRobotWidgetId = null;  
+let listingRobotSolved = false;  
 let notificationsUnsubscribe = null;  
-let bookingUnsubscribe = null;  
 let currentView = "home";  
 let photoZoom = 1;  
 let selectedCategory = "all";  
@@ -1146,8 +1125,8 @@ function playSuccessSound() {
       oscillator.connect(gain);  
       gain.connect(ctx.destination);  
       oscillator.type = "sine";  
-      oscillator.frequency.setValueAtTime(523.25, ctx.currentTime); // C5  
-      oscillator.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5  
+      oscillator.frequency.setValueAtTime(523.25, ctx.currentTime);  
+      oscillator.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);  
       gain.gain.setValueAtTime(0.15, ctx.currentTime);  
       gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);  
   
@@ -1386,7 +1365,6 @@ async function switchRole() {
 async function logoutUser() {  
   try {  
     if (notificationsUnsubscribe) notificationsUnsubscribe();  
-    if (bookingUnsubscribe) bookingUnsubscribe();  
   
     await signOut(auth);  
     currentUser = null;  
@@ -1533,7 +1511,6 @@ async function loadProfile() {
       ? '<span class="verified-badge"><i class="fa fa-circle-check"></i> Verified Owner</span>'  
       : "";  
 
-    /* Show owner verification request form only for owners */  
     setVisible("ownerVerificationSection", currentRole === "owner");  
   } catch (error) {  
     showError(getErrorMessage(error));  
@@ -1655,7 +1632,6 @@ function changeLanguage(lang) {
 function applyLanguage() {  
   const t = translations[currentLanguage];  
 
-  // Labels & Text updates  
   if ($("txtAppNameAuth")) $("txtAppNameAuth").textContent = t.appName;  
   if ($("txtAuthTagline")) $("txtAuthTagline").textContent = t.tagline;  
   if ($("txtGoogleLogin")) $("txtGoogleLogin").textContent = t.googleLogin;  
@@ -1948,13 +1924,49 @@ function renderFacilities(facilities) {
   `).join("");  
 }  
   
+/* RECAPTCHA ("NOT A ROBOT") FOR LISTING */  
+function initListingRobotCheck() {  
+  listingRobotSolved = false;  
+  const container = $("listing-recaptcha-container");  
+  if (!container) return;  
+  container.innerHTML = "";  
+  if (listingRobotVerifier) {  
+    try { listingRobotVerifier.clear(); } catch (_) {}  
+    listingRobotVerifier = null;  
+  }  
+  try {  
+    listingRobotVerifier = new RecaptchaVerifier(auth, "listing-recaptcha-container", {  
+      size: "normal",  
+      callback: () => {  
+        listingRobotSolved = true;  
+      },  
+      "expired-callback": () => {  
+        listingRobotSolved = false;  
+      }  
+    });  
+    listingRobotVerifier.render().then(widgetId => {  
+      listingRobotWidgetId = widgetId;  
+    }).catch(err => {  
+      console.error("reCAPTCHA render error:", err);  
+    });  
+  } catch (err) {  
+    console.error("reCAPTCHA init error:", err);  
+  }  
+}  
+
+function resetListingRobotCheck() {  
+  listingRobotSolved = false;  
+  if (listingRobotVerifier && typeof listingRobotWidgetId === "number" && window.grecaptcha) {  
+    try { window.grecaptcha.reset(listingRobotWidgetId); } catch (_) {}  
+  }  
+}  
+
 /* ADD PROPERTY */  
 function showAddProperty() {  
   if (currentRole !== "owner") return;  
   $("roomForm").reset();  
-  verifiedPhone = "";  
-  $("contactVerificationStatus").textContent = "Mobile number not verified";  
   navigateTo("add");  
+  setTimeout(initListingRobotCheck, 150);  
 }  
   
 function showOwnerListings() {  
@@ -1982,9 +1994,12 @@ async function submitRoom(event) {
   if (!validateIndianPhone(contactNo)) {  
     return showError("Enter a valid 10-digit Indian mobile number.");  
   }  
-  
-  if (verifiedPhone !== contactNo) {  
-    return showError("Please verify your mobile number first.");  
+
+  if (!listingRobotSolved && window.grecaptcha && typeof listingRobotWidgetId === "number") {  
+    const token = window.grecaptcha.getResponse(listingRobotWidgetId);  
+    if (!token) {  
+      return showError("Please complete 'I'm not a robot' verification first.");  
+    }  
   }  
   
   const files = Array.from($("roomImages").files || []);  
@@ -2018,7 +2033,7 @@ async function submitRoom(event) {
     await addDoc(collection(db, "rooms"), data);  
   
     $("roomForm").reset();  
-    verifiedPhone = "";  
+    resetListingRobotCheck();  
     await loadRooms();  
     navigateTo("owner");  
     showSuccess("Property Listed", "Your property has been published.");  
@@ -2552,71 +2567,6 @@ function getDistance(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));  
 }  
   
-/* PHONE OTP WITH 10 DIGIT VALIDATION */  
-function sendPhoneOTP(field) {  
-  const val = $(field)?.value.trim();  
-  if (!validateIndianPhone(val)) {  
-    return showError("Enter a valid 10-digit Indian mobile number.");  
-  }  
-  $("otpPhoneNumber").value = val;  
-  setVisible("phoneOtpModal", true);  
-  $("otpStatus").textContent = "";  
-}  
-  
-function closePhoneOtpModal() {  
-  setVisible("phoneOtpModal", false);  
-}  
-  
-async function startPhoneVerification() {  
-  const phone = $("otpPhoneNumber").value.trim();  
-  if (!validateIndianPhone(phone)) {  
-    return showError("Enter a valid 10-digit Indian mobile number.");  
-  }  
-  if (!currentUser) return showError("Please login first.");  
-  
-  try {  
-    $("otpStatus").textContent = "Preparing verification...";  
-    if (!phoneVerifier) {  
-      phoneVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });  
-    }  
-  
-    currentPhoneConfirmation = await linkWithPhoneNumber(currentUser, "+91" + phone, phoneVerifier);  
-    setVisible("otpEntryArea", true);  
-    $("otpStatus").textContent = "OTP sent. Enter the code received by SMS.";  
-  } catch (error) {  
-    console.error(error);  
-    if (phoneVerifier) {  
-      phoneVerifier.clear();  
-      phoneVerifier = null;  
-    }  
-    showError(getErrorMessage(error));  
-  }  
-}  
-  
-async function verifyPhoneOTP() {  
-  const code = $("otpCode").value.trim();  
-  if (!currentPhoneConfirmation) return showError("Send OTP first.");  
-  if (!/^\d{6}$/.test(code)) return showError("Enter the 6-digit OTP.");  
-  
-  try {  
-    const result = await currentPhoneConfirmation.confirm(code);  
-    verifiedPhone = $("otpPhoneNumber").value.trim();  
-  
-    await setDoc(doc(db, "users", result.user.uid), { phone: verifiedPhone }, { merge: true });  
-    $("contact").value = verifiedPhone;  
-    $("contactVerificationStatus").textContent = "Mobile number verified ✓";  
-  
-    closePhoneOtpModal();  
-    showSuccess("Phone Verified", "Your mobile number has been verified.");  
-  } catch (error) {  
-    showError(getErrorMessage(error));  
-  }  
-}  
-  
-function confirmPhoneOTP() {  
-  verifyPhoneOTP();  
-}  
-  
 /* NOTIFICATIONS */  
 function startNotifications() {  
   if (!currentUser) return;  
@@ -2770,11 +2720,6 @@ Object.assign(window, {
   initMap,  
   findNearbyRooms,  
   showAllRoomMarkers,  
-  sendPhoneOTP,  
-  closePhoneOtpModal,  
-  startPhoneVerification,  
-  verifyPhoneOTP,  
-  confirmPhoneOTP,  
   toggleNotifications,  
   markAllNotificationsRead,  
   closeSuccess,  
