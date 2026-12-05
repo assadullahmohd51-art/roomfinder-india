@@ -10,7 +10,7 @@
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#102a56",
-  "icons": [
+    "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
@@ -22,6 +22,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow"
     }
   ]
 }
