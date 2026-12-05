@@ -1,0 +1,12 @@
+
+{
+  "name": "Find Room India",
+  "short_name": "Find Room",
+  "description": "Find rooms, PGs and flats anywhere in India.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#102a56"
+}
