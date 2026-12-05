@@ -2,6 +2,7 @@
 {
   "name": "Find Room India",
   "short_name": "Find Room",
+  "id": "./",
   "description": "Find rooms, PGs and flats anywhere in India.",
   "start_url": "./",
   "scope": "./",
