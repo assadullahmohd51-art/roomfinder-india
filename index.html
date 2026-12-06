@@ -1304,43 +1304,59 @@ async function ensureUserProfile(user) {
   }  
 }  
   
-/* AUTH STATE */  
-onAuthStateChanged(auth, async user => {  
-  currentUser = user;  
-  document.body.classList.remove("auth-checking");
-  if (!user) {  
-    setVisible("screenAuth", true);  
-    setVisible("screenRole", false);  
-    setVisible("screenMainApp", false);  
-    return;  
-  }  
-  
-  try {  
-    if (user.providerData.some(p => p.providerId === "password") && !user.emailVerified) {  
-      setVisible("screenAuth", true);  
-      setVisible("screenRole", false);  
-      setVisible("screenMainApp", false);  
-      return;  
-    }  
-  
-    await ensureUserProfile(user);  
-  
-    const profileSnap = await getDoc(doc(db, "users", user.uid));  
-    const profile = profileSnap.exists() ? profileSnap.data() : {};  
-  
-    currentRole = profile.role || "tenant";  
-  
-    setVisible("screenAuth", false);  
-    setVisible("screenRole", true);  
-    setVisible("screenMainApp", false);  
-  
-    updateProfileUI(user, profile);  
-    await loadFavoriteIds();  
-  } catch (error) {  
-    console.error(error);  
-    showError(getErrorMessage(error));  
-  }  
-});  
+
+/* AUTH STATE */
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+
+  if (!user) {
+    setVisible("screenAuth", true);
+    setVisible("screenRole", false);
+    setVisible("screenMainApp", false);
+    document.body.classList.remove("auth-checking");
+    return;
+  }
+
+  try {
+    if (
+      user.providerData.some(p => p.providerId === "password") &&
+      !user.emailVerified
+    ) {
+      setVisible("screenAuth", true);
+      setVisible("screenRole", false);
+      setVisible("screenMainApp", false);
+      document.body.classList.remove("auth-checking");
+      return;
+    }
+
+    await ensureUserProfile(user);
+
+    const profileSnap = await getDoc(doc(db, "users", user.uid));
+    const profile = profileSnap.exists() ? profileSnap.data() : {};
+
+    currentRole = profile.role || "tenant";
+
+    setVisible("screenAuth", false);
+    setVisible("screenRole", true);
+    setVisible("screenMainApp", false);
+
+    updateProfileUI(user, profile);
+    await loadFavoriteIds();
+
+  } catch (error) {
+    console.error(error);
+    showError(getErrorMessage(error));
+
+    setVisible("screenAuth", true);
+    setVisible("screenRole", false);
+    setVisible("screenMainApp", false);
+  } finally {
+    document.body.classList.remove("auth-checking");
+  }
+});
+
+/* ROLE SELECTION */
+
   
 /* ROLE SELECTION */  
 async function selectRole(role) {  
