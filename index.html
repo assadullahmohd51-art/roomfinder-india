@@ -406,10 +406,15 @@ border-radius:10px;background:var(--soft);overflow-x:auto
 .filter-grid{gap:5px}  
 }  
 body.dark .auth-brand h1,body.dark h2,body.dark h3,body.dark h4{color:var(--text)}  
+  body.auth-checking #screenAuth,
+body.auth-checking #screenRole,
+body.auth-checking #screenMainApp {
+    display: none !important;
+}
 </style>  
 <link rel="manifest" href="./manifest.json">
 </head>  
-<body>  
+<body class="auth-checking">  
 <div class="app-container">  
 <!-- AUTH -->  
 <div id="screenAuth" class="screen-auth">  
@@ -1302,7 +1307,7 @@ async function ensureUserProfile(user) {
 /* AUTH STATE */  
 onAuthStateChanged(auth, async user => {  
   currentUser = user;  
-  
+  document.body.classList.remove("auth-checking");
   if (!user) {  
     setVisible("screenAuth", true);  
     setVisible("screenRole", false);  
