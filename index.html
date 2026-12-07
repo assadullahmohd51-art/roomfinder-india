@@ -1609,35 +1609,6 @@ async function switchRole() {
   showSuccess("Role Changed", "You are now in " + newRole.toUpperCase() + " mode.");  
 }  
 
-  /* ROLE SELECTION */  
-async function selectRole(role) {  
-  if (!currentUser) return showError("Please login first.");  
-  if (!["tenant", "owner"].includes(role)) return;  
-  
-  try {  
-    currentRole = role;  
-    await updateDoc(doc(db, "users", currentUser.uid), { role });  
-  
-    setVisible("screenRole", false);  
-    setVisible("screenMainApp", true);  
-  
-    $("screenMainApp").style.display = "flex";  
-    updateNavigation();  
-    await loadRooms();  
-    await loadBookings();  
-    startNotifications();  
-    navigateTo("home");  
-  } catch (error) {  
-    showError(getErrorMessage(error));  
-  }  
-}  
-  
-async function switchRole() {  
-  const newRole = currentRole === "owner" ? "tenant" : "owner";  
-  await selectRole(newRole);  
-  showSuccess("Role Changed", "You are now in " + newRole.toUpperCase() + " mode.");  
-}  
-
 async function handleDualChoice(role) {
   await selectRole(role);
   if (role === "owner") {
