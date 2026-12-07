@@ -489,6 +489,98 @@ button {
         border-radius: 0;
     }
 }
+.dual-hero-screen{
+  padding:20px 16px 28px;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(180deg,#d8ecff 0%,#eef7ff 48%,var(--card) 100%);
+}
+body.dark .dual-hero-screen{
+  background:linear-gradient(180deg,#16263b 0%,#101827 100%);
+}
+.dual-hero-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.dual-lang-btn{
+  padding:6px 11px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  font-size:12px;
+  font-weight:bold;
+}
+.dual-hero-title{
+  text-align:center;
+  margin:10px 0 14px;
+}
+.dual-hero-title p{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.dual-cards-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.choice-panel{
+  border:2px solid transparent;
+  border-radius:20px;
+  padding:14px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:center;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.choice-panel:active{transform:scale(.98)}
+.choice-panel.list-panel{
+  background:#dcebff;
+  border-color:#9fc5f8;
+}
+.choice-panel.rent-panel{
+  background:#dcf7e6;
+  border-color:#95dfb2;
+}
+body.dark .choice-panel.list-panel{background:#1b3352;border-color:#2d5282}
+body.dark .choice-panel.rent-panel{background:#163826;border-color:#235c3e}
+.choice-art{
+  width:100%;
+  height:125px;
+  object-fit:contain;
+  border-radius:12px;
+}
+.choice-pill{
+  width:100%;
+  padding:10px 8px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:bold;
+  line-height:1.25;
+}
+.list-panel .choice-pill{background:#0b4da2;color:#ffd43b}
+.rent-panel .choice-pill{background:#147a3c;color:#ffe066}
+.choice-arrow{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-size:15px;
+}
+.list-panel .choice-arrow{background:#0b4da2}
+.rent-panel .choice-arrow{background:#147a3c}
+.dual-hero-footer{
+  text-align:center;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--primary);
+  margin-top:14px;
+}
 
 </style>  
 <link rel="manifest" href="./manifest.json">
@@ -517,19 +609,44 @@ button {
 <button style="border:0;background:none;color:#3182ce;margin:8px" onclick="forgotPassword()" id="txtForgotPass">Forgot Password?</button>  
 <button style="border:0;background:none;color:#3182ce;margin:5px" onclick="resendVerification()" id="txtResendVerify">Resend Verification Email</button>  
 </div>  
+<!-- DUAL ROLE / HOME INTERFACE -->
+<div id="screenRole" class="dual-hero-screen hidden">
+  <div class="dual-hero-top">
+    <b><i class="fa-solid fa-house-chimney"></i> Find Room India</b>
+    <button type="button" class="dual-lang-btn" onclick="toggleQuickLanguage()">
+      <i class="fa-solid fa-language"></i> <span id="quickLangLabel">हिंदी</span>
+    </button>
+  </div>
 
-<!-- ROLE -->  
-<div id="screenRole" class="screen-role hidden">  
-<h2 id="txtRoleHeading" style="color:var(--primary)">What are you looking for?</h2>  
-<div class="role-card" onclick="selectRole('tenant')">  
-<div class="role-icon"><i class="fa-solid fa-bed"></i></div>  
-<div><b id="txtRoleTenant">I want to Rent a Room</b><p class="form-help" id="txtRoleTenantDesc">Find rooms, PGs and flats.</p></div>  
-</div>  
-<div class="role-card" onclick="selectRole('owner')">  
-<div class="role-icon"><i class="fa-solid fa-house"></i></div>  
-<div><b id="txtRoleOwner">I want to List a Room</b><p class="form-help" id="txtRoleOwnerDesc">Manage your properties and visit requests.</p></div>  
-</div>  
-</div>  
+  <div class="dual-hero-title">
+    <h2 id="heroWelcomeTitle" style="color:var(--primary);font-size:21px">Welcome to Find Room India</h2>
+    <p id="heroSubTitle">Find, List and Rent Rooms Easily</p>
+  </div>
+
+  <div class="dual-cards-grid">
+    <button type="button" class="choice-panel list-panel" onclick="handleDualChoice('owner')">
+      <img id="imgListIllustration" class="choice-art"
+           src="https://placehold.co/240x180/dcebff/0b4da2?text=List+Room"
+           alt="List Room">
+      <div class="choice-pill" id="heroListBtnText">I want to List the Room</div>
+      <span class="choice-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+
+    <button type="button" class="choice-panel rent-panel" onclick="handleDualChoice('tenant')">
+      <img id="imgRentIllustration" class="choice-art"
+           src="https://placehold.co/240x180/dcf7e6/147a3c?text=Rent+Room"
+           alt="Rent Room">
+      <div class="choice-pill" id="heroRentBtnText">I want to Rent a Room</div>
+      <span class="choice-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+  </div>
+
+  <div class="dual-hero-footer" id="heroBottomTagline">
+    Your Room, Our Priority <i class="fa-solid fa-house"></i>
+  </div>
+</div>
+
+
 
 <!-- MAIN APP -->  
 <div id="screenMainApp" class="hidden" style="height:100vh;flex-direction:column">  
@@ -1465,7 +1582,51 @@ async function switchRole() {
   await selectRole(newRole);  
   showSuccess("Role Changed", "You are now in " + newRole.toUpperCase() + " mode.");  
 }  
+
+  /* ROLE SELECTION */  
+async function selectRole(role) {  
+  if (!currentUser) return showError("Please login first.");  
+  if (!["tenant", "owner"].includes(role)) return;  
   
+  try {  
+    currentRole = role;  
+    await updateDoc(doc(db, "users", currentUser.uid), { role });  
+  
+    setVisible("screenRole", false);  
+    setVisible("screenMainApp", true);  
+  
+    $("screenMainApp").style.display = "flex";  
+    updateNavigation();  
+    await loadRooms();  
+    await loadBookings();  
+    startNotifications();  
+    navigateTo("home");  
+  } catch (error) {  
+    showError(getErrorMessage(error));  
+  }  
+}  
+  
+async function switchRole() {  
+  const newRole = currentRole === "owner" ? "tenant" : "owner";  
+  await selectRole(newRole);  
+  showSuccess("Role Changed", "You are now in " + newRole.toUpperCase() + " mode.");  
+}  
+
+async function handleDualChoice(role) {
+  await selectRole(role);
+  if (role === "owner") {
+    showAddProperty();
+  } else {
+    navigateTo("home");
+  }
+}
+
+function toggleQuickLanguage() {
+  const nextLang = currentLanguage === "en" ? "hi" : "en";
+  changeLanguage(nextLang);
+}
+
+
 async function logoutUser() {  
   try {  
     if (notificationsUnsubscribe) notificationsUnsubscribe();  
@@ -1809,6 +1970,34 @@ function applyLanguage() {
   if ($("txtLangHeading")) $("txtLangHeading").textContent = t.langHeading;  
   if ($("txtLangHelp")) $("txtLangHelp").textContent = t.langHelp;  
   if ($("txtThemeHeading")) $("txtThemeHeading").textContent = t.themeHeading;  
+  if ($("heroWelcomeTitle")) {
+    $("heroWelcomeTitle").textContent = currentLanguage === "hi"
+      ? "फाइंड रूम इंडिया में आपका स्वागत है"
+      : "Welcome to Find Room India";
+  }
+  if ($("heroSubTitle")) {
+    $("heroSubTitle").textContent = currentLanguage === "hi"
+      ? "आसानी से कमरे खोजें, लिस्ट करें और किराए पर लें"
+      : "Find, List and Rent Rooms Easily";
+  }
+  if ($("heroListBtnText")) {
+    $("heroListBtnText").textContent = currentLanguage === "hi"
+      ? "मैं कमरा लिस्ट करना चाहता हूँ"
+      : "I want to List the Room";
+  }
+  if ($("heroRentBtnText")) {
+    $("heroRentBtnText").textContent = currentLanguage === "hi"
+      ? "मुझे कमरा किराए पर चाहिए"
+      : "I want to Rent a Room";
+  }
+  if ($("heroBottomTagline")) {
+    $("heroBottomTagline").innerHTML = currentLanguage === "hi"
+      ? 'आपका कमरा, हमारी प्राथमिकता <i class="fa-solid fa-house"></i>'
+      : 'Your Room, Our Priority <i class="fa-solid fa-house"></i>';
+  }
+  if ($("quickLangLabel")) {
+    $("quickLangLabel").textContent = currentLanguage === "hi" ? "English" : "हिंदी";
+  }
 
   if ($("languageSelect")) $("languageSelect").value = currentLanguage;  
   updateNavigation();  
@@ -2828,7 +3017,10 @@ Object.assign(window, {
   markAllNotificationsRead,  
   closeSuccess,  
   switchNav,  
-  navigateTo  
+  navigateTo 
+    handleDualChoice,
+  toggleQuickLanguage
+
 });  
 </script>  
   
