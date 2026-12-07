@@ -586,6 +586,28 @@ body.dark .choice-panel.rent-panel{background:#163826;border-color:#235c3e}
 <link rel="manifest" href="./manifest.json">
 </head>  
 <body class="auth-checking">  
+  <script>
+window.addEventListener("error", function(e) {
+    document.body.innerHTML = `
+      <div style="background:white;color:red;padding:20px;
+      font-family:Arial;word-break:break-word;">
+        <h2>JavaScript Error Found</h2>
+        <p>${e.message}</p>
+        <p>Line: ${e.lineno}</p>
+        <p>File: ${e.filename}</p>
+      </div>
+    `;
+});
+
+window.addEventListener("unhandledrejection", function(e) {
+    document.body.innerHTML = `
+      <div style="background:white;color:red;padding:20px;">
+        <h2>Promise Error</h2>
+        <p>${String(e.reason)}</p>
+      </div>
+    `;
+});
+  </script>
 <div class="app-container">  
 <!-- AUTH -->  
 <div id="screenAuth" class="screen-auth">  
